@@ -1,0 +1,160 @@
+import {
+  ChevronDown,
+  Heart,
+  Menu,
+  Search,
+  UserRound,
+  X,
+} from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import logo from '../assets/brand/logo.png'
+import type { Category } from '../lib/types'
+
+interface AppHeaderProps {
+  categories: Category[]
+  wishlistCount?: number
+}
+
+export function AppHeader({
+  categories,
+  wishlistCount = 0,
+}: AppHeaderProps) {
+  const [open, setOpen] = useState(false)
+  const [categoriesOpen, setCategoriesOpen] = useState(false)
+  const categoryMenuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function closeOnOutsideClick(event: PointerEvent) {
+      if (
+        categoryMenuRef.current &&
+        !categoryMenuRef.current.contains(event.target as Node)
+      ) {
+        setCategoriesOpen(false)
+      }
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setCategoriesOpen(false)
+        setOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [])
+
+  function closeNavigation() {
+    setOpen(false)
+    setCategoriesOpen(false)
+  }
+
+  return (
+    <header className="site-header">
+      <div className="announcement">
+        <span className="latin">INDIGO MOOD</span>
+        <span>اکسسوری برای حالِ خودت</span>
+      </div>
+      <div className="header-main shell">
+        <button
+          type="button"
+          className="icon-button menu-button"
+          aria-label={open ? 'بستن منو' : 'باز کردن منو'}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+
+        <Link
+          to="/"
+          className="brand-link"
+          aria-label="صفحه اصلی ایندیگو"
+          onClick={closeNavigation}
+        >
+          <img src={logo} alt="Indigo Accessories" className="brand-logo" />
+        </Link>
+
+        <nav
+          className={`main-nav ${open ? 'is-open' : ''}`}
+          aria-label="منوی اصلی"
+        >
+          <NavLink to="/" end onClick={closeNavigation}>
+            خانه
+          </NavLink>
+          <NavLink to="/shop" onClick={closeNavigation}>
+            فروشگاه
+          </NavLink>
+          <div className="category-menu" ref={categoryMenuRef}>
+            <button
+              type="button"
+              className="category-menu-trigger"
+              aria-haspopup="menu"
+              aria-expanded={categoriesOpen}
+              onClick={() => setCategoriesOpen((value) => !value)}
+            >
+              دسته‌بندی‌ها
+              <ChevronDown aria-hidden="true" />
+            </button>
+            {categoriesOpen && (
+              <div className="category-menu-panel" role="menu">
+                <Link to="/shop" role="menuitem" onClick={closeNavigation}>
+                  همه محصولات
+                </Link>
+                {categories.map((category) => (
+                  <Link
+                    key={category.id}
+                    to={`/shop?category=${category.slug}`}
+                    role="menuitem"
+                    aria-label={category.name}
+                    onClick={closeNavigation}
+                  >
+                    <span>{category.name}</span>
+                    <small>{category.description}</small>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+          <Link to="/#story" onClick={closeNavigation}>
+            درباره ما
+          </Link>
+        </nav>
+
+        <div className="header-actions">
+          <Link
+            to="/shop?focus=search"
+            className="icon-button"
+            aria-label="جست‌وجو"
+          >
+            <Search />
+          </Link>
+          <Link
+            to="/favorites"
+            className="icon-button has-count"
+            aria-label={`پسندیده‌ها، ${wishlistCount.toLocaleString('fa-IR')} محصول`}
+          >
+            <Heart />
+            {wishlistCount > 0 && (
+              <span className="action-count">
+                {wishlistCount.toLocaleString('fa-IR')}
+              </span>
+            )}
+          </Link>
+          <Link
+            to="/profile"
+            className="icon-button profile-link"
+            aria-label="پروفایل"
+          >
+            <UserRound />
+          </Link>
+        </div>
+      </div>
+    </header>
+  )
+}
