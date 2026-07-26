@@ -12,9 +12,9 @@ export function AppFooter() {
       <div className="shell footer-grid">
         <div className="footer-brand">
           <img src={logo} alt="Indigo Accessories" />
-          <p>
+          {/* <p>
             اکسسوری‌هایی برای روزهایی که می‌خواهی کمی بیشتر شبیه خودت باشی.
-          </p>
+          </p> */}
         </div>
         <div>
           <h2>دسترسی سریع</h2>

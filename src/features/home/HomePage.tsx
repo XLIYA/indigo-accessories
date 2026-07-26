@@ -41,14 +41,14 @@ export function HomePage() {
             هر روز، یک حال تازه
             <span className="latin hero-english">WEAR YOUR MOOD</span>
           </motion.h1>
-          <motion.p
+          {/* <motion.p
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
           >
             اکسسوری‌های جسور، رنگی و انتخاب‌شده برای استایل‌هایی که قرار نیست
             شبیه بقیه باشند.
-          </motion.p>
+          </motion.p> */}
           <motion.div
             className="hero-actions"
             initial={{ opacity: 0, y: 20 }}

@@ -68,7 +68,7 @@ export function ShopPage() {
         <div>
           <span className="eyebrow latin">FIND YOUR PIECE</span>
           <h1>فروشگاه ایندیگو</h1>
-          <p>با جست‌وجوی دقیق یا حال امروزت، قطعه مناسب را پیدا کن.</p>
+          {/* <p>با جست‌وجوی دقیق یا حال امروزت، قطعه مناسب را پیدا کن.</p> */}
         </div>
         <StarIcon size={76} color="pink" rotation={-10} />
       </header>
