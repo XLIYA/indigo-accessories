@@ -1,3 +1,4 @@
+import { Button } from '../../components/ui/Controls'
 import { useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { formatNumber } from '../../lib/format'
@@ -11,21 +12,21 @@ export function Paged<T>({ rows, render }: { rows: T[]; render: (row: T) => Reac
       {rows.slice((current - 1) * 8, current * 8).map(render)}
       {last > 1 && (
         <div className="pager">
-          <button
+          <Button
             aria-label="قبلی"
             disabled={current === 1}
             onClick={() => setPage(current - 1)}
           >
             <ChevronRight />
-          </button>
+          </Button>
           صفحه {formatNumber(current)} از {formatNumber(last)}
-          <button
+          <Button
             aria-label="بعدی"
             disabled={current === last}
             onClick={() => setPage(current + 1)}
           >
             <ChevronLeft />
-          </button>
+          </Button>
         </div>
       )}
     </>

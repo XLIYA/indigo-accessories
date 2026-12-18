@@ -1,3 +1,4 @@
+import { SelectField } from '../../components/ui/Controls'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../../context/useStore'
@@ -34,7 +35,7 @@ export function Dashboard() {
     <>
       <div className="panel-tools">
         <h2>گزارش فروش</h2>
-        <select
+        <SelectField
           aria-label="بازه گزارش"
           value={days}
           onChange={(e) => setDays(Number(e.target.value))}
@@ -44,7 +45,7 @@ export function Dashboard() {
               {formatNumber(d)} روز اخیر
             </option>
           ))}
-        </select>
+        </SelectField>
       </div>
       <DashboardCards
         amount={paid.reduce((a, o) => a + o.total, 0)}

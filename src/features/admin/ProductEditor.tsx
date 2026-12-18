@@ -1,3 +1,6 @@
+import { Button, Label, Input, Textarea } from '../../components/ui/Controls'
+import { Popover } from 'radix-ui'
+import { HexColorPicker } from 'react-colorful'
 import { ImagePlus, Plus, Save, Trash2, X } from 'lucide-react'
 import { useRef, useEffect, useState } from 'react'
 import { useStore } from '../../context/useStore'
@@ -129,7 +132,7 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
             </span>
             <h2 id="editor-title">{product ? 'ویرایش محصول' : 'افزودن محصول'}</h2>
           </div>
-          <button
+          <Button
             type="button"
             className="icon-button"
             disabled={saving || uploading}
@@ -137,17 +140,17 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
             aria-label="بستن فرم"
           >
             <X />
-          </button>
+          </Button>
         </header>
         <form className="admin-form" autoComplete="off" onSubmit={handleSubmit}>
           <div className="form-grid">
-            <label>
+            <Label>
               <span>نام محصول</span>
-              <input name="name" maxLength={160} defaultValue={product?.name} required />
-            </label>
-            <label>
+              <Input name="name" maxLength={160} defaultValue={product?.name} required />
+            </Label>
+            <Label>
               <span>شناسه نشانی محصول</span>
-              <input
+              <Input
                 name="slug"
                 defaultValue={product?.slug}
                 dir="ltr"
@@ -156,20 +159,20 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                 title="فقط حروف کوچک انگلیسی، عدد و خط تیره"
                 required
               />
-            </label>
-            <label>
+            </Label>
+            <Label>
               <span>قیمت (تومان)</span>
-              <input
+              <Input
                 name="price"
                 type="number"
                 min="0"
                 defaultValue={product?.price}
                 required
               />
-            </label>
-            <label>
+            </Label>
+            <Label>
               <span>تعداد موجودی</span>
-              <input
+              <Input
                 name="stockQuantity"
                 disabled={!!variants.length}
                 key={variants.length ? 'colors' : 'single'}
@@ -181,23 +184,32 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                 }
                 required
               />
-            </label>
+            </Label>
           </div>
           <fieldset>
             <legend>موجودی به تفکیک رنگ</legend>
             {variants.map((v, i) => (
               <div className="color-row" key={i}>
-                <input
-                  type="color"
-                  aria-label="انتخاب رنگ"
-                  value={v.hex}
-                  onChange={(e) =>
-                    setVariants(
-                      variants.map((c, j) => (i === j ? { ...c, hex: e.target.value } : c)),
-                    )
-                  }
-                />
-                <input
+                <Popover.Root>
+                  <Popover.Trigger
+                    type="button"
+                    aria-label="انتخاب رنگ"
+                    className="round-tool"
+                    style={{ background: v.hex }}
+                  />
+                  <Popover.Portal>
+                    <Popover.Content className="color-pop" sideOffset={8}>
+                      <HexColorPicker
+                        color={v.hex}
+                        onChange={(hex) =>
+                          setVariants(variants.map((c, j) => (i === j ? { ...c, hex } : c)))
+                        }
+                      />
+                      <b dir="ltr">{v.hex}</b>
+                    </Popover.Content>
+                  </Popover.Portal>
+                </Popover.Root>
+                <Input
                   placeholder="نام رنگ"
                   required
                   value={v.name}
@@ -209,7 +221,7 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                     )
                   }
                 />
-                <input
+                <Input
                   type="number"
                   aria-label="تعداد رنگ"
                   min="0"
@@ -223,16 +235,16 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                     )
                   }
                 />
-                <button
+                <Button
                   type="button"
                   aria-label="حذف رنگ"
                   onClick={() => setVariants(variants.filter((_, j) => i !== j))}
                 >
                   <X />
-                </button>
+                </Button>
               </div>
             ))}
-            <button
+            <Button
               type="button"
               className="button button-ghost"
               onClick={() =>
@@ -240,39 +252,39 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
               }
             >
               افزودن رنگ
-            </button>{' '}
+            </Button>{' '}
             {variants.length > 0 &&
               'جمع موجودی ' +
                 variants.reduce((n, v) => n + v.quantity, 0).toLocaleString('fa-IR')}
           </fieldset>
-          <label>
+          <Label>
             <span>توضیحات</span>
-            <textarea
+            <Textarea
               name="description"
               rows={4}
               defaultValue={product?.description}
               required
             />
-          </label>
-          <label>
+          </Label>
+          <Label>
             <span>نحوه استفاده و نگهداری</span>
-            <textarea
+            <Textarea
               name="usageText"
               rows={3}
               defaultValue={product?.usageText}
               required
             />
-          </label>
-          <label>
+          </Label>
+          <Label>
             <span>برچسب‌ها (با ویرگول جدا شود)</span>
-            <input name="tags" defaultValue={product?.tags.join(', ')} />
-          </label>
+            <Input name="tags" defaultValue={product?.tags.join(', ')} />
+          </Label>
           <fieldset>
             <legend>دسته‌بندی‌ها</legend>
             <div className="check-grid">
               {categories.map((category) => (
-                <label key={category.id} className="check-label">
-                  <input
+                <Label key={category.id} className="check-label">
+                  <Input
                     type="checkbox"
                     checked={selectedCategories.includes(category.id)}
                     onChange={(event) =>
@@ -284,7 +296,7 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                     }
                   />
                   {category.name}
-                </label>
+                </Label>
               ))}
             </div>
           </fieldset>
@@ -296,7 +308,7 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                   <span>
                     {spec.key}: {spec.value}
                   </span>
-                  <button
+                  <Button
                     type="button"
                     aria-label="حذف مشخصه"
                     onClick={() =>
@@ -304,14 +316,14 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                     }
                   >
                     <Trash2 />
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>
             <div className="add-spec-row">
-              <input ref={specKeyRef} placeholder="مثلاً جنس" />
-              <input ref={specValueRef} placeholder="مثلاً استیل" />
-              <button
+              <Input ref={specKeyRef} placeholder="مثلاً جنس" />
+              <Input ref={specValueRef} placeholder="مثلاً استیل" />
+              <Button
                 type="button"
                 className="button button-ghost"
                 onClick={() => {
@@ -326,27 +338,27 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                 }}
               >
                 <Plus /> افزودن
-              </button>
+              </Button>
             </div>
           </fieldset>
           <fieldset>
             <legend>تصاویر محصول</legend>
-            <label className="image-upload-box">
+            <Label className="image-upload-box">
               <ImagePlus />
               <span>{uploading ? 'در حال آپلود...' : 'انتخاب چند تصویر'}</span>
-              <input
+              <Input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 multiple
                 hidden
                 onChange={(event) => handleImages(event.target.files)}
               />
-            </label>
+            </Label>
             <div className="admin-image-list">
               {images.map((image) => (
                 <div key={image}>
                   <img src={image} alt="" />
-                  <button
+                  <Button
                     type="button"
                     aria-label="حذف تصویر"
                     onClick={() =>
@@ -354,35 +366,35 @@ export function ProductEditor({ product, onDone }: ProductEditorProps) {
                     }
                   >
                     <X />
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>
           </fieldset>
           <div className="check-grid">
-            <label className="check-label">
-              <input
+            <Label className="check-label">
+              <Input
                 name="inStock"
                 type="checkbox"
                 defaultChecked={product?.inStock ?? true}
               />
               موجود است
-            </label>
-            <label className="check-label">
-              <input name="featured" type="checkbox" defaultChecked={product?.featured} />
+            </Label>
+            <Label className="check-label">
+              <Input name="featured" type="checkbox" defaultChecked={product?.featured} />
               نمایش در محبوب‌ها
-            </label>
+            </Label>
           </div>
           {(error || notice?.type === 'error') && (
             <p role="alert">{error || notice?.message}</p>
           )}
-          <button
+          <Button
             className="button button-dark"
             type="submit"
             disabled={saving || uploading}
           >
             <Save /> ذخیره محصول
-          </button>
+          </Button>
         </form>
       </section>
     </dialog>

@@ -1,3 +1,4 @@
+import { Input, SelectField, Button } from '../../components/ui/Controls'
 import { useState } from 'react'
 import type { Category } from '../../lib/types'
 import { Plus, Trash2 } from 'lucide-react'
@@ -38,14 +39,14 @@ export function CategoryManager() {
           }
         }}
       >
-        <input
+        <Input
           name="name"
           maxLength={80}
           defaultValue={editing?.name}
           placeholder="نام دسته"
           required
         />
-        <input
+        <Input
           name="slug"
           defaultValue={editing?.slug}
           placeholder="bracelets"
@@ -54,26 +55,26 @@ export function CategoryManager() {
           title="فقط حروف کوچک انگلیسی، عدد و خط تیره"
           required
         />
-        <input
+        <Input
           name="description"
           defaultValue={editing?.description}
           placeholder="توضیح کوتاه"
         />
-        <select name="image" aria-label="تصویر دسته" defaultValue={editing?.image}>
+        <SelectField name="image" aria-label="تصویر دسته" defaultValue={editing?.image}>
           {editing && <option value={editing.image}>تصویر فعلی</option>}
           {products.map((p) => (
             <option key={p.id} value={p.images[0]}>
               {p.name}
             </option>
           ))}
-        </select>
-        <button className="button button-dark">
+        </SelectField>
+        <Button className="button button-dark">
           <Plus /> {editing ? 'ذخیره' : 'افزودن'}
-        </button>
+        </Button>
         {editing && (
-          <button type="button" onClick={() => setEditing(null)}>
+          <Button type="button" onClick={() => setEditing(null)}>
             انصراف
-          </button>
+          </Button>
         )}
       </form>
       <div className="category-admin-list">
@@ -82,7 +83,7 @@ export function CategoryManager() {
             <img src={category.image} alt="" />
             <div>
               <strong>{category.name}</strong>
-              <button
+              <Button
                 type="button"
                 onClick={() => {
                   setEditing(category)
@@ -90,10 +91,10 @@ export function CategoryManager() {
                 }}
               >
                 ویرایش
-              </button>
+              </Button>
               <span>{category.slug}</span>
             </div>
-            <button
+            <Button
               type="button"
               aria-label={`حذف ${category.name}`}
               onClick={() => {
@@ -103,7 +104,7 @@ export function CategoryManager() {
               }}
             >
               <Trash2 />
-            </button>
+            </Button>
           </article>
         ))}
       </div>

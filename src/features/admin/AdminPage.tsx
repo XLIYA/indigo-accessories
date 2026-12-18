@@ -1,3 +1,4 @@
+import { Skeleton, Button } from '../../components/ui/Controls'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -62,15 +63,15 @@ export function AdminPage() {
       }}
     >
       {open && (
-        <button className="shade" aria-label="بستن" onClick={() => setOpen(false)} />
+        <Button className="shade" aria-label="بستن" onClick={() => setOpen(false)} />
       )}
       <aside>
         <Link to="/">
           <img src="/indigo.webp" alt="ایندیگو" />
         </Link>
-        <button className="close-side" onClick={() => setOpen(false)} aria-label="بستن منو">
+        <Button className="close-side" onClick={() => setOpen(false)} aria-label="بستن منو">
           <X />
-        </button>
+        </Button>
         <small>فضای مدیریت</small>
         {tabs.map(([id, label, Icon]) => (
           <NavLink
@@ -89,7 +90,7 @@ export function AdminPage() {
         </Link>
         <footer>
           <strong>{profile.displayName}</strong>
-          <button
+          <Button
             title="خروج"
             onClick={async () => {
               if (await signOut()) navigate('/auth?next=admin')
@@ -97,21 +98,21 @@ export function AdminPage() {
           >
             <LogOut />
             <span>خروج از حساب</span>
-          </button>
+          </Button>
         </footer>
       </aside>
       <main>
         <header>
-          <button
+          <Button
             aria-label="تغییر اندازه منو"
             className="collapse"
             onClick={() => setSmall(!small)}
           >
             <PanelRight />
-          </button>
-          <button aria-label="منوی مدیریت" className="drawer" onClick={() => setOpen(true)}>
+          </Button>
+          <Button aria-label="منوی مدیریت" className="drawer" onClick={() => setOpen(true)}>
             <Menu />
-          </button>
+          </Button>
           <h1>{tab[1]}</h1>
           <Link to="/">
             فروشگاه <ArrowUpLeft />
@@ -119,16 +120,16 @@ export function AdminPage() {
         </header>
         {demoMode && <small>پیش‌نمایش · سفارش‌های نمونه</small>}
         {notice && (
-          <button className="panel-notice" onClick={dismissNotice}>
+          <Button className="panel-notice" onClick={dismissNotice}>
             {notice.message} <X />
-          </button>
+          </Button>
         )}
         {!online && <OfflineAdminNotice />}
         <fieldset disabled={!online} key={tab[0]}>
           {loading && (tab[0] === 'orders' || tab[0] === 'dashboard') ? (
-            <p>در حال دریافت سفارش‌ها…</p>
+            <Skeleton />
           ) : error && (tab[0] === 'orders' || tab[0] === 'dashboard') ? (
-            <button onClick={reload}>دریافت سفارش‌ها ناموفق بود. تلاش دوباره</button>
+            <Button onClick={reload}>دریافت سفارش‌ها ناموفق بود. تلاش دوباره</Button>
           ) : tab[0] === 'dashboard' ? (
             <Dashboard />
           ) : tab[0] === 'orders' ? (
@@ -138,7 +139,7 @@ export function AdminPage() {
           ) : tab[0] === 'reviews' ? (
             <Reviews />
           ) : (
-            <Catalog inventory={tab[0] === 'inventory'} />
+            <Catalog key={tab[0]} inventory={tab[0] === 'inventory'} />
           )}
         </fieldset>
       </main>

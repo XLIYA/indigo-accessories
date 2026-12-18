@@ -1,3 +1,5 @@
+import { Confirm, Button, Input, SelectField, Label } from '../../components/ui/Controls'
+import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, ChevronLeft } from 'lucide-react'
 import { useCart } from '../cart/useCart'
@@ -20,6 +22,7 @@ export function Orders() {
   }
   const q = params.get('q') || '',
     status = params.get('status') || ''
+  const delayedQuery = useDebouncedValue(q)
   const { orderId } = useParams(),
     order = orders.find((o) => o.id === orderId)
   if (orderId)
@@ -58,7 +61,8 @@ export function Orders() {
                 <strong>{order.recipient}</strong>
                 <p>{order.phone}</p>
                 <p>{order.address}</p>
-                {order.delivery === 'morning' ? 'صبح، ۹ تا ۱۳' : 'عصر، ۱۵ تا ۱۹'}
+                {!order.address.includes('کد پستی ') &&
+                  (order.delivery === 'morning' ? 'صبح، ۹ تا ۱۳' : 'عصر، ۱۵ تا ۱۹')}
                 <p>پرداخت نمایشی · {order.payment === 'failed' ? 'ناموفق' : 'موفق'}</p>
               </div>
             </div>
@@ -71,24 +75,29 @@ export function Orders() {
                 </div>
               ))}
               <div className="panel-tools">
-                {steps[order.status].map((s) => (
-                  <button
-                    key={s}
-                    disabled={busy}
-                    className={
-                      'button ' + (s === 'cancelled' ? 'button-ghost' : 'button-dark')
-                    }
-                    onClick={() => {
-                      if (
-                        s !== 'cancelled' ||
-                        confirm('سفارش لغو و موجودی بازگردانده شود؟')
-                      )
-                        void change(order, s)
-                    }}
-                  >
-                    {s === 'cancelled' ? 'لغو سفارش' : labels[s]}
-                  </button>
-                ))}
+                {steps[order.status].map((s) =>
+                  s === 'cancelled' ? (
+                    <Confirm
+                      key={s}
+                      title="سفارش لغو و موجودی بازگردانده شود؟"
+                      onAccept={() => void change(order, s)}
+                      trigger={
+                        <Button disabled={busy} className="button button-ghost">
+                          لغو سفارش
+                        </Button>
+                      }
+                    />
+                  ) : (
+                    <Button
+                      key={s}
+                      disabled={busy}
+                      className="button button-dark"
+                      onClick={() => void change(order, s)}
+                    >
+                      {labels[s]}
+                    </Button>
+                  ),
+                )}
               </div>
             </div>
           </>
@@ -103,17 +112,17 @@ export function Orders() {
       (!from || new Date(o.created_at) >= new Date(from + 'T00:00:00')) &&
       (!until || new Date(o.created_at) <= new Date(until + 'T23:59:59.999')) &&
       (!status || o.status === status) &&
-      digits([o.id, o.recipient, o.phone].join(' ')).includes(digits(q.trim())),
+      digits([o.id, o.recipient, o.phone].join(' ')).includes(digits(delayedQuery.trim())),
   )
   return (
     <>
       <div className="panel-tools order-filters">
-        <input
+        <Input
           placeholder="نام، تلفن یا کد سفارش"
           value={q}
           onChange={(e) => filter('q', e.target.value)}
         />
-        <select
+        <SelectField
           aria-label="وضعیت"
           value={status}
           onChange={(e) => filter('status', e.target.value)}
@@ -124,8 +133,8 @@ export function Orders() {
               {labels[s]}
             </option>
           ))}
-        </select>
-        <select
+        </SelectField>
+        <SelectField
           aria-label="وضعیت پرداخت"
           value={payment}
           onChange={(e) => filter('payment', e.target.value)}
@@ -133,26 +142,26 @@ export function Orders() {
           <option value="">همه پرداخت‌ها</option>
           <option value="paid">موفق</option>
           <option value="failed">ناموفق</option>
-        </select>
-        <label>
+        </SelectField>
+        <Label>
           از تاریخ
-          <input
+          <Input
             type="date"
             value={from}
             max={until}
             onChange={(e) => filter('from', e.target.value)}
           />
-        </label>
-        <label>
+        </Label>
+        <Label>
           تا تاریخ
-          <input
+          <Input
             type="date"
             value={until}
             min={from}
             onChange={(e) => filter('until', e.target.value)}
           />
-        </label>
-        {params.size > 0 && <button onClick={() => setParams({})}>پاک کردن فیلترها</button>}
+        </Label>
+        {params.size > 0 && <Button onClick={() => setParams({})}>پاک کردن فیلترها</Button>}
       </div>
       <div className="paper">
         <Paged

@@ -1,15 +1,20 @@
-import { useState } from 'react'
+import { Button, Label, Input } from '../../components/ui/Controls'
+import type { useInventory } from './useInventory'
 import { Pencil } from 'lucide-react'
-import { useStore } from '../../context/useStore'
-import { digits } from '../cart/orders'
 import { formatPrice, formatNumber } from '../../lib/format'
 import type { Product } from '../../lib/types'
-export function Inventory({ p }: { p: Product }) {
-  const { saveProduct } = useStore()
-  const [busy, setBusy] = useState(false),
-    [editing, setEditing] = useState(false)
+
+export function Inventory({
+  p,
+  editor,
+}: {
+  p: Product
+  editor: ReturnType<typeof useInventory>
+}) {
+  const { busy, drafts, edit, remove, save } = editor
+  const draft = drafts[p.id]
   const variants = p.variants ?? []
-  if (!editing)
+  if (!draft)
     return (
       <article className="record">
         <img src={p.images[0]} alt="" />
@@ -23,37 +28,20 @@ export function Inventory({ p }: { p: Product }) {
         <span className={'chip ' + (p.stockQuantity <= 5 ? 'pending' : 'delivered')}>
           {formatNumber(p.stockQuantity)} عدد
         </span>
-        <button aria-label={'ویرایش ' + p.name} onClick={() => setEditing(true)}>
+        <Button disabled={busy} aria-label={'ویرایش ' + p.name} onClick={() => edit(p)}>
           <Pencil />
-        </button>
+        </Button>
       </article>
     )
   return (
     <form
       className="record"
-      onSubmit={async (e) => {
+      onSubmit={(e) => {
         e.preventDefault()
-        const f = new FormData(e.currentTarget)
-        const num = (key: string) => Number(digits(String(f.get(key))))
-        const colors = variants.map((v, i) => ({ ...v, quantity: num('q' + i) }))
-        const stockQuantity = colors.length
-          ? colors.reduce((n, v) => n + v.quantity, 0)
-          : num('q')
-        setBusy(true)
-        if (
-          await saveProduct({
-            ...p,
-            price: num('price'),
-            stockQuantity,
-            inStock: stockQuantity > 0,
-            variants: colors,
-          })
-        )
-          setEditing(false)
-        setBusy(false)
+        void save([p.id])
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Escape') setEditing(false)
+        if (e.key === 'Escape') remove(p.id)
       }}
     >
       <b>{p.name}</b>
@@ -63,24 +51,26 @@ export function Inventory({ p }: { p: Product }) {
           ? variants.map((v, i) => ({ name: 'q' + i, title: v.name, value: v.quantity }))
           : [{ name: 'q', title: 'تعداد', value: p.stockQuantity }]),
       ].map((field) => (
-        <label key={field.name}>
+        <Label key={field.name}>
           {field.title}
-          <input
+          <Input
             name={field.name}
             pattern="[0-9۰-۹٠-٩]+"
             maxLength={field.name === 'price' ? 12 : 6}
             inputMode="numeric"
             required
-            defaultValue={field.value}
+            disabled={busy}
+            value={draft.fields[field.name] ?? String(field.value)}
+            onChange={(e) => edit(p, field.name, e.target.value)}
           />
-        </label>
+        </Label>
       ))}
-      <button className="button button-dark" disabled={busy}>
+      <Button className="button button-dark" disabled={busy}>
         ذخیره
-      </button>
-      <button type="button" onClick={() => setEditing(false)}>
+      </Button>
+      <Button disabled={busy} type="button" onClick={() => remove(p.id)}>
         انصراف
-      </button>
+      </Button>
     </form>
   )
 }

@@ -1,3 +1,4 @@
+import { Button } from '../../components/ui/Controls'
 import { useStore } from '../../context/useStore'
 import { formatNumber } from '../../lib/format'
 import { supabase } from '../../lib/supabase'
@@ -16,7 +17,7 @@ export function Reviews() {
               </strong>
               <p>{r.comment}</p>
             </div>
-            <button
+            <Button
               onClick={async () => {
                 if (supabase) {
                   const { error } = await supabase
@@ -33,7 +34,7 @@ export function Reviews() {
               }}
             >
               {r.featured ? 'حذف از ویترین' : 'نمایش در ویترین'}
-            </button>
+            </Button>
           </div>
         )}
       />
