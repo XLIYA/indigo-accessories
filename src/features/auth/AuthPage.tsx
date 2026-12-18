@@ -1,3 +1,4 @@
+import { Button, Label, Input } from '../../components/ui/Controls'
 import { Eye, EyeOff, LockKeyhole, Mail, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
@@ -20,7 +21,7 @@ export function AuthPage() {
       <Navigate
         to={
           next === 'cart'
-            ? '/cart'
+            ? '/checkout'
             : next === 'admin' && profile.role === 'admin'
               ? '/admin'
               : '/profile'
@@ -81,13 +82,13 @@ export function AuthPage() {
           </p>
         </div>
         {demoMode ? (
-          <button className="button button-dark" onClick={signInDemo}>
+          <Button className="button button-dark" onClick={signInDemo}>
             ورود به پیش‌نمایش مدیریت
-          </button>
+          </Button>
         ) : (
           <>
             <div className="auth-tabs" role="tablist" aria-label="نوع ورود">
-              <button
+              <Button
                 type="button"
                 role="tab"
                 aria-selected={mode === 'login'}
@@ -95,8 +96,8 @@ export function AuthPage() {
                 onClick={() => setMode('login')}
               >
                 ورود
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 role="tab"
                 aria-selected={mode === 'register'}
@@ -104,28 +105,28 @@ export function AuthPage() {
                 onClick={() => setMode('register')}
               >
                 ساخت حساب
-              </button>
+              </Button>
             </div>
             <form className="auth-form" onSubmit={handleSubmit}>
               {mode === 'register' && (
-                <label>
+                <Label>
                   <span>نام نمایشی</span>
                   <div className="input-with-icon">
                     <UserRound />
-                    <input
+                    <Input
                       maxLength={80}
                       name="displayName"
                       required
                       placeholder="مثلاً نیلا"
                     />
                   </div>
-                </label>
+                </Label>
               )}
-              <label>
+              <Label>
                 <span>ایمیل</span>
                 <div className="input-with-icon">
                   <Mail />
-                  <input
+                  <Input
                     name="email"
                     type="email"
                     autoComplete="email"
@@ -134,12 +135,12 @@ export function AuthPage() {
                     dir="ltr"
                   />
                 </div>
-              </label>
-              <label>
+              </Label>
+              <Label>
                 <span>رمز عبور</span>
                 <div className="input-with-icon">
                   <LockKeyhole />
-                  <input
+                  <Input
                     name="password"
                     type={showPassword ? 'text' : 'password'}
                     autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
@@ -147,22 +148,22 @@ export function AuthPage() {
                     required
                     placeholder="حداقل ۸ کاراکتر"
                   />
-                  <button
+                  <Button
                     type="button"
                     onClick={() => setShowPassword((value) => !value)}
                     aria-label={showPassword ? 'پنهان کردن رمز' : 'نمایش رمز'}
                   >
                     {showPassword ? <EyeOff /> : <Eye />}
-                  </button>
+                  </Button>
                 </div>
-              </label>
-              <button type="submit" className="button button-dark" disabled={loading}>
+              </Label>
+              <Button type="submit" className="button button-dark" disabled={loading}>
                 {loading
                   ? 'کمی صبر کن...'
                   : mode === 'login'
                     ? 'ورود به حساب'
                     : 'ساخت حساب من'}
-              </button>
+              </Button>
               {message && <p className="form-message">{message}</p>}
             </form>
           </>

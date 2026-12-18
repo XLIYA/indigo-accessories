@@ -1,9 +1,13 @@
+import { useLocation } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { basket, type RootState } from '../../store/shopping'
 import { useEffect, useRef, useState, type PropsWithChildren } from 'react'
 import { useStore } from '../../context/useStore'
 import { supabase } from '../../lib/supabase'
 import type { Line, Order } from '../../lib/types'
-import { CartContext, type CartValue } from './useCart'
-import { same, adjust, available, steps, sampleOrders } from './orders'
+import { CartContext, type CartValue, type Draft } from './useCart'
+import { adjust, available, steps, sampleOrders } from './orders'
 
 function read<T>(key: string, initial: T): T {
   try {
@@ -24,65 +28,89 @@ function persist(key: string, rows: Line[] | Order[]) {
 }
 
 export function CartProvider({ children }: PropsWithChildren) {
-  const { profile, products, setProducts, notify, demoMode } = useStore()
-  const [cart, setCart] = useState<Line[]>(() => read('indigo-cart', []))
-  const [orders, setOrders] = useState<Order[]>(() =>
-    demoMode ? read('indigo-orders', sampleOrders(products)) : [],
-  )
-  const [busy, setBusy] = useState(false),
-    [loading, setLoading] = useState(!!profile && !demoMode),
-    [error, setError] = useState(false),
-    [retry, setRetry] = useState(0)
+  const { profile, products, setProducts, notify, demoMode, ready } = useStore()
+  const [draft, setDraft] = useState<Draft | null>(null)
+  const dispatch = useDispatch()
+  const {
+    items: cart,
+    compare,
+    recent,
+    settled,
+  } = useSelector((s: RootState) => s.shopping)
+  const [busy, setBusy] = useState(false)
   const lock = useRef(false)
+  const { pathname } = useLocation()
+  const needsOrders = /^\/(orders|admin|payment|checkout)(\/|$)/.test(pathname)
+  const queryClient = useQueryClient()
+  const queryKey = ['orders', demoMode ? 'demo' : profile?.id] as const
+  const {
+    data: orders = [],
+    isLoading: loading,
+    isError: error,
+    refetch,
+  } = useQuery<Order[]>({
+    queryKey,
+    enabled: needsOrders && !!profile && !demoMode,
+    gcTime: demoMode ? Infinity : 0,
+    initialData: demoMode ? () => read('indigo-orders', sampleOrders(products)) : undefined,
+    queryFn: async () => {
+      if (!supabase) return []
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false })
+      if (error) throw error
+      return data ?? []
+    },
+  })
+  function setOrders(update: (rows: Order[]) => Order[]) {
+    const next = queryClient.setQueryData<Order[]>(queryKey, (rows) => update(rows ?? []))
+    if (demoMode && next) persist('indigo-orders', next)
+  }
   useEffect(() => {
-    persist('indigo-cart', cart)
-  }, [cart])
-  useEffect(() => {
-    if (demoMode) persist('indigo-orders', orders)
-  }, [orders, demoMode])
-  useEffect(() => {
-    if (!profile || !supabase) return
-    let active = true
-    void supabase
-      .from('orders')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .then(({ data, error }) => {
-        if (active) {
-          setOrders(data ?? [])
-          setError(!!error)
-          setLoading(false)
-        }
-      })
-    return () => {
-      active = false
-    }
-  }, [retry, profile])
+    if (ready && !busy) dispatch(basket.sync(products))
+  }, [dispatch, ready, products, busy])
   const value: CartValue = {
+    draft,
+    setDraft,
     cart,
+    compare,
+    recent,
+    clear: () => dispatch(basket.clear()),
+    toggleCompare(id) {
+      if (compare.length >= 3 && !compare.includes(id))
+        return notify('حداکثر سه محصول را می‌توانی مقایسه کنی.')
+      dispatch(basket.toggleCompare(id))
+    },
     orders: profile ? orders : [],
     loading,
     error,
     busy,
     reload() {
-      setLoading(true)
-      setRetry((i) => i + 1)
+      void refetch()
     },
     update(line) {
-      setCart((rows) => [
-        ...rows.filter((r) => !same(r, line)),
-        ...(line.quantity > 0 ? [line] : []),
-      ])
+      const p = products.find((p) => p.id === line.id)
+      dispatch(
+        basket.update({ line, max: p ? available(p, line.color) : 0, now: Date.now() }),
+      )
     },
     async checkout(info, id) {
-      if (lock.current || loading || !cart.length || !profile) return false
+      if (lock.current || error || loading || !cart.length || !profile) return false
       lock.current = true
       setBusy(true)
       try {
         const items = cart.map((l) => {
           const p = products.find((p) => p.id === l.id)
           if (!p || l.quantity < 1 || available(p, l.color) < l.quantity) throw Error()
-          return { ...l, price: p.price, name: p.name, image: p.images[0] }
+          return {
+            id: l.id,
+            quantity: l.quantity,
+            color: l.color,
+            price: p.price,
+            name: p.name,
+            image: p.images[0],
+          }
         })
         const at = new Date().toISOString()
         const status = info.payment === 'failed' ? 'cancelled' : 'pending'
@@ -109,9 +137,8 @@ export function CartProvider({ children }: PropsWithChildren) {
           notify('پرداخت ناموفق بود. سبد خریدت حفظ شد.')
           return true
         }
-        setProducts((list) => adjust(list, order.items))
-        setCart([])
-        persist('indigo-cart', [])
+        if (!settled.includes(order.id)) setProducts((list) => adjust(list, order.items))
+        dispatch(basket.settle(order))
         notify('سفارش نمایشی ثبت شد.', 'success')
         return true
       } catch {

@@ -1,3 +1,6 @@
+import { Skeleton } from './components/ui/Controls'
+import { Providers } from './store/Providers'
+import { ShopPage } from './features/shop/ShopPage'
 import { CartProvider } from './features/cart/CartProvider'
 import { useStore } from './context/useStore'
 import { HomePage } from './features/home/HomePage'
@@ -7,6 +10,9 @@ import { Layout } from './components/Layout'
 import { StarIcon } from './components/StarIcon'
 import { StoreProvider } from './context/StoreContext'
 
+const Checkout = lazy(() =>
+  import('./features/checkout/Checkout').then((m) => ({ default: m.Checkout })),
+)
 const CartPage = lazy(() =>
   import('./features/cart/CartPage').then((m) => ({ default: m.CartPage })),
 )
@@ -34,15 +40,11 @@ const ProfilePage = lazy(() =>
     default: module.ProfilePage,
   })),
 )
-const ShopPage = lazy(() =>
-  import('./features/shop/ShopPage').then((module) => ({ default: module.ShopPage })),
-)
 
 function RouteFallback() {
   return (
-    <div className="route-fallback" role="status" aria-live="polite">
-      <StarIcon size={54} color="pink" rotation={12} />
-      <span>چند لحظه برای چیدن اکسسوری‌ها…</span>
+    <div className="shell loading-page">
+      <Skeleton count={8} />
     </div>
   )
 }
@@ -70,6 +72,9 @@ function StoreRoutes() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
+            {['checkout', 'payment', 'payment/result'].map((route) => (
+              <Route key={route} path={route} element={<Checkout />} />
+            ))}
             <Route path="shop" element={<ShopPage />} />
             <Route path="product/:slug" element={<ProductPage />} />
             <Route path="auth" element={<AuthPage />} />
@@ -88,11 +93,13 @@ function StoreRoutes() {
 }
 function App() {
   return (
-    <BrowserRouter useTransitions={false}>
-      <StoreProvider>
-        <StoreRoutes />
-      </StoreProvider>
-    </BrowserRouter>
+    <Providers>
+      <BrowserRouter useTransitions={false}>
+        <StoreProvider>
+          <StoreRoutes />
+        </StoreProvider>
+      </BrowserRouter>
+    </Providers>
   )
 }
 

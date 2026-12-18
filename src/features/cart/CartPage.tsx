@@ -1,16 +1,14 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Confirm, Button } from '../../components/ui/Controls'
+import { Link } from 'react-router-dom'
 import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react'
 import { useStore } from '../../context/useStore'
 import { formatPrice, formatNumber, formatDate } from '../../lib/format'
-import { available, digits, labels, type Shipping } from './orders'
+import { available, labels } from './orders'
 import { useCart } from './useCart'
 
 export function CartPage() {
-  const { cart, update, checkout, busy, loading } = useCart()
-  const { products, profile, notify } = useStore()
-  const [id] = useState(() => crypto.randomUUID())
-  const navigate = useNavigate()
+  const { cart, update, clear, busy } = useCart()
+  const { products, profile } = useStore()
   const total = cart.reduce(
     (n, l) => n + l.quantity * (products.find((p) => p.id === l.id)?.price ?? 0),
     0,
@@ -51,28 +49,28 @@ export function CartPage() {
                     {l.color} {p && formatPrice(p.price * l.quantity)}
                     {l.quantity > cap && <p role="alert">موجودی کافی نیست</p>}
                     <div className="counter">
-                      <button
+                      <Button
                         aria-label="افزایش"
                         disabled={busy || l.quantity >= cap}
                         onClick={() => update({ ...l, quantity: l.quantity + 1 })}
                       >
                         <Plus />
-                      </button>
+                      </Button>
                       {formatNumber(l.quantity)}
-                      <button
+                      <Button
                         aria-label="کاهش"
                         disabled={busy || l.quantity === 1}
                         onClick={() => update({ ...l, quantity: l.quantity - 1 })}
                       >
                         <Minus />
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         aria-label="حذف از سبد"
                         disabled={busy}
                         onClick={() => update({ ...l, quantity: 0 })}
                       >
                         <Trash2 />
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </article>
@@ -82,71 +80,38 @@ export function CartPage() {
               ادامه خرید
             </Link>
           </div>
-          <form
-            className="paper fields"
-            onSubmit={async (e) => {
-              e.preventDefault()
-              const f = new FormData(e.currentTarget)
-              const info = {
-                recipient: String(f.get('recipient')).trim(),
-                address: String(f.get('address')).trim(),
-                phone: digits(String(f.get('phone')).trim()),
-                delivery: f.get('delivery'),
-                payment: f.get('payment'),
-              } as Shipping
-              if (
-                !/^09[0-9]{9}$/.test(info.phone) ||
-                info.recipient.length < 2 ||
-                info.address.length < 10
-              )
-                return notify('نام، شماره همراه ۱۱ رقمی و نشانی کامل را وارد کن.')
-              if (await checkout(info, id)) navigate('/orders', { replace: true })
-            }}
-          >
-            <h2>جمع سبد</h2>
-            <strong>{formatPrice(total)}</strong>
-            <p>پرداخت و ارسال نمایشی است. اطلاعات واقعی وارد نکن.</p>
-            {profile ? (
-              <>
-                <label>
-                  نام گیرنده
-                  <input name="recipient" required maxLength={100} minLength={2} />
-                </label>
-                <label>
-                  شماره همراه
-                  <input type="tel" dir="ltr" name="phone" required maxLength={11} />
-                </label>
-                <label>
-                  نشانی
-                  <textarea name="address" minLength={10} maxLength={500} required />
-                </label>
-                <label>
-                  زمان تحویل
-                  <select name="delivery">
-                    <option value="morning">صبح، ۹ تا ۱۳</option>
-                    <option value="evening">عصر، ۱۵ تا ۱۹</option>
-                  </select>
-                </label>
-                <label>
-                  نتیجه پرداخت آزمایشی
-                  <select name="payment">
-                    <option value="paid">موفق</option>
-                    <option value="failed">ناموفق</option>
-                  </select>
-                </label>
-                <button
-                  className="button button-dark"
-                  disabled={busy || loading || invalid}
-                >
-                  {busy ? 'در حال ثبت…' : 'پرداخت نمایشی و ثبت سفارش'}
-                </button>
-              </>
-            ) : (
-              <Link to="/auth?next=cart" className="button button-dark">
-                ورود و ثبت سفارش
+          <aside className="paper fields basket-summary">
+            <h2>خلاصهٔ خرید</h2>
+            <div className="spread">
+              <span>تعداد</span>
+              <strong>{formatNumber(cart.reduce((sum, l) => sum + l.quantity, 0))}</strong>
+            </div>
+            <div className="spread">
+              <span>ارسال</span>
+              <strong>رایگان</strong>
+            </div>
+            <div className="spread stat">
+              <span>جمع کل</span>
+              <strong>{formatPrice(total)}</strong>
+            </div>
+            {!invalid && (
+              <Link
+                to={profile ? '/checkout' : '/auth?next=cart'}
+                className="button button-dark"
+              >
+                {profile ? 'ادامه و انتخاب زمان تحویل' : 'ورود و ثبت سفارش'}
               </Link>
             )}
-          </form>
+            <Confirm
+              title="همهٔ محصولات از سبد حذف شوند؟"
+              onAccept={clear}
+              trigger={
+                <Button className="text-link" type="button">
+                  خالی کردن سبد
+                </Button>
+              }
+            />
+          </aside>
         </div>
       )}
     </section>
@@ -162,7 +127,7 @@ export function MyOrders() {
       {loading ? (
         'در حال دریافت…'
       ) : error ? (
-        <button onClick={reload}>تلاش دوباره</button>
+        <Button onClick={reload}>تلاش دوباره</Button>
       ) : !mine.length ? (
         profile ? (
           <p>هنوز سفارشی ثبت نکردی.</p>
@@ -181,6 +146,20 @@ export function MyOrders() {
             <p>
               {formatDate(o.created_at)} · {formatPrice(o.total)}
             </p>
+            <details className="order-progress">
+              <summary>جزئیات تحویل و پیگیری</summary>
+              <p>
+                {o.recipient} · {o.address}
+              </p>
+              {o.history.map((entry, i) => (
+                <div className="spread stat" key={i}>
+                  <b>{labels[entry.status]}</b>
+                  <time dateTime={entry.at}>
+                    {new Date(entry.at).toLocaleString('fa-IR')}
+                  </time>
+                </div>
+              ))}
+            </details>
             {o.payment === 'failed' && (
               <Link className="text-link" to="/cart">
                 بازگشت به سبد
