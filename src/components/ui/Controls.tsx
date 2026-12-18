@@ -1,5 +1,9 @@
 import { type ComponentProps, type ReactNode, useState } from 'react'
-import { AlertDialog, Dialog, Tooltip, Label as RadixLabel } from 'radix-ui'
+import { AlertDialog, Dialog, Tooltip } from 'radix-ui'
+import { Button as Action } from './button'
+import { Input as TextInput } from './input'
+import { Textarea as Multiline } from './textarea'
+export { Label } from './label'
 import { LoaderCircle, X } from 'lucide-react'
 export function Button({
   pending,
@@ -7,19 +11,19 @@ export function Button({
   ...props
 }: ComponentProps<'button'> & { pending?: boolean }) {
   return (
-    <button
+    <Action
       {...props}
       aria-busy={pending || undefined}
       disabled={pending || props.disabled}
     >
       {pending && <LoaderCircle className="spin" size={18} />}
       {children}
-    </button>
+    </Action>
   )
 }
 export function Input(props: ComponentProps<'input'>) {
   return (
-    <input
+    <TextInput
       {...props}
       aria-label={
         props['aria-label'] ?? (props.type === 'search' ? props.placeholder : undefined)
@@ -28,13 +32,7 @@ export function Input(props: ComponentProps<'input'>) {
   )
 }
 export function Textarea(props: ComponentProps<'textarea'>) {
-  return <textarea rows={3} {...props} />
-}
-export function SelectField(props: ComponentProps<'select'>) {
-  return <select dir="rtl" {...props} />
-}
-export function Label(props: ComponentProps<'label'>) {
-  return <RadixLabel.Root {...props} />
+  return <Multiline rows={3} {...props} />
 }
 export function Hint({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -118,14 +116,5 @@ export function Confirm({
         </AlertDialog.Content>
       </AlertDialog.Portal>
     </AlertDialog.Root>
-  )
-}
-export function Skeleton({ count = 4 }: { count?: number }) {
-  return (
-    <div className="skeleton-grid" role="status" aria-label="در حال بارگذاری">
-      {Array.from({ length: count }, (_, i) => (
-        <div className="placeholder" key={i} />
-      ))}
-    </div>
   )
 }
