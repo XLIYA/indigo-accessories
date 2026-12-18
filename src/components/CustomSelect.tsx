@@ -1,11 +1,5 @@
 import { Check, ChevronDown } from 'lucide-react'
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 
 export interface SelectOption {
   value: string
@@ -19,12 +13,7 @@ interface CustomSelectProps {
   onChange: (value: string) => void
 }
 
-export function CustomSelect({
-  label,
-  value,
-  options,
-  onChange,
-}: CustomSelectProps) {
+export function CustomSelect({ label, value, options, onChange }: CustomSelectProps) {
   const [open, setOpen] = useState(false)
   const selectedIndex = Math.max(
     0,
@@ -37,10 +26,7 @@ export function CustomSelect({
 
   useEffect(() => {
     function closeOnOutsideClick(event: PointerEvent) {
-      if (
-        wrapperRef.current &&
-        !wrapperRef.current.contains(event.target as Node)
-      ) {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
         setOpen(false)
       }
     }
@@ -94,6 +80,7 @@ export function CustomSelect({
       else setOpen(true)
     }
 
+    if (event.key === 'Tab') setOpen(false)
     if (event.key === 'Escape') {
       setOpen(false)
     }
@@ -109,7 +96,8 @@ export function CustomSelect({
         className="custom-select-trigger"
         role="combobox"
         aria-labelledby={`${listboxId}-label`}
-        aria-controls={listboxId}
+        aria-controls={open ? listboxId : undefined}
+        aria-activedescendant={open ? listboxId + '-' + activeIndex : undefined}
         aria-expanded={open}
         aria-haspopup="listbox"
         onClick={() => {
@@ -132,6 +120,8 @@ export function CustomSelect({
             <button
               type="button"
               role="option"
+              tabIndex={-1}
+              id={listboxId + '-' + index}
               aria-selected={option.value === value}
               className={index === activeIndex ? 'is-active' : ''}
               key={option.value}

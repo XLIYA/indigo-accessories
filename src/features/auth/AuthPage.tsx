@@ -1,4 +1,4 @@
-import { Eye, EyeOff, LockKeyhole, Mail, Sparkles, UserRound } from 'lucide-react'
+import { Eye, EyeOff, LockKeyhole, Mail, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { StarIcon } from '../../components/StarIcon'
@@ -14,7 +14,20 @@ export function AuthPage() {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
 
-  if (profile) return <Navigate to="/profile" replace />
+  const next = new URLSearchParams(location.search).get('next')
+  if (profile)
+    return (
+      <Navigate
+        to={
+          next === 'cart'
+            ? '/cart'
+            : next === 'admin' && profile.role === 'admin'
+              ? '/admin'
+              : '/profile'
+        }
+        replace
+      />
+    )
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -45,12 +58,12 @@ export function AuthPage() {
       setMessage(
         result.error.message.includes('Invalid login')
           ? 'ایمیل یا رمز عبور درست نیست.'
-          : result.error.message,
+          : 'ورود یا ثبت‌نام انجام نشد. ایمیل و اتصال را بررسی کن.',
       )
       return
     }
     if (mode === 'register' && !result.data.session) {
-      setMessage('لینک تأیید برایت ایمیل شد؛ بعد از تأیید وارد شو.')
+      setMessage('لینک تأیید رو به ایمیلت فرستادیم. بعد از تأیید وارد شو.')
     }
   }
 
@@ -67,86 +80,96 @@ export function AuthPage() {
               : 'برای ذخیره انتخاب‌ها و ثبت تجربه‌ات حساب بساز.'}
           </p>
         </div>
-        <div className="auth-tabs" role="tablist" aria-label="نوع ورود">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'login'}
-            className={mode === 'login' ? 'is-active' : ''}
-            onClick={() => setMode('login')}
-          >
-            ورود
+        {demoMode ? (
+          <button className="button button-dark" onClick={signInDemo}>
+            ورود به پیش‌نمایش مدیریت
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'register'}
-            className={mode === 'register' ? 'is-active' : ''}
-            onClick={() => setMode('register')}
-          >
-            ساخت حساب
-          </button>
-        </div>
-        <form className="auth-form" onSubmit={handleSubmit}>
-          {mode === 'register' && (
-            <label>
-              <span>نام نمایشی</span>
-              <div className="input-with-icon">
-                <UserRound />
-                <input name="displayName" required placeholder="مثلاً نیلا" />
-              </div>
-            </label>
-          )}
-          <label>
-            <span>ایمیل</span>
-            <div className="input-with-icon">
-              <Mail />
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                placeholder="name@example.com"
-                dir="ltr"
-              />
-            </div>
-          </label>
-          <label>
-            <span>رمز عبور</span>
-            <div className="input-with-icon">
-              <LockKeyhole />
-              <input
-                name="password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                minLength={8}
-                required
-                placeholder="حداقل ۸ کاراکتر"
-              />
+        ) : (
+          <>
+            <div className="auth-tabs" role="tablist" aria-label="نوع ورود">
               <button
                 type="button"
-                onClick={() => setShowPassword((value) => !value)}
-                aria-label={showPassword ? 'پنهان کردن رمز' : 'نمایش رمز'}
+                role="tab"
+                aria-selected={mode === 'login'}
+                className={mode === 'login' ? 'is-active' : ''}
+                onClick={() => setMode('login')}
               >
-                {showPassword ? <EyeOff /> : <Eye />}
+                ورود
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'register'}
+                className={mode === 'register' ? 'is-active' : ''}
+                onClick={() => setMode('register')}
+              >
+                ساخت حساب
               </button>
             </div>
-          </label>
-          <button type="submit" className="button button-dark" disabled={loading}>
-            {loading
-              ? 'کمی صبر کن...'
-              : mode === 'login'
-                ? 'ورود به حساب'
-                : 'ساخت حساب من'}
-          </button>
-          {message && <p className="form-message">{message}</p>}
-          {demoMode && (
-            <p className="demo-auth-note">
-              <Sparkles /> در حالت پیش‌نمایش با هر اطلاعاتی وارد می‌شوی.
-            </p>
-          )}
-        </form>
-        <Link to="/" className="text-link auth-back">بازگشت به خانه</Link>
+            <form className="auth-form" onSubmit={handleSubmit}>
+              {mode === 'register' && (
+                <label>
+                  <span>نام نمایشی</span>
+                  <div className="input-with-icon">
+                    <UserRound />
+                    <input
+                      maxLength={80}
+                      name="displayName"
+                      required
+                      placeholder="مثلاً نیلا"
+                    />
+                  </div>
+                </label>
+              )}
+              <label>
+                <span>ایمیل</span>
+                <div className="input-with-icon">
+                  <Mail />
+                  <input
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    placeholder="name@example.com"
+                    dir="ltr"
+                  />
+                </div>
+              </label>
+              <label>
+                <span>رمز عبور</span>
+                <div className="input-with-icon">
+                  <LockKeyhole />
+                  <input
+                    name="password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                    minLength={8}
+                    required
+                    placeholder="حداقل ۸ کاراکتر"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((value) => !value)}
+                    aria-label={showPassword ? 'پنهان کردن رمز' : 'نمایش رمز'}
+                  >
+                    {showPassword ? <EyeOff /> : <Eye />}
+                  </button>
+                </div>
+              </label>
+              <button type="submit" className="button button-dark" disabled={loading}>
+                {loading
+                  ? 'کمی صبر کن...'
+                  : mode === 'login'
+                    ? 'ورود به حساب'
+                    : 'ساخت حساب من'}
+              </button>
+              {message && <p className="form-message">{message}</p>}
+            </form>
+          </>
+        )}
+        <Link to="/" className="text-link auth-back">
+          بازگشت به خانه
+        </Link>
       </section>
     </div>
   )

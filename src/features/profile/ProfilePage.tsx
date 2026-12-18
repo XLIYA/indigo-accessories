@@ -14,12 +14,7 @@ const avatarOptions = [
 ] as const
 
 export function ProfilePage() {
-  const {
-    profile,
-    likedProductIds,
-    updateProfile,
-    signOut,
-  } = useStore()
+  const { profile, likedProductIds, updateProfile, notify, signOut } = useStore()
   const fileInput = useRef<HTMLInputElement>(null)
   const [editing, setEditing] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -30,7 +25,9 @@ export function ProfilePage() {
         <StarIcon size={90} color="pink" />
         <h1>فضای شخصی تو در ایندیگو</h1>
         <p>برای مدیریت پروفایل و ذخیره دائمی انتخاب‌ها، وارد حساب شو.</p>
-        <Link to="/auth" className="button button-dark">ورود یا ساخت حساب</Link>
+        <Link to="/auth" className="button button-dark">
+          ورود یا ساخت حساب
+        </Link>
       </div>
     )
   }
@@ -38,24 +35,29 @@ export function ProfilePage() {
   const currentProfile = profile
   async function uploadAvatar(file?: File) {
     if (!file) return
+    if (
+      !['image/png', 'image/jpeg', 'image/webp'].includes(file.type) ||
+      file.size > 3145728
+    )
+      return notify('تصویر باید JPG، PNG یا WebP و حداکثر ۳ مگابایت باشد.')
     setUploading(true)
     if (!supabase) {
-      updateProfile({ avatarUrl: URL.createObjectURL(file) })
+      const reader = new FileReader()
+      reader.onload = () => void updateProfile({ avatarUrl: String(reader.result) })
+      reader.readAsDataURL(file)
       setUploading(false)
       return
     }
-    const path = `${currentProfile.id}/${crypto.randomUUID()}-${file.name}`
+    const path = `${currentProfile.id}/${crypto.randomUUID()}.${file.type.split('/')[1]}`
     const { error } = await supabase.storage.from('avatars').upload(path, file)
     if (!error) {
       const { data } = supabase.storage.from('avatars').getPublicUrl(path)
-      updateProfile({ avatarUrl: data.publicUrl })
-      await supabase.from('profiles').update({ avatar_url: data.publicUrl }).eq('id', currentProfile.id)
-    }
+      await updateProfile({ avatarUrl: data.publicUrl })
+    } else notify('تصویر بارگذاری نشد. فایل باید حداکثر ۳ مگابایت باشد.')
     setUploading(false)
   }
 
   async function handleSignOut() {
-    if (supabase) await supabase.auth.signOut()
     signOut()
   }
 
@@ -97,14 +99,26 @@ export function ProfilePage() {
                 type="button"
                 key={option.value}
                 className={`avatar-option avatar-${option.color}`}
-                onClick={() => updateProfile({ avatarUrl: '', displayName: `${option.value} ${profile.displayName.replace(/^[✦☾♡✿]\s*/, '')}` })}
+                onClick={() =>
+                  updateProfile({
+                    avatarUrl: '',
+                    displayName: `${option.value} ${profile.displayName.replace(/^[✦☾♡✿]\s*/, '')}`,
+                  })
+                }
               >
                 {option.value}
               </button>
             ))}
           </div>
           <div className="profile-actions">
-            <button type="button" className="button button-ghost" onClick={() => setEditing((value) => !value)}>
+            <Link className="button button-dark" to="/orders">
+              سفارش‌های من
+            </Link>
+            <button
+              type="button"
+              className="button button-ghost"
+              onClick={() => setEditing((value) => !value)}
+            >
               <Settings /> ویرایش پروفایل
             </button>
             <button type="button" className="button button-text" onClick={handleSignOut}>
@@ -123,16 +137,26 @@ export function ProfilePage() {
       {editing && (
         <form
           className="inline-profile-form"
-          onSubmit={(event) => {
+          onSubmit={async (event) => {
             event.preventDefault()
             const form = new FormData(event.currentTarget)
-            updateProfile({ displayName: String(form.get('displayName')) })
+            if (
+              !(await updateProfile({
+                displayName: String(form.get('displayName')).trim(),
+              }))
+            )
+              return
             setEditing(false)
           }}
         >
           <label>
             نام نمایشی
-            <input name="displayName" defaultValue={profile.displayName} required />
+            <input
+              name="displayName"
+              maxLength={80}
+              defaultValue={profile.displayName}
+              required
+            />
           </label>
           <button className="button button-dark">ذخیره تغییرات</button>
         </form>

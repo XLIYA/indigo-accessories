@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react'
+import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CustomSelect } from '../../components/CustomSelect'
@@ -23,17 +23,29 @@ const sortOptions = [
 export function ShopPage() {
   const { products, categories, likedProductIds, toggleLike } = useStore()
   const [searchParams, setSearchParams] = useSearchParams()
-  const [query, setQuery] = useState(searchParams.get('q') ?? '')
+  const [expanded, setExpanded] = useState(false)
+  const query = searchParams.get('q') ?? ''
+  const setQuery = (q: string) => {
+    const next = new URLSearchParams(searchParams)
+    if (q) next.set('q', q)
+    else next.delete('q')
+    setSearchParams(next, { replace: true })
+  }
   const category = searchParams.get('category') ?? 'all'
+  const ceiling = Math.max(...products.map((p) => p.price), 1)
+  const maxPrice = Math.min(
+    ceiling,
+    Math.max(0, Number(searchParams.get('max') || ceiling) || ceiling),
+  )
   const availability = searchParams.get('stock') ?? 'all'
   const sort = searchParams.get('sort') ?? 'featured'
 
   const visibleProducts = useMemo(() => {
     const searched = searchProducts(products, query)
+      .filter((p) => p.price <= maxPrice)
       .filter(
         (product) =>
-          category === 'all' ||
-          product.categories.some((item) => item.slug === category),
+          category === 'all' || product.categories.some((item) => item.slug === category),
       )
       .filter(
         (product) =>
@@ -42,13 +54,13 @@ export function ShopPage() {
           (availability === 'out-of-stock' && !product.inStock),
       )
 
+    if (sort === 'newest') return searched
     return searched.toSorted((a, b) => {
       if (sort === 'price-asc') return a.price - b.price
       if (sort === 'price-desc') return b.price - a.price
-      if (sort === 'newest') return b.id.localeCompare(a.id)
       return Number(b.featured) - Number(a.featured)
     })
-  }, [availability, category, products, query, sort])
+  }, [availability, category, products, query, sort, maxPrice])
 
   function updateParam(key: string, value: string) {
     const next = new URLSearchParams(searchParams)
@@ -58,7 +70,6 @@ export function ShopPage() {
   }
 
   function clearFilters() {
-    setQuery('')
     setSearchParams({})
   }
 
@@ -68,7 +79,6 @@ export function ShopPage() {
         <div>
           <span className="eyebrow latin">FIND YOUR PIECE</span>
           <h1>فروشگاه ایندیگو</h1>
-          {/* <p>با جست‌وجوی دقیق یا حال امروزت، قطعه مناسب را پیدا کن.</p> */}
         </div>
         <StarIcon size={76} color="pink" rotation={-10} />
       </header>
@@ -84,7 +94,11 @@ export function ShopPage() {
             autoFocus={searchParams.get('focus') === 'search'}
           />
           {query && (
-            <button type="button" onClick={() => setQuery('')} aria-label="پاک کردن جست‌وجو">
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="پاک کردن جست‌وجو"
+            >
               <X />
             </button>
           )}
@@ -110,25 +124,63 @@ export function ShopPage() {
           ))}
         </div>
 
-        <div className="select-filters">
-          <CustomSelect
-            label="موجودی"
-            value={availability}
-            options={availabilityOptions}
-            onChange={(value) => updateParam('stock', value)}
-          />
-          <CustomSelect
-            label="مرتب‌سازی"
-            value={sort}
-            options={sortOptions}
-            onChange={(value) => updateParam('sort', value)}
-          />
+        <button
+          className="refine"
+          type="button"
+          aria-expanded={expanded}
+          aria-controls="shop-filters"
+          onClick={() => setExpanded(!expanded)}
+        >
+          <SlidersHorizontal size={17} /> فیلتر و مرتب‌سازی{' '}
+          {availability !== 'all' || maxPrice < ceiling || sort !== 'featured'
+            ? '· فعال'
+            : ''}
+          <span>{expanded ? '−' : '+'}</span>
+        </button>
+        <div
+          id="shop-filters"
+          className={expanded ? 'filter-options visible' : 'filter-options'}
+        >
+          <label className="price-filter">
+            <span>تا {maxPrice.toLocaleString('fa-IR')} تومان</span>
+            <input
+              type="range"
+              min={Math.min(100000, ceiling)}
+              max={ceiling}
+              step={ceiling % 10000 === 0 ? 10000 : 1}
+              value={maxPrice}
+              onChange={(e) => {
+                const next = new URLSearchParams(searchParams)
+                if (+e.target.value === ceiling) next.delete('max')
+                else next.set('max', e.target.value)
+                setSearchParams(next, { replace: true })
+              }}
+            />
+          </label>
+          <div className="select-filters">
+            <CustomSelect
+              label="موجودی"
+              value={availability}
+              options={availabilityOptions}
+              onChange={(value) => updateParam('stock', value)}
+            />
+            <CustomSelect
+              label="مرتب‌سازی"
+              value={sort}
+              options={sortOptions}
+              onChange={(value) => updateParam('sort', value)}
+            />
+          </div>
         </div>
       </div>
 
       <div className="results-summary">
         <span>{visibleProducts.length.toLocaleString('fa-IR')} محصول</span>
-        {(query || category !== 'all' || availability !== 'all') && (
+        {(query ||
+          category !== 'all' ||
+          availability !== 'all' ||
+          sort !== 'featured' ||
+          maxPrice < ceiling) && (
           <button type="button" className="text-link" onClick={clearFilters}>
             پاک کردن فیلترها
           </button>

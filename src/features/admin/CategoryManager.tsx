@@ -1,8 +1,11 @@
+import { useState } from 'react'
+import type { Category } from '../../lib/types'
 import { Plus, Trash2 } from 'lucide-react'
 import { useStore } from '../../context/useStore'
 
 export function CategoryManager() {
-  const { categories, saveCategory, deleteCategory } = useStore()
+  const [editing, setEditing] = useState<Category | null>(null)
+  const { products, categories, saveCategory, deleteCategory } = useStore()
 
   return (
     <section className="admin-section">
@@ -14,32 +17,64 @@ export function CategoryManager() {
       </div>
       <form
         className="category-create-form"
-        onSubmit={(event) => {
+        key={editing?.id ?? 'new'}
+        onSubmit={async (event) => {
           event.preventDefault()
-          const form = new FormData(event.currentTarget)
+          const target = event.currentTarget
+          const form = new FormData(target)
           const name = String(form.get('name')).trim()
           if (!name) return
-          saveCategory({
-            id: crypto.randomUUID(),
-            name,
-            slug: String(form.get('slug')).trim(),
-            description: String(form.get('description')).trim(),
-            image: categories[0]?.image ?? '',
-          })
-          event.currentTarget.reset()
+          if (
+            await saveCategory({
+              id: editing?.id ?? crypto.randomUUID(),
+              name,
+              slug: String(form.get('slug')).trim(),
+              description: String(form.get('description')).trim(),
+              image: String(form.get('image')),
+            })
+          ) {
+            target.reset()
+            setEditing(null)
+          }
         }}
       >
-        <input name="name" placeholder="نام دسته" required />
+        <input
+          name="name"
+          maxLength={80}
+          defaultValue={editing?.name}
+          placeholder="نام دسته"
+          required
+        />
         <input
           name="slug"
+          defaultValue={editing?.slug}
           placeholder="bracelets"
           dir="ltr"
           pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
           title="فقط حروف کوچک انگلیسی، عدد و خط تیره"
           required
         />
-        <input name="description" placeholder="توضیح کوتاه" />
-        <button className="button button-dark"><Plus /> افزودن</button>
+        <input
+          name="description"
+          defaultValue={editing?.description}
+          placeholder="توضیح کوتاه"
+        />
+        <select name="image" aria-label="تصویر دسته" defaultValue={editing?.image}>
+          {editing && <option value={editing.image}>تصویر فعلی</option>}
+          {products.map((p) => (
+            <option key={p.id} value={p.images[0]}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+        <button className="button button-dark">
+          <Plus /> {editing ? 'ذخیره' : 'افزودن'}
+        </button>
+        {editing && (
+          <button type="button" onClick={() => setEditing(null)}>
+            انصراف
+          </button>
+        )}
       </form>
       <div className="category-admin-list">
         {categories.map((category) => (
@@ -47,6 +82,15 @@ export function CategoryManager() {
             <img src={category.image} alt="" />
             <div>
               <strong>{category.name}</strong>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditing(category)
+                  window.scrollTo(0, 0)
+                }}
+              >
+                ویرایش
+              </button>
               <span>{category.slug}</span>
             </div>
             <button

@@ -1,0 +1,98 @@
+import { useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Plus, Pencil, Trash2 } from 'lucide-react'
+import { useStore } from '../../context/useStore'
+import { useCart } from '../cart/useCart'
+import { formatPrice, formatNumber } from '../../lib/format'
+import { searchProducts } from '../../lib/search'
+import type { Product } from '../../lib/types'
+import { ProductEditor } from './ProductEditor'
+import { Paged } from './Paged'
+import { Inventory } from './Inventory'
+export function Catalog({ inventory }: { inventory: boolean }) {
+  const { products, categories, deleteProduct } = useStore(),
+    { orders } = useCart()
+  const [params] = useSearchParams(),
+    [q, setQ] = useState(params.get('q') ?? ''),
+    [cat, setCat] = useState(''),
+    [editor, setEditor] = useState<Product | 'new' | null>(null)
+  const rows = searchProducts(products, q).filter(
+    (p) => !cat || p.categories.some((c) => c.id === cat),
+  )
+  return (
+    <>
+      <div className="panel-tools">
+        <input
+          placeholder="جست‌وجوی محصول…"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+        <select value={cat} aria-label="دسته" onChange={(e) => setCat(e.target.value)}>
+          <option value="">همه دسته‌ها</option>
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+        {!inventory && (
+          <button className="button button-dark" onClick={() => setEditor('new')}>
+            <Plus /> محصول جدید
+          </button>
+        )}
+      </div>
+      <div className="paper">
+        <Paged
+          key={q + cat}
+          rows={rows}
+          render={(p) =>
+            inventory ? (
+              <Inventory key={p.id} p={p} />
+            ) : (
+              <article key={p.id} className="record">
+                <img src={p.images[0]} alt="" />
+                <div>
+                  <Link to={'/product/' + p.slug}>
+                    <b>{p.name}</b>
+                  </Link>
+                  <small>
+                    {p.categories.map((c) => c.name).join('، ')} ·{' '}
+                    {formatNumber(p.viewCount)} بازدید · {formatNumber(p.likeCount)} پسند
+                  </small>
+                </div>
+                <span>{formatPrice(p.price)}</span>
+                <span className={'chip ' + (p.inStock ? 'delivered' : 'cancelled')}>
+                  {p.inStock ? 'موجود' : 'ناموجود'}
+                </span>
+                <button aria-label={'ویرایش ' + p.name} onClick={() => setEditor(p)}>
+                  <Pencil />
+                </button>
+                <button
+                  aria-label={'حذف ' + p.name}
+                  disabled={orders.some(
+                    (o) =>
+                      !o.id.startsWith('sample-') &&
+                      ['pending', 'processing'].includes(o.status) &&
+                      o.items.some((i) => i.id === p.id),
+                  )}
+                  onClick={() => {
+                    if (confirm('«' + p.name + '» و نظرهای آن حذف شوند؟'))
+                      void deleteProduct(p.id)
+                  }}
+                >
+                  <Trash2 />
+                </button>
+              </article>
+            )
+          }
+        />
+      </div>
+      {editor && (
+        <ProductEditor
+          product={editor === 'new' ? undefined : editor}
+          onDone={() => setEditor(null)}
+        />
+      )}
+    </>
+  )
+}

@@ -1,9 +1,18 @@
+import { CartProvider } from './features/cart/CartProvider'
+import { useStore } from './context/useStore'
+import { HomePage } from './features/home/HomePage'
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { StarIcon } from './components/StarIcon'
 import { StoreProvider } from './context/StoreContext'
 
+const CartPage = lazy(() =>
+  import('./features/cart/CartPage').then((m) => ({ default: m.CartPage })),
+)
+const MyOrders = lazy(() =>
+  import('./features/cart/CartPage').then((m) => ({ default: m.MyOrders })),
+)
 const AdminPage = lazy(() =>
   import('./features/admin/AdminPage').then((module) => ({ default: module.AdminPage })),
 )
@@ -15,14 +24,15 @@ const FavoritesPage = lazy(() =>
     default: module.FavoritesPage,
   })),
 )
-const HomePage = lazy(() =>
-  import('./features/home/HomePage').then((module) => ({ default: module.HomePage })),
-)
 const ProductPage = lazy(() =>
-  import('./features/product/ProductPage').then((module) => ({ default: module.ProductPage })),
+  import('./features/product/ProductPage').then((module) => ({
+    default: module.ProductPage,
+  })),
 )
 const ProfilePage = lazy(() =>
-  import('./features/profile/ProfilePage').then((module) => ({ default: module.ProfilePage })),
+  import('./features/profile/ProfilePage').then((module) => ({
+    default: module.ProfilePage,
+  })),
 )
 const ShopPage = lazy(() =>
   import('./features/shop/ShopPage').then((module) => ({ default: module.ShopPage })),
@@ -50,24 +60,37 @@ function NotFoundPage() {
   )
 }
 
+function StoreRoutes() {
+  const { ready, profile } = useStore()
+  const { pathname } = useLocation()
+  if (!ready && pathname !== '/') return <RouteFallback />
+  return (
+    <CartProvider key={profile?.id ?? 'guest'}>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="shop" element={<ShopPage />} />
+            <Route path="product/:slug" element={<ProductPage />} />
+            <Route path="auth" element={<AuthPage />} />
+            <Route path="favorites" element={<FavoritesPage />} />
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="cart" element={<CartPage />} />
+            <Route path="orders" element={<MyOrders />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+          <Route path="admin/orders/:orderId" element={<AdminPage />} />
+          <Route path="admin/*" element={<AdminPage />} />
+        </Routes>
+      </Suspense>
+    </CartProvider>
+  )
+}
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter useTransitions={false}>
       <StoreProvider>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<HomePage />} />
-              <Route path="shop" element={<ShopPage />} />
-              <Route path="product/:slug" element={<ProductPage />} />
-              <Route path="auth" element={<AuthPage />} />
-              <Route path="favorites" element={<FavoritesPage />} />
-              <Route path="profile" element={<ProfilePage />} />
-              <Route path="admin" element={<AdminPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </Suspense>
+        <StoreRoutes />
       </StoreProvider>
     </BrowserRouter>
   )

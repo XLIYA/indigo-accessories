@@ -1,3 +1,4 @@
+import { useCart } from '../features/cart/useCart'
 import { X } from 'lucide-react'
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
@@ -7,16 +8,14 @@ import { AppHeader } from './AppHeader'
 import { MobileNav } from './MobileNav'
 
 export function Layout() {
-  const {
-    categories,
-    likedProductIds,
-    notice,
-    dismissNotice,
-    demoMode,
-  } = useStore()
+  const { categories, likedProductIds, notice, dismissNotice, demoMode, ready } = useStore()
+  const { cart } = useCart()
   const location = useLocation()
 
   useEffect(() => {
+    const current = document.querySelector('main h1')?.textContent?.trim()
+    document.title = current ? current + ' | ایندیگو' : 'ایندیگو'
+    if (!ready) return
     if (!location.hash) {
       window.scrollTo({ top: 0 })
       return
@@ -24,7 +23,7 @@ export function Layout() {
 
     const target = document.getElementById(location.hash.slice(1))
     target?.scrollIntoView({ block: 'start' })
-  }, [location.pathname, location.hash])
+  }, [location.pathname, location.hash, ready])
 
   useEffect(() => {
     if (!notice) return
@@ -37,31 +36,27 @@ export function Layout() {
       <a href="#main-content" className="skip-link">
         رفتن به محتوای اصلی
       </a>
-      {demoMode && (
-        <div className="demo-notice" role="status">
-          حالت پیش‌نمایش فعال است؛ برای داده واقعی Supabase را متصل کنید.
-        </div>
-      )}
+
       <AppHeader
+        cartCount={cart.reduce((n, l) => n + l.quantity, 0)}
         categories={categories}
         wishlistCount={likedProductIds.length}
       />
       {notice && (
         <div className={`store-notice is-${notice.type}`} role="status">
           <span>{notice.message}</span>
-          <button
-            type="button"
-            onClick={dismissNotice}
-            aria-label="بستن پیام"
-          >
+          <button type="button" onClick={dismissNotice} aria-label="بستن پیام">
             <X aria-hidden="true" />
           </button>
         </div>
       )}
-      <main id="main-content">
+      <main id="main-content" key={location.pathname}>
         <Outlet />
       </main>
-      <AppFooter />
+      {ready && <AppFooter />}
+      {demoMode && (
+        <div className="demo-notice">نسخه نمایشی · تغییرات فقط در این تب ذخیره می‌شوند</div>
+      )}
       <MobileNav />
     </>
   )

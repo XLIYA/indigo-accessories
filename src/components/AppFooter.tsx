@@ -1,6 +1,4 @@
-import { Instagram, Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import logo from '../assets/brand/logo.png'
 import { StarIcon } from './StarIcon'
 
 export function AppFooter() {
@@ -11,10 +9,7 @@ export function AppFooter() {
       </div>
       <div className="shell footer-grid">
         <div className="footer-brand">
-          <img src={logo} alt="Indigo Accessories" />
-          {/* <p>
-            اکسسوری‌هایی برای روزهایی که می‌خواهی کمی بیشتر شبیه خودت باشی.
-          </p> */}
+          <img src="/indigo.webp" alt="Indigo Accessories" />
         </div>
         <div>
           <h2>دسترسی سریع</h2>
@@ -23,16 +18,10 @@ export function AppFooter() {
           <Link to="/#reviews">نظرهای شما</Link>
         </div>
         <div>
-          <h2>با ما در تماس باش</h2>
-          <a href="mailto:hello@indigoaccessories.ir">
-            <Mail /> hello@indigoaccessories.ir
-          </a>
-          <a href="https://instagram.com" target="_blank" rel="noreferrer">
-            <Instagram /> indigo.accessories
-          </a>
-          <span>
-            <MapPin /> تهران، ایران
-          </span>
+          <h2>حساب من</h2>
+          <Link to="/profile">پروفایل</Link>
+          <Link to="/cart">سبد خرید</Link>
+          <Link to="/orders">سفارش‌های من</Link>
         </div>
       </div>
       <div className="footer-bottom shell">

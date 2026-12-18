@@ -12,12 +12,16 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
       {reviews.map((review) => (
         <article className="review-card" key={review.id}>
           <div className="review-author">
-            <span className="review-avatar">{review.reviewerAvatar}</span>
+            <span className="review-avatar">
+              {/^https?:/.test(review.reviewerAvatar) ? (
+                <img src={review.reviewerAvatar} alt="" />
+              ) : (
+                review.reviewerAvatar || review.reviewerName[0]
+              )}
+            </span>
             <div>
               <strong>{review.reviewerName}</strong>
-              <time dateTime={review.createdAt}>
-                {formatDate(review.createdAt)}
-              </time>
+              <time dateTime={review.createdAt}>{formatDate(review.createdAt)}</time>
             </div>
           </div>
           <div className="review-stars" aria-label={`${review.rating} از ۵`}>

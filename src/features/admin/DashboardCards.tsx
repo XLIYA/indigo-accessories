@@ -1,22 +1,26 @@
-import { Boxes, Eye, PackageX, Tags } from 'lucide-react'
-import type { DashboardMetrics } from '../../lib/types'
-import { formatNumber } from '../../lib/format'
-
-export function DashboardCards({ metrics }: { metrics: DashboardMetrics }) {
-  const cards = [
-    { label: 'محصول‌ها', value: metrics.products, icon: Boxes, tone: 'lime' },
-    { label: 'دسته‌ها', value: metrics.categories, icon: Tags, tone: 'periwinkle' },
-    { label: 'ناموجود', value: metrics.outOfStock, icon: PackageX, tone: 'pink' },
-    { label: 'کل بازدید', value: metrics.totalViews, icon: Eye, tone: 'ink' },
-  ]
-
+import { formatPrice, formatNumber } from '../../lib/format'
+export function DashboardCards({
+  amount,
+  count,
+  products,
+  low,
+}: {
+  amount: number
+  count: number
+  products: number
+  low: number
+}) {
   return (
-    <div className="dashboard-cards">
-      {cards.map(({ label, value, icon: Icon, tone }) => (
-        <article className={`dashboard-card tone-${tone}`} key={label}>
-          <Icon />
+    <div className="metrics">
+      {[
+        ['فروش نمایشی', formatPrice(amount)],
+        ['سفارش‌ها', formatNumber(count)],
+        ['محصولات', formatNumber(products)],
+        ['موجودی ۵ عدد یا کمتر', formatNumber(low)],
+      ].map(([label, n]) => (
+        <article key={label}>
           <span>{label}</span>
-          <strong>{formatNumber(value)}</strong>
+          <strong>{n}</strong>
         </article>
       ))}
     </div>

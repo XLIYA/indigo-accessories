@@ -17,18 +17,24 @@ export interface StoreContextValue {
   products: Product[]
   categories: Category[]
   reviews: Review[]
+  setReviews: React.Dispatch<React.SetStateAction<Review[]>>
   profile: Profile | null
   likedProductIds: string[]
   notice: StoreNotice | null
+  setProducts: React.Dispatch<React.SetStateAction<Product[]>>
+  notify: (message: string, type?: StoreNotice['type']) => void
+  ready: boolean
   demoMode: boolean
   toggleLike: (productId: string) => void
-  addReview: (input: ReviewInput) => Review
-  saveProduct: (input: ProductInput) => Product
-  deleteProduct: (productId: string) => void
-  saveCategory: (category: Category) => void
-  deleteCategory: (categoryId: string) => void
-  updateProfile: (patch: Partial<Profile>) => void
-  signOut: () => void
+  addReview: (input: ReviewInput) => Promise<boolean>
+  saveProduct: (input: ProductInput) => Promise<boolean>
+  deleteProduct: (productId: string) => Promise<boolean>
+  saveCategory: (category: Category) => Promise<boolean>
+  deleteCategory: (categoryId: string) => Promise<boolean>
+  updateProfile: (
+    patch: Partial<Pick<Profile, 'displayName' | 'avatarUrl'>>,
+  ) => Promise<boolean>
+  signOut: () => Promise<boolean>
   signInDemo: () => void
   incrementView: (productId: string) => void
   dismissNotice: () => void

@@ -1,13 +1,14 @@
-import braceletDetail from '../assets/products/bracelet-stack-detail.jpg'
-import braceletFront from '../assets/products/bracelet-stack-front.jpg'
-import summerBracelets from '../assets/products/bracelets-summer-lifestyle.jpg'
-import crescentDetail from '../assets/products/crescent-pendant-detail.jpg'
-import floralBracelets from '../assets/products/floral-bracelets-lifestyle.jpg'
-import midnightPearls from '../assets/products/midnight-pearls.jpg'
-import moonLifestyle from '../assets/products/moon-necklace-lifestyle.jpg'
-import moonSet from '../assets/products/moon-necklace-set.jpg'
-import orbitLifestyle from '../assets/products/orbit-necklace-lifestyle.jpg'
-import turquoiseLifestyle from '../assets/products/turquoise-bracelets-lifestyle.jpg'
+import collection from './collection.json'
+const braceletDetail = '/products/bracelet-stack-detail.jpg'
+const braceletFront = '/products/bracelet-stack-front.jpg'
+const summerBracelets = '/products/bracelets-summer-lifestyle.jpg'
+const crescentDetail = '/products/crescent-pendant-detail.jpg'
+const floralBracelets = '/products/floral-bracelets-lifestyle.jpg'
+const midnightPearls = '/products/midnight-pearls.jpg'
+const moonLifestyle = '/products/moon-necklace-lifestyle.jpg'
+const moonSet = '/products/moon-necklace-set.jpg'
+const orbitLifestyle = '/products/orbit-necklace-lifestyle.jpg'
+const turquoiseLifestyle = '/products/turquoise-bracelets-lifestyle.jpg'
 import type { Category, Product, Profile, Review } from './types'
 
 export const demoCategories: Category[] = [
@@ -33,6 +34,8 @@ export const demoCategories: Category[] = [
     image: moonSet,
   },
 ]
+
+demoCategories.push(...collection.categories)
 
 export const demoProducts: Product[] = [
   {
@@ -65,8 +68,7 @@ export const demoProducts: Product[] = [
     name: 'دستبند صدف موج',
     slug: 'shell-wave-bracelet',
     price: 980_000,
-    description:
-      'لایه‌های صدفی سبک با درخشش نرم برای استایل‌های روشن و مینیمال.',
+    description: 'لایه‌های صدفی سبک با درخشش نرم برای استایل‌های روشن و مینیمال.',
     usageText:
       'با لباس‌های سفید، کرم یا آبی روشن ست کنید و پس از استفاده با پارچه نرم تمیز شود.',
     images: [summerBracelets, braceletDetail],
@@ -89,10 +91,8 @@ export const demoProducts: Product[] = [
     name: 'دستبند گل‌ریز پاپ',
     slug: 'flower-pop-bangle',
     price: 1_120_000,
-    description:
-      'بنگل سفید با گل‌های صورتی ریز؛ بازیگوش، نوستالژیک و مناسب استایل روز.',
-    usageText:
-      'در کنار بنگل‌های فلزی ساده استفاده کنید تا طرح گل‌ها بیشتر دیده شود.',
+    description: 'بنگل سفید با گل‌های صورتی ریز؛ بازیگوش، نوستالژیک و مناسب استایل روز.',
+    usageText: 'در کنار بنگل‌های فلزی ساده استفاده کنید تا طرح گل‌ها بیشتر دیده شود.',
     images: [floralBracelets, summerBracelets],
     categories: [demoCategories[0], demoCategories[2]],
     tags: ['گل', 'صورتی', 'بنگل', 'دستبند'],
@@ -138,8 +138,7 @@ export const demoProducts: Product[] = [
     name: 'رشته مروارید دارک‌مود',
     slug: 'dark-mood-pearls',
     price: 1_670_000,
-    description:
-      'مرواریدهای درشت در طیف بنفش، نفتی و دودی برای یک استایل شبانه متفاوت.',
+    description: 'مرواریدهای درشت در طیف بنفش، نفتی و دودی برای یک استایل شبانه متفاوت.',
     usageText:
       'به‌صورت تک‌رشته یا همراه آویز هلال استفاده شود. در جعبه پارچه‌ای نگهداری کنید.',
     images: [midnightPearls, moonSet, orbitLifestyle],
@@ -158,6 +157,8 @@ export const demoProducts: Product[] = [
     averageRating: 4.8,
   },
 ]
+
+export const previewProducts: Product[] = [...collection.products, ...demoProducts]
 
 export const demoReviews: Review[] = [
   {

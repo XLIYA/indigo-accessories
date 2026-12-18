@@ -1,0 +1,33 @@
+import { useState, type ReactNode } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { formatNumber } from '../../lib/format'
+export function Paged<T>({ rows, render }: { rows: T[]; render: (row: T) => ReactNode }) {
+  const [page, setPage] = useState(1),
+    last = Math.max(1, Math.ceil(rows.length / 8)),
+    current = Math.min(last, page)
+  if (!rows.length) return <p className="empty-state">موردی پیدا نشد.</p>
+  return (
+    <>
+      {rows.slice((current - 1) * 8, current * 8).map(render)}
+      {last > 1 && (
+        <div className="pager">
+          <button
+            aria-label="قبلی"
+            disabled={current === 1}
+            onClick={() => setPage(current - 1)}
+          >
+            <ChevronRight />
+          </button>
+          صفحه {formatNumber(current)} از {formatNumber(last)}
+          <button
+            aria-label="بعدی"
+            disabled={current === last}
+            onClick={() => setPage(current + 1)}
+          >
+            <ChevronLeft />
+          </button>
+        </div>
+      )}
+    </>
+  )
+}

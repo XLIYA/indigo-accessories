@@ -1,13 +1,6 @@
 import type { User } from '@supabase/supabase-js'
 import { supabase } from './supabase'
-import type {
-  Category,
-  Product,
-  ProductInput,
-  Profile,
-  Review,
-  ReviewInput,
-} from './types'
+import type { Category, Product, ProductInput, Profile, Review, ReviewInput } from './types'
 
 interface CatalogSnapshot {
   products: Product[]
@@ -28,14 +21,15 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
     productCategoriesResult,
     imagesResult,
     reviewsResult,
-    profilesResult,
   ] = await Promise.all([
     client.from('categories').select('*').order('name'),
     client.from('products').select('*').order('created_at', { ascending: false }),
     client.from('product_categories').select('product_id, category_id'),
     client.from('product_images').select('*').order('sort_order'),
-    client.from('reviews').select('*').order('created_at', { ascending: false }),
-    client.from('profiles').select('id, display_name, avatar_url'),
+    client
+      .from('reviews')
+      .select('*, profiles(display_name,avatar_url)')
+      .order('created_at', { ascending: false }),
   ])
 
   const firstError = [
@@ -44,7 +38,6 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
     productCategoriesResult.error,
     imagesResult.error,
     reviewsResult.error,
-    profilesResult.error,
   ].find(Boolean)
   if (firstError) throw firstError
 
@@ -56,18 +49,12 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
     image: row.image_url ?? '',
   }))
   const categoryMap = new Map(categories.map((item) => [item.id, item]))
-  const profileMap = new Map(
-    (profilesResult.data ?? []).map((row) => [row.id, row]),
-  )
 
   const products: Product[] = (productsResult.data ?? []).map((row) => {
     const productReviews = (reviewsResult.data ?? []).filter(
       (review) => review.product_id === row.id,
     )
-    const ratingTotal = productReviews.reduce(
-      (sum, review) => sum + review.rating,
-      0,
-    )
+    const ratingTotal = productReviews.reduce((sum, review) => sum + review.rating, 0)
     return {
       id: row.id,
       name: row.name,
@@ -86,26 +73,24 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
       specs: row.specs ?? [],
       inStock: row.in_stock,
       stockQuantity: row.stock_quantity,
+      variants: row.variants ?? [],
       featured: row.featured,
       viewCount: row.view_count,
       likeCount: row.like_count ?? 0,
       reviewCount: productReviews.length,
-      averageRating: productReviews.length
-        ? ratingTotal / productReviews.length
-        : 0,
+      averageRating: productReviews.length ? ratingTotal / productReviews.length : 0,
     }
   })
 
   const reviews: Review[] = (reviewsResult.data ?? []).map((row) => {
-    const author = profileMap.get(row.user_id)
+    const author = row.profiles
     return {
       id: row.id,
       type: row.type,
       productId: row.product_id,
       userId: row.user_id,
       reviewerName: author?.display_name ?? 'کاربر ایندیگو',
-      reviewerAvatar:
-        author?.avatar_url ?? author?.display_name?.slice(0, 1) ?? 'ا',
+      reviewerAvatar: author?.avatar_url ?? author?.display_name?.slice(0, 1) ?? 'ا',
       rating: row.rating,
       comment: row.comment,
       createdAt: row.created_at,
@@ -151,11 +136,7 @@ export async function syncLike(
   const client = ensureClient()
   const query = liked
     ? client.from('likes').insert({ user_id: userId, product_id: productId })
-    : client
-        .from('likes')
-        .delete()
-        .eq('user_id', userId)
-        .eq('product_id', productId)
+    : client.from('likes').delete().eq('user_id', userId).eq('product_id', productId)
   const { error } = await query
   if (error) throw error
 }
@@ -163,9 +144,11 @@ export async function syncLike(
 export async function insertReview(
   userId: string,
   input: ReviewInput,
+  id: string,
 ): Promise<void> {
   const client = ensureClient()
   const { error } = await client.from('reviews').insert({
+    id,
     type: input.type,
     product_id: input.productId ?? null,
     user_id: userId,
@@ -175,50 +158,34 @@ export async function insertReview(
   if (error) throw error
 }
 
-export async function upsertProduct(input: ProductInput): Promise<void> {
+export async function upsertProduct(
+  input: ProductInput,
+  previous?: Product,
+): Promise<void> {
   const client = ensureClient()
-  const id = input.id ?? crypto.randomUUID()
-  const { error } = await client.from('products').upsert({
-    id,
-    name: input.name,
-    slug: input.slug,
-    price: input.price,
-    description: input.description,
-    usage_text: input.usageText,
-    specs: input.specs,
-    tags: input.tags,
-    in_stock: input.inStock,
-    stock_quantity: input.stockQuantity,
-    featured: input.featured,
+  const { error } = await client.rpc('save_product', {
+    item: {
+      ...input,
+      ...(previous
+        ? {
+            expectedQuantity: previous.stockQuantity,
+            expectedVariants: previous.variants ?? [],
+          }
+        : {}),
+      variants: input.variants ?? [],
+    },
   })
   if (error) throw error
-
-  await Promise.all([
-    client.from('product_categories').delete().eq('product_id', id),
-    client.from('product_images').delete().eq('product_id', id),
-  ])
-  if (input.categories.length) {
-    await client.from('product_categories').insert(
-      input.categories.map((category) => ({
-        product_id: id,
-        category_id: category.id,
-      })),
-    )
-  }
-  if (input.images.length) {
-    await client.from('product_images').insert(
-      input.images.map((url, index) => ({
-        product_id: id,
-        url,
-        sort_order: index,
-      })),
-    )
-  }
 }
 
 export async function removeProduct(productId: string): Promise<void> {
   const client = ensureClient()
-  const { error } = await client.from('products').delete().eq('id', productId)
+  const { error } = await client
+    .from('products')
+    .delete()
+    .eq('id', productId)
+    .select('id')
+    .single()
   if (error) throw error
 }
 
@@ -236,17 +203,19 @@ export async function upsertCategory(category: Category): Promise<void> {
 
 export async function removeCategory(categoryId: string): Promise<void> {
   const client = ensureClient()
-  const { error } = await client.from('categories').delete().eq('id', categoryId)
+  const { error } = await client
+    .from('categories')
+    .delete()
+    .eq('id', categoryId)
+    .select('id')
+    .single()
   if (error) throw error
 }
 
-export async function increaseProductView(
-  productId: string,
-  userId: string,
-): Promise<void> {
-  const client = ensureClient()
-  const { error } = await client
-    .from('product_view_events')
-    .insert({ product_id: productId, user_id: userId })
-  if (error && error.code !== '23505') throw error
+export async function increaseProductView(productId: string): Promise<boolean> {
+  const { data, error } = await ensureClient().rpc('record_product_view', {
+    pid: productId,
+  })
+  if (error) throw error
+  return data === true
 }

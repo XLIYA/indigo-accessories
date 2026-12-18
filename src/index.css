@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Luckiest+Guy&display=swap');
+@font-face{font-family:Lalezar;src:url('/fonts/lalezar-arabic-400-normal.woff2');font-display:swap}
+@font-face{font-family:'Luckiest Guy';src:url('/fonts/luckiest-guy-latin-400-normal.woff2');font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('/fonts/vazirmatn-arabic-400-normal.woff2');font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('/fonts/vazirmatn-arabic-700-normal.woff2');font-weight:700;font-display:swap}
 
 :root {
   --color-ink: #151611;
@@ -15,7 +18,7 @@
   --radius-lg: 38px;
   --font-display-fa: 'Lalezar', Tahoma, sans-serif;
   --font-display-en: 'Luckiest Guy', Impact, sans-serif;
-  --font-body: Tahoma, 'Segoe UI', Arial, sans-serif;
+  --font-body: Vazirmatn,Tahoma, 'Segoe UI', Arial, sans-serif;
   color: var(--color-ink);
   background: var(--color-cream);
   font-family: var(--font-body);

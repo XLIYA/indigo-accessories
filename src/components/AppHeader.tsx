@@ -1,23 +1,17 @@
-import {
-  ChevronDown,
-  Heart,
-  Menu,
-  Search,
-  UserRound,
-  X,
-} from 'lucide-react'
+import { ShoppingBag, ChevronDown, Heart, Menu, Search, UserRound, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import logo from '../assets/brand/logo.png'
 import type { Category } from '../lib/types'
 
 interface AppHeaderProps {
   categories: Category[]
+  cartCount?: number
   wishlistCount?: number
 }
 
 export function AppHeader({
   categories,
+  cartCount = 0,
   wishlistCount = 0,
 }: AppHeaderProps) {
   const [open, setOpen] = useState(false)
@@ -77,13 +71,10 @@ export function AppHeader({
           aria-label="صفحه اصلی ایندیگو"
           onClick={closeNavigation}
         >
-          <img src={logo} alt="Indigo Accessories" className="brand-logo" />
+          <img src="/indigo.webp" alt="Indigo Accessories" width="360" height="203" className="brand-logo" />
         </Link>
 
-        <nav
-          className={`main-nav ${open ? 'is-open' : ''}`}
-          aria-label="منوی اصلی"
-        >
+        <nav className={`main-nav ${open ? 'is-open' : ''}`} aria-label="منوی اصلی">
           <NavLink to="/" end onClick={closeNavigation}>
             خانه
           </NavLink>
@@ -115,7 +106,6 @@ export function AppHeader({
                     onClick={closeNavigation}
                   >
                     <span>{category.name}</span>
-                    <small>{category.description}</small>
                   </Link>
                 ))}
               </div>
@@ -127,30 +117,32 @@ export function AppHeader({
         </nav>
 
         <div className="header-actions">
-          <Link
-            to="/shop?focus=search"
-            className="icon-button"
-            aria-label="جست‌وجو"
-          >
+          <Link to="/shop?focus=search" className="icon-button" aria-label="جست‌وجو">
             <Search />
           </Link>
           <Link
-            to="/favorites"
-            className="icon-button has-count"
-            aria-label={`پسندیده‌ها، ${wishlistCount.toLocaleString('fa-IR')} محصول`}
+            to="/cart"
+            className="icon-button has-count bag-link"
+            aria-label={'سبد خرید، ' + cartCount.toLocaleString('fa-IR') + ' محصول'}
           >
-            <Heart />
-            {wishlistCount > 0 && (
-              <span className="action-count">
-                {wishlistCount.toLocaleString('fa-IR')}
+            <ShoppingBag />
+            {cartCount > 0 && (
+              <span key={cartCount} className="action-count">
+                {cartCount.toLocaleString('fa-IR')}
               </span>
             )}
           </Link>
           <Link
-            to="/profile"
-            className="icon-button profile-link"
-            aria-label="پروفایل"
+            className="icon-button has-count header-heart"
+            to="/favorites"
+            aria-label={`پسندیده‌ها، ${wishlistCount.toLocaleString('fa-IR')} محصول`}
           >
+            <Heart />
+            {wishlistCount > 0 && (
+              <span className="action-count">{wishlistCount.toLocaleString('fa-IR')}</span>
+            )}
+          </Link>
+          <Link to="/profile" className="icon-button profile-link" aria-label="پروفایل">
             <UserRound />
           </Link>
         </div>

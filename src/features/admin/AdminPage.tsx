@@ -1,127 +1,147 @@
-import { Edit3, ExternalLink, Plus, Search, Trash2 } from 'lucide-react'
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useStore } from '../../context/useStore'
-import { InstallAppCard } from '../pwa/InstallAppCard'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import {
-  OfflineAdminNotice,
-} from '../pwa/OnlineStatus'
+  Boxes,
+  ChartNoAxesCombined,
+  ReceiptText,
+  Package,
+  LogOut,
+  ArrowUpLeft,
+  PanelRight,
+  Tags,
+  Menu,
+  X,
+  MessageCircle,
+} from 'lucide-react'
+import { useStore } from '../../context/useStore'
+import { useCart } from '../cart/useCart'
+import { OfflineAdminNotice } from '../pwa/OnlineStatus'
 import { useOnlineStatus } from '../pwa/useOnlineStatus'
-import { formatNumber, formatPrice } from '../../lib/format'
-import type { Product } from '../../lib/types'
-import { canAccessAdmin } from './admin-utils'
 import { CategoryManager } from './CategoryManager'
-import { DashboardCards } from './DashboardCards'
-import { ProductEditor } from './ProductEditor'
-
+import { canAccessAdmin } from './admin-utils'
+import './panel.css'
+import { Dashboard } from './Dashboard'
+import { Orders } from './Orders'
+import { Catalog } from './Catalog'
+import { Reviews } from './Reviews'
+const tabs = [
+  ['dashboard', 'داشبورد فروش', ChartNoAxesCombined],
+  ['orders', 'سفارش‌ها', ReceiptText],
+  ['products', 'محصولات', Package],
+  ['inventory', 'قیمت و موجودی', Boxes],
+  ['categories', 'دسته‌بندی‌ها', Tags],
+  ['reviews', 'نظرها', MessageCircle],
+] as const
 export function AdminPage() {
-  const { products, categories, profile, deleteProduct } = useStore()
-  const [query, setQuery] = useState('')
-  const [editorProduct, setEditorProduct] = useState<Product | 'new' | null>(null)
-  const online = useOnlineStatus()
-
-  const visibleProducts = products.filter((product) =>
-    product.name.includes(query.trim()),
-  )
-  const metrics = useMemo(
-    () => ({
-      products: products.length,
-      categories: categories.length,
-      outOfStock: products.filter((product) => !product.inStock).length,
-      totalViews: products.reduce((sum, product) => sum + product.viewCount, 0),
-    }),
-    [categories.length, products],
-  )
-
-  if (!profile || !canAccessAdmin(profile)) {
+  const { profile, signOut, demoMode, notice, dismissNotice } = useStore(),
+    { loading, error, reload } = useCart()
+  const online = useOnlineStatus(),
+    navigate = useNavigate(),
+    path = useLocation().pathname
+  const [small, setSmall] = useState(false),
+    [open, setOpen] = useState(false)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [path])
+  const tab = tabs.find(([id]) => path.split('/')[2] === id)
+  if (!profile || !canAccessAdmin(profile))
     return (
-      <div className="not-found shell">
+      <main className="not-found shell">
         <h1>دسترسی به این بخش محدود است</h1>
-        <p>فقط مدیر فروشگاه می‌تواند این صفحه را ببیند.</p>
-        <Link to="/" className="button button-dark">بازگشت به خانه</Link>
-      </div>
-    )
-  }
-
-  return (
-    <div className="admin-page shell">
-      <header className="admin-header">
-        <div>
-          <span className="eyebrow latin">INDIGO CONTROL ROOM</span>
-          <h1>پنل مدیریت</h1>
-          <p>سلام {profile.displayName}؛ وضعیت امروز فروشگاه اینجاست.</p>
-        </div>
-        <Link to="/" className="button button-ghost">
-          مشاهده فروشگاه <ExternalLink />
+        <Link className="button button-dark" to={profile ? '/' : '/auth?next=admin'}>
+          {profile ? 'بازگشت به خانه' : 'ورود مدیر'}
         </Link>
-      </header>
-
-      <InstallAppCard />
-      {!online && <OfflineAdminNotice />}
-
-      <DashboardCards metrics={metrics} />
-
-      <fieldset className="admin-online-actions" disabled={!online}>
-        <section className="admin-section">
-          <div className="admin-section-heading">
-            <div>
-              <span className="eyebrow latin">CATALOG</span>
-              <h2>محصول‌ها</h2>
-            </div>
-            <button type="button" className="button button-dark" onClick={() => setEditorProduct('new')}>
-              <Plus /> محصول جدید
-            </button>
-          </div>
-          <label className="admin-search">
-            <Search />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جست‌وجوی نام محصول..." />
-          </label>
-          <div className="admin-product-list">
-            {visibleProducts.map((product) => (
-              <article key={product.id}>
-                <img src={product.images[0]} alt="" />
-                <div className="admin-product-main">
-                  <strong>{product.name}</strong>
-                  <span>{formatPrice(product.price)}</span>
-                </div>
-                <div className="admin-product-stats">
-                  <span>{formatNumber(product.stockQuantity)} موجود</span>
-                  <span>{formatNumber(product.viewCount)} بازدید</span>
-                  <span>{formatNumber(product.likeCount)} پسند</span>
-                </div>
-                <span className={`admin-stock ${product.inStock ? 'is-in' : 'is-out'}`}>
-                  {product.inStock ? 'موجود' : 'ناموجود'}
-                </span>
-                <div className="admin-row-actions">
-                  <button type="button" onClick={() => setEditorProduct(product)} aria-label={`ویرایش ${product.name}`}>
-                    <Edit3 />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`حذف ${product.name}`}
-                    onClick={() => {
-                      if (window.confirm(`محصول «${product.name}» حذف شود؟`)) {
-                        deleteProduct(product.id)
-                      }
-                    }}
-                  >
-                    <Trash2 />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <CategoryManager />
-
-        {editorProduct && (
-          <ProductEditor
-            product={editorProduct === 'new' ? undefined : editorProduct}
-            onDone={() => setEditorProduct(null)}
-          />
+      </main>
+    )
+  if (!tab) return <Navigate replace to="/admin/dashboard" />
+  return (
+    <div
+      className={'panel ' + (small ? 'mini ' : '') + (open ? 'expanded' : '')}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setOpen(false)
+      }}
+    >
+      {open && (
+        <button className="shade" aria-label="بستن" onClick={() => setOpen(false)} />
+      )}
+      <aside>
+        <Link to="/">
+          <img src="/indigo.webp" alt="ایندیگو" />
+        </Link>
+        <button className="close-side" onClick={() => setOpen(false)} aria-label="بستن منو">
+          <X />
+        </button>
+        <small>فضای مدیریت</small>
+        {tabs.map(([id, label, Icon]) => (
+          <NavLink
+            key={id}
+            onClick={() => setOpen(false)}
+            title={label}
+            to={'/admin/' + id}
+          >
+            <Icon />
+            <span>{label}</span>
+          </NavLink>
+        ))}
+        <Link title="فروشگاه" to="/">
+          <ArrowUpLeft />
+          <span>مشاهده فروشگاه</span>
+        </Link>
+        <footer>
+          <strong>{profile.displayName}</strong>
+          <button
+            title="خروج"
+            onClick={async () => {
+              if (await signOut()) navigate('/auth?next=admin')
+            }}
+          >
+            <LogOut />
+            <span>خروج از حساب</span>
+          </button>
+        </footer>
+      </aside>
+      <main>
+        <header>
+          <button
+            aria-label="تغییر اندازه منو"
+            className="collapse"
+            onClick={() => setSmall(!small)}
+          >
+            <PanelRight />
+          </button>
+          <button aria-label="منوی مدیریت" className="drawer" onClick={() => setOpen(true)}>
+            <Menu />
+          </button>
+          <h1>{tab[1]}</h1>
+          <Link to="/">
+            فروشگاه <ArrowUpLeft />
+          </Link>
+        </header>
+        {demoMode && <small>پیش‌نمایش · سفارش‌های نمونه</small>}
+        {notice && (
+          <button className="panel-notice" onClick={dismissNotice}>
+            {notice.message} <X />
+          </button>
         )}
-      </fieldset>
+        {!online && <OfflineAdminNotice />}
+        <fieldset disabled={!online} key={tab[0]}>
+          {loading && (tab[0] === 'orders' || tab[0] === 'dashboard') ? (
+            <p>در حال دریافت سفارش‌ها…</p>
+          ) : error && (tab[0] === 'orders' || tab[0] === 'dashboard') ? (
+            <button onClick={reload}>دریافت سفارش‌ها ناموفق بود. تلاش دوباره</button>
+          ) : tab[0] === 'dashboard' ? (
+            <Dashboard />
+          ) : tab[0] === 'orders' ? (
+            <Orders />
+          ) : tab[0] === 'categories' ? (
+            <CategoryManager />
+          ) : tab[0] === 'reviews' ? (
+            <Reviews />
+          ) : (
+            <Catalog inventory={tab[0] === 'inventory'} />
+          )}
+        </fieldset>
+      </main>
     </div>
   )
 }

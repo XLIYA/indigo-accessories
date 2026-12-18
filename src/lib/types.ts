@@ -26,6 +26,7 @@ export interface Product {
   tags: string[]
   specs: ProductSpec[]
   inStock: boolean
+  variants?: { name: string; hex: string; quantity: number }[]
   stockQuantity: number
   featured: boolean
   viewCount: number
@@ -81,4 +82,25 @@ export interface DashboardMetrics {
   categories: number
   outOfStock: number
   totalViews: number
+}
+
+export type Status = 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
+export interface Line {
+  id: string
+  color: string
+  quantity: number
+}
+export interface Order {
+  id: string
+  user_id: string
+  recipient: string
+  phone: string
+  address: string
+  payment: 'paid' | 'failed'
+  delivery: 'morning' | 'evening'
+  items: (Line & { name: string; price: number; image: string })[]
+  total: number
+  created_at: string
+  status: Status
+  history: { status: Status; at: string }[]
 }

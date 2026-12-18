@@ -1,12 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import {
-  demoCategories,
-  demoProducts,
-  demoProfile,
-  demoReviews,
-} from '../lib/demo-data'
+import { demoCategories, demoProducts, demoProfile, demoReviews } from '../lib/demo-data'
 import type { StoreContextValue } from './store-context'
 import { StoreProvider } from './StoreContext'
 import { useStore } from './useStore'
@@ -27,8 +22,11 @@ vi.mock('../lib/supabase', () => ({
           },
         },
       }),
-      onAuthStateChange: vi.fn().mockReturnValue({
-        data: { subscription: { unsubscribe: vi.fn() } },
+      onAuthStateChange: vi.fn().mockImplementation((cb) => {
+        queueMicrotask(() => cb('INITIAL_SESSION', { user: demoProfile }))
+        return {
+          data: { subscription: { unsubscribe: vi.fn() } },
+        }
       }),
       signOut: vi.fn(),
     },
@@ -61,15 +59,10 @@ function LikeHarness() {
   return (
     <>
       <span>{store.profile ? 'آماده' : 'در حال بارگذاری'}</span>
-      <button
-        type="button"
-        onClick={() => store.toggleLike(demoProducts[0].id)}
-      >
+      <button type="button" onClick={() => store.toggleLike(demoProducts[0].id)}>
         پسندیدن
       </button>
-      <span data-testid="liked-products">
-        {store.likedProductIds.join(',')}
-      </span>
+      <span data-testid="liked-products">{store.likedProductIds.join(',')}</span>
       {store.notice && <div role="status">{store.notice.message}</div>}
     </>
   )
@@ -95,13 +88,9 @@ describe('StoreProvider mutations', () => {
     await user.click(screen.getByRole('button', { name: 'پسندیدن' }))
 
     await waitFor(() => {
-      expect(screen.getByRole('status')).toHaveTextContent(
-        'پسندیده ذخیره نشد',
-      )
+      expect(screen.getByRole('status')).toHaveTextContent('پسندیده ذخیره نشد')
     })
     expect(screen.getByRole('status')).toBeVisible()
-    expect(screen.getByTestId('liked-products')).not.toHaveTextContent(
-      demoProducts[0].id,
-    )
+    expect(screen.getByTestId('liked-products')).not.toHaveTextContent(demoProducts[0].id)
   })
 })

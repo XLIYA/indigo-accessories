@@ -2,21 +2,11 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
-import {
-  StoreContext,
-  type StoreContextValue,
-} from '../../context/store-context'
-import {
-  demoCategories,
-  demoProducts,
-  demoProfile,
-  demoReviews,
-} from '../../lib/demo-data'
+import { StoreContext, type StoreContextValue } from '../../context/store-context'
+import { demoCategories, demoProducts, demoProfile, demoReviews } from '../../lib/demo-data'
 import { FavoritesPage } from './FavoritesPage'
 
-function createStore(
-  overrides: Partial<StoreContextValue> = {},
-): StoreContextValue {
+function createStore(overrides: Partial<StoreContextValue> = {}): StoreContextValue {
   return {
     products: demoProducts,
     categories: demoCategories,
@@ -24,7 +14,11 @@ function createStore(
     profile: demoProfile,
     likedProductIds: [demoProducts[0].id],
     notice: null,
+    ready: true,
     demoMode: true,
+    setReviews: vi.fn(),
+    setProducts: vi.fn(),
+    notify: vi.fn(),
     toggleLike: vi.fn(),
     addReview: vi.fn(),
     saveProduct: vi.fn(),
@@ -54,9 +48,7 @@ describe('FavoritesPage', () => {
       </MemoryRouter>,
     )
 
-    expect(
-      screen.getByRole('heading', { name: 'پسندیده‌های تو' }),
-    ).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'پسندیده‌های تو' })).toBeVisible()
     expect(screen.getByText(demoProducts[0].name)).toBeVisible()
 
     await user.click(

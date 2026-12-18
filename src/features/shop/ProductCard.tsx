@@ -9,11 +9,7 @@ interface ProductCardProps {
   onToggleLike: (productId: string) => void
 }
 
-export function ProductCard({
-  product,
-  liked,
-  onToggleLike,
-}: ProductCardProps) {
+export function ProductCard({ product, liked, onToggleLike }: ProductCardProps) {
   return (
     <article className="product-card">
       <Link
@@ -29,9 +25,7 @@ export function ProductCard({
             loading="lazy"
           />
           {!product.inStock && <span className="stock-badge">ناموجود</span>}
-          {product.featured && product.inStock && (
-            <span className="new-badge latin">BEST</span>
-          )}
+          {product.featured && product.inStock && <span className="new-badge">ویژه</span>}
         </div>
         <div className="product-meta">
           <div>

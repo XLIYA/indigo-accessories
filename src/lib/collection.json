@@ -1,0 +1,722 @@
+{
+  "categories": [
+    {
+      "id": "10000000-0000-4000-8000-000000000010",
+      "name": "گوشواره",
+      "slug": "earrings",
+      "description": "",
+      "image": "/catalog/183-0.webp"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000011",
+      "name": "کیف",
+      "slug": "bags",
+      "description": "",
+      "image": "/catalog/174-0.webp"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000012",
+      "name": "عینک",
+      "slug": "glasses",
+      "description": "",
+      "image": "/catalog/157-0.webp"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000013",
+      "name": "ساعت",
+      "slug": "watches",
+      "description": "",
+      "image": "/catalog/193-0.webp"
+    }
+  ],
+  "products": [
+    {
+      "id": "20000000-0000-4000-8000-000000000183",
+      "slug": "mint-check",
+      "name": "گوشواره شطرنجی پسته",
+      "price": 360000,
+      "description": "حلقه‌های درشت با طرح شطرنجی و قفل میخی، مناسب کنار موهای جمع‌شده.",
+      "usageText": "بعد از استفاده با دستمال خشک تمیز و در جعبه جدا نگهداری کنید.",
+      "images": [
+        "/catalog/183-0.webp",
+        "/catalog/183-1.webp",
+        "/catalog/183-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000010",
+          "name": "گوشواره",
+          "slug": "earrings",
+          "description": "",
+          "image": "/catalog/183-0.webp"
+        }
+      ],
+      "tags": [
+        "سبز",
+        "سفید"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "سبز و سفید"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 3,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000174",
+      "slug": "sky-tote",
+      "name": "کیف آبی آسمان",
+      "price": 1540000,
+      "description": "فرم ذوزنقه‌ای با دو دسته کوتاه و فضای کافی برای دفتر و وسایل روزانه.",
+      "usageText": "برای حفظ فرم کیف، هنگام نگهداری داخل آن کاغذ نرم بگذارید.",
+      "images": [
+        "/catalog/174-0.webp",
+        "/catalog/174-1.webp",
+        "/catalog/174-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000011",
+          "name": "کیف",
+          "slug": "bags",
+          "description": "",
+          "image": "/catalog/174-0.webp"
+        }
+      ],
+      "tags": [
+        "آبی روشن"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "آبی روشن"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 4,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000157",
+      "slug": "pixel-party",
+      "name": "عینک پیکسلی",
+      "price": 490000,
+      "description": "فریم پله‌ای با طرح پیکسلی برای مهمانی و عکاسی.",
+      "usageText": "با دستمال میکروفایبر تمیز کنید و در قاب بگذارید.",
+      "images": [
+        "/catalog/157-0.webp",
+        "/catalog/157-1.webp",
+        "/catalog/157-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000012",
+          "name": "عینک",
+          "slug": "glasses",
+          "description": "",
+          "image": "/catalog/157-0.webp"
+        }
+      ],
+      "tags": [
+        "قرمز"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "قرمز"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 5,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000193",
+      "slug": "blue-hour",
+      "name": "ساعت نیمه‌شب",
+      "price": 2280000,
+      "description": "صفحه سرمه‌ای با نشانگرهای خطی و بند فلزی طلایی.",
+      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
+      "images": [
+        "/catalog/193-0.webp",
+        "/catalog/193-1.webp",
+        "/catalog/193-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000013",
+          "name": "ساعت",
+          "slug": "watches",
+          "description": "",
+          "image": "/catalog/193-0.webp"
+        }
+      ],
+      "tags": [
+        "طلایی",
+        "سرمه‌ای"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "طلایی و سرمه‌ای"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 6,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000182",
+      "slug": "jade-drop",
+      "name": "گوشواره قطره یشم",
+      "price": 620000,
+      "description": "آویز اشکی تراش‌دار با قاب طلایی که با حرکت سر نور را بازتاب می‌دهد.",
+      "usageText": "بعد از استفاده با دستمال خشک تمیز و در جعبه جدا نگهداری کنید.",
+      "images": [
+        "/catalog/182-0.webp",
+        "/catalog/182-1.webp",
+        "/catalog/182-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000010",
+          "name": "گوشواره",
+          "slug": "earrings",
+          "description": "",
+          "image": "/catalog/183-0.webp"
+        }
+      ],
+      "tags": [
+        "سبز تیره"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "سبز تیره"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 7,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000184",
+      "slug": "palm-leaf",
+      "name": "گوشواره برگ انجیری",
+      "price": 280000,
+      "description": "آویز پهن با برش‌های برگ انجیری و میخ دایره‌ای تیره.",
+      "usageText": "بعد از استفاده با دستمال خشک تمیز و در جعبه جدا نگهداری کنید.",
+      "images": [
+        "/catalog/184-0.webp",
+        "/catalog/184-1.webp",
+        "/catalog/184-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000010",
+          "name": "گوشواره",
+          "slug": "earrings",
+          "description": "",
+          "image": "/catalog/183-0.webp"
+        }
+      ],
+      "tags": [
+        "خردلی"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "خردلی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 8,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000172",
+      "slug": "indigo-bag",
+      "name": "کیف دستی نیلی",
+      "price": 1280000,
+      "description": "بدنه مستطیلی ایستاده با دسته‌های گرد و جیب بیرونی.",
+      "usageText": "برای حفظ فرم کیف، هنگام نگهداری داخل آن کاغذ نرم بگذارید.",
+      "images": [
+        "/catalog/172-0.webp",
+        "/catalog/172-1.webp",
+        "/catalog/172-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000011",
+          "name": "کیف",
+          "slug": "bags",
+          "description": "",
+          "image": "/catalog/174-0.webp"
+        }
+      ],
+      "tags": [
+        "نیلی"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "نیلی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 9,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000173",
+      "slug": "caramel-bag",
+      "name": "کیف کاراملی",
+      "price": 1750000,
+      "description": "کیف دوشی با دسته بلند، بدنه نرم و زیپ جلویی برای وسایل کوچک.",
+      "usageText": "برای حفظ فرم کیف، هنگام نگهداری داخل آن کاغذ نرم بگذارید.",
+      "images": [
+        "/catalog/173-0.webp",
+        "/catalog/173-1.webp",
+        "/catalog/173-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000011",
+          "name": "کیف",
+          "slug": "bags",
+          "description": "",
+          "image": "/catalog/174-0.webp"
+        }
+      ],
+      "tags": [
+        "قهوه‌ای"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "قهوه‌ای"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 10,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000175",
+      "slug": "snow-pack",
+      "name": "کوله برفی",
+      "price": 1390000,
+      "description": "کوله کوچک با درپوش یک‌تکه و بندهای قابل تنظیم.",
+      "usageText": "برای حفظ فرم کیف، هنگام نگهداری داخل آن کاغذ نرم بگذارید.",
+      "images": [
+        "/catalog/175-0.webp",
+        "/catalog/175-1.webp",
+        "/catalog/175-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000011",
+          "name": "کیف",
+          "slug": "bags",
+          "description": "",
+          "image": "/catalog/174-0.webp"
+        }
+      ],
+      "tags": [
+        "سفید"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "سفید"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 11,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000176",
+      "slug": "black-bag",
+      "name": "کیف دستی شب",
+      "price": 1690000,
+      "description": "کیف دسته‌کوتاه با یراق طلایی و بدنه مشکی ساده.",
+      "usageText": "برای حفظ فرم کیف، هنگام نگهداری داخل آن کاغذ نرم بگذارید.",
+      "images": [
+        "/catalog/176-0.webp",
+        "/catalog/176-1.webp",
+        "/catalog/176-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000011",
+          "name": "کیف",
+          "slug": "bags",
+          "description": "",
+          "image": "/catalog/174-0.webp"
+        }
+      ],
+      "tags": [
+        "مشکی"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "مشکی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 3,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000154",
+      "slug": "retro-shade",
+      "name": "عینک رترو",
+      "price": 810000,
+      "description": "فریم تیره با گوشه‌های کشیده و عدسی یکدست دودی.",
+      "usageText": "با دستمال میکروفایبر تمیز کنید و در قاب بگذارید.",
+      "images": [
+        "/catalog/154-0.webp",
+        "/catalog/154-1.webp",
+        "/catalog/154-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000012",
+          "name": "عینک",
+          "slug": "glasses",
+          "description": "",
+          "image": "/catalog/157-0.webp"
+        }
+      ],
+      "tags": [
+        "دودی"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "دودی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 4,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000155",
+      "slug": "mist-aviator",
+      "name": "عینک خلبانی مه",
+      "price": 920000,
+      "description": "پل فلزی دوبل و عدسی‌های اشکی با طیف خاکستری.",
+      "usageText": "با دستمال میکروفایبر تمیز کنید و در قاب بگذارید.",
+      "images": [
+        "/catalog/155-0.webp",
+        "/catalog/155-1.webp",
+        "/catalog/155-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000012",
+          "name": "عینک",
+          "slug": "glasses",
+          "description": "",
+          "image": "/catalog/157-0.webp"
+        }
+      ],
+      "tags": [
+        "خاکستری"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "خاکستری"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 5,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000156",
+      "slug": "mint-frame",
+      "name": "عینک نعناعی",
+      "price": 740000,
+      "description": "فریم چندضلعی باریک با شیشه سبز و دسته‌های مشکی.",
+      "usageText": "با دستمال میکروفایبر تمیز کنید و در قاب بگذارید.",
+      "images": [
+        "/catalog/156-0.webp",
+        "/catalog/156-1.webp",
+        "/catalog/156-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000012",
+          "name": "عینک",
+          "slug": "glasses",
+          "description": "",
+          "image": "/catalog/157-0.webp"
+        }
+      ],
+      "tags": [
+        "سبز"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "سبز"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 6,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000158",
+      "slug": "clear-frame",
+      "name": "عینک کریستال",
+      "price": 680000,
+      "description": "فریم شفاف و یکپارچه با گوشه‌های زاویه‌دار و جزئیات طلایی.",
+      "usageText": "با دستمال میکروفایبر تمیز کنید و در قاب بگذارید.",
+      "images": [
+        "/catalog/158-0.webp",
+        "/catalog/158-1.webp",
+        "/catalog/158-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000012",
+          "name": "عینک",
+          "slug": "glasses",
+          "description": "",
+          "image": "/catalog/157-0.webp"
+        }
+      ],
+      "tags": [
+        "شفاف"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "شفاف"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 7,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000190",
+      "slug": "graphite-time",
+      "name": "ساعت گرافیت",
+      "price": 2480000,
+      "description": "صفحه تیره با نشانگرهای روشن و بند فلزی پهن.",
+      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
+      "images": [
+        "/catalog/190-0.webp",
+        "/catalog/190-1.webp",
+        "/catalog/190-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000013",
+          "name": "ساعت",
+          "slug": "watches",
+          "description": "",
+          "image": "/catalog/193-0.webp"
+        }
+      ],
+      "tags": [
+        "نقره‌ای"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "نقره‌ای"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 8,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000191",
+      "slug": "lunar-time",
+      "name": "ساعت ماه‌نما",
+      "price": 3190000,
+      "description": "بند قهوه‌ای با بافت برجسته و نشان ماه روی صفحه روشن.",
+      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
+      "images": [
+        "/catalog/191-0.webp",
+        "/catalog/191-1.webp",
+        "/catalog/191-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000013",
+          "name": "ساعت",
+          "slug": "watches",
+          "description": "",
+          "image": "/catalog/193-0.webp"
+        }
+      ],
+      "tags": [
+        "قهوه‌ای"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "قهوه‌ای"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 9,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000192",
+      "slug": "sun-time",
+      "name": "ساعت دورنگ خورشید",
+      "price": 2950000,
+      "description": "ترکیب دو رنگ در بند فلزی، با قاب طلایی دور صفحه تیره.",
+      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
+      "images": [
+        "/catalog/192-0.webp",
+        "/catalog/192-1.webp",
+        "/catalog/192-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000013",
+          "name": "ساعت",
+          "slug": "watches",
+          "description": "",
+          "image": "/catalog/193-0.webp"
+        }
+      ],
+      "tags": [
+        "طلایی",
+        "نقره‌ای"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "طلایی و نقره‌ای"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 10,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000194",
+      "slug": "noir-time",
+      "name": "ساعت شب‌تاب",
+      "price": 2130000,
+      "description": "صفحه گرد مشکی با عقربه‌های باریک و بند نقره‌ای.",
+      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
+      "images": [
+        "/catalog/194-0.webp",
+        "/catalog/194-1.webp",
+        "/catalog/194-2.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000013",
+          "name": "ساعت",
+          "slug": "watches",
+          "description": "",
+          "image": "/catalog/193-0.webp"
+        }
+      ],
+      "tags": [
+        "مشکی",
+        "نقره‌ای"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "مشکی و نقره‌ای"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 11,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    }
+  ]
+}

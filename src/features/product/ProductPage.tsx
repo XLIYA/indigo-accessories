@@ -1,3 +1,7 @@
+import { useCart } from '../cart/useCart'
+import { available, same } from '../cart/orders'
+import { Link as CartLink } from 'react-router-dom'
+import { useState } from 'react'
 import { ChevronLeft, Heart, PackageCheck, ShieldCheck } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
@@ -10,14 +14,10 @@ import { ProductCard } from '../shop/ProductCard'
 import { ProductGallery } from './ProductGallery'
 
 export function ProductPage() {
+  const { cart, update } = useCart()
+  const [shade, setShade] = useState('')
   const { slug } = useParams()
-  const {
-    products,
-    reviews,
-    likedProductIds,
-    toggleLike,
-    incrementView,
-  } = useStore()
+  const { products, reviews, likedProductIds, toggleLike, incrementView } = useStore()
   const viewed = useRef(false)
   const product = products.find((item) => item.slug === slug)
 
@@ -33,11 +33,17 @@ export function ProductPage() {
       <div className="not-found shell">
         <StarIcon size={88} color="pink" />
         <h1>این محصول پیدا نشد</h1>
-        <Link to="/shop" className="button button-dark">بازگشت به فروشگاه</Link>
+        <Link to="/shop" className="button button-dark">
+          بازگشت به فروشگاه
+        </Link>
       </div>
     )
   }
 
+  const color = shade || product.variants?.find((v) => v.quantity > 0)?.name || ''
+  const stock = available(product, color)
+  const line = { id: product.id, color, quantity: 1 }
+  const quantity = cart.find((l) => same(l, line))?.quantity ?? 0
   const liked = likedProductIds.includes(product.id)
   const productReviews = reviews.filter(
     (review) => review.type === 'product' && review.productId === product.id,
@@ -65,26 +71,54 @@ export function ProductPage() {
       <div className="product-detail-grid">
         <ProductGallery images={product.images} name={product.name} />
         <section className="product-info">
-          <span className="eyebrow latin">
-            {product.inStock ? 'IN STOCK' : 'SOLD OUT'}
-          </span>
+          <span className="eyebrow">{product.inStock ? 'موجود' : 'ناموجود'}</span>
           <h1>{product.name}</h1>
           <div className="product-rating">
             <StarIcon size={22} color="pink" />
-            <strong>{product.averageRating.toLocaleString('fa-IR')}</strong>
+            <strong>
+              {product.reviewCount
+                ? product.averageRating.toLocaleString('fa-IR', {
+                    maximumFractionDigits: 1,
+                  })
+                : '—'}
+            </strong>
             <a href="#product-reviews">
               {productReviews.length.toLocaleString('fa-IR')} نظر
             </a>
             <span>{formatNumber(product.viewCount)} بازدید</span>
           </div>
           <p className="product-price">{formatPrice(product.price)}</p>
-          <p className="product-description">{product.description}</p>
+
           <div className={`inventory-status ${product.inStock ? 'in-stock' : 'out-stock'}`}>
             <span />
-            {product.inStock
-              ? `${product.stockQuantity.toLocaleString('fa-IR')} عدد موجود`
-              : 'فعلاً ناموجود'}
+            {stock > 0 ? `${stock.toLocaleString('fa-IR')} عدد موجود` : 'فعلاً ناموجود'}
           </div>
+          <div className="swatches">
+            {product.variants?.map((v) => (
+              <button
+                key={v.name}
+                disabled={!v.quantity}
+                aria-pressed={color === v.name}
+                onClick={() => setShade(v.name)}
+              >
+                <i style={{ background: v.hex }} />
+                {v.name}
+              </button>
+            ))}
+          </div>
+          {quantity > 0 ? (
+            <CartLink className="button button-dark buy" to="/cart">
+              مشاهده سبد خرید · {formatNumber(quantity)} عدد
+            </CartLink>
+          ) : (
+            <button
+              className="button button-dark buy"
+              disabled={!stock}
+              onClick={() => update(line)}
+            >
+              {stock ? 'افزودن به سبد خرید' : 'ناموجود'}
+            </button>
+          )}
           <button
             type="button"
             className={`button wishlist-cta ${liked ? 'is-liked' : ''}`}
@@ -95,8 +129,12 @@ export function ProductPage() {
           </button>
 
           <div className="product-assurances">
-            <span><PackageCheck /> بسته‌بندی آماده هدیه</span>
-            <span><ShieldCheck /> بررسی کیفیت پیش از ارسال</span>
+            <span>
+              <PackageCheck /> بسته‌بندی آماده هدیه
+            </span>
+            <span>
+              <ShieldCheck /> بررسی کیفیت پیش از ارسال
+            </span>
           </div>
 
           <details open>
@@ -111,7 +149,7 @@ export function ProductPage() {
             <summary>مشخصات</summary>
             <dl className="spec-list">
               {product.specs.map((spec) => (
-                <div key={spec.key}>
+                <div key={spec.key + spec.value}>
                   <dt>{spec.key}</dt>
                   <dd>{spec.value}</dd>
                 </div>

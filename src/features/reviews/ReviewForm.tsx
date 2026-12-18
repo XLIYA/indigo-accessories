@@ -10,23 +10,23 @@ interface ReviewFormProps {
   compact?: boolean
 }
 
-export function ReviewForm({
-  type,
-  productId,
-  compact = false,
-}: ReviewFormProps) {
+export function ReviewForm({ type, productId, compact = false }: ReviewFormProps) {
   const { profile, addReview } = useStore()
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState('')
   const [errors, setErrors] = useState<ReviewErrors>({})
   const [sent, setSent] = useState(false)
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  const [sending, setSending] = useState(false)
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const nextErrors = validateReview({ rating, comment })
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
-    addReview({ type, productId, rating, comment })
+    setSending(true)
+    const ok = await addReview({ type, productId, rating, comment })
+    setSending(false)
+    if (!ok) return
     setRating(0)
     setComment('')
     setSent(true)
@@ -44,10 +44,7 @@ export function ReviewForm({
   }
 
   return (
-    <form
-      className={`review-form ${compact ? 'is-compact' : ''}`}
-      onSubmit={handleSubmit}
-    >
+    <form className={`review-form ${compact ? 'is-compact' : ''}`} onSubmit={handleSubmit}>
       <div>
         <span className="field-label">امتیاز تو</span>
         <div className="rating-input" aria-label="انتخاب امتیاز">
@@ -74,6 +71,7 @@ export function ReviewForm({
           {type === 'service' ? 'تجربه‌ات از ایندیگو' : 'نظرت درباره محصول'}
         </span>
         <textarea
+          maxLength={1500}
           value={comment}
           onChange={(event) => {
             setComment(event.target.value)
@@ -84,7 +82,7 @@ export function ReviewForm({
         />
         {errors.comment && <span className="field-error">{errors.comment}</span>}
       </label>
-      <button type="submit" className="button button-dark">
+      <button type="submit" disabled={sending} className="button button-dark">
         ثبت نظر
       </button>
       {sent && <p className="success-message">نظر تو ثبت شد؛ ممنون که گفتی ✦</p>}
