@@ -1,3 +1,6 @@
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
+import { Card } from '../../components/ui/card'
 import { Button, Label, Input } from '../../components/ui/Controls'
 import type { useInventory } from './useInventory'
 import { Pencil } from 'lucide-react'
@@ -16,25 +19,25 @@ export function Inventory({
   const variants = p.variants ?? []
   if (!draft)
     return (
-      <article className="record">
-        <img src={p.images[0]} alt="" />
-        <div>
-          <b>{p.name}</b>
-          <small>
+      <Card as="article" className="record">
+        <LayoutUI.Image src={p.images[0]} alt="" />
+        <LayoutUI.Box>
+          <LayoutUI.Inline as="b">{p.name}</LayoutUI.Inline>
+          <LayoutUI.Inline as="small">
             {variants.map((v) => v.name + ' ' + formatNumber(v.quantity)).join(' · ')}
-          </small>
-        </div>
-        <span>{formatPrice(p.price)}</span>
-        <span className={'chip ' + (p.stockQuantity <= 5 ? 'pending' : 'delivered')}>
+          </LayoutUI.Inline>
+        </LayoutUI.Box>
+        <LayoutUI.Text>{formatPrice(p.price)}</LayoutUI.Text>
+        <Badge className={'chip ' + (p.stockQuantity <= 5 ? 'pending' : 'delivered')}>
           {formatNumber(p.stockQuantity)} عدد
-        </span>
+        </Badge>
         <Button disabled={busy} aria-label={'ویرایش ' + p.name} onClick={() => edit(p)}>
           <Pencil />
         </Button>
-      </article>
+      </Card>
     )
   return (
-    <form
+    <LayoutUI.Form
       className="record"
       onSubmit={(e) => {
         e.preventDefault()
@@ -44,7 +47,7 @@ export function Inventory({
         if (e.key === 'Escape') remove(p.id)
       }}
     >
-      <b>{p.name}</b>
+      <LayoutUI.Inline as="b">{p.name}</LayoutUI.Inline>
       {[
         { name: 'price', title: 'تومان', value: p.price },
         ...(variants.length
@@ -71,6 +74,6 @@ export function Inventory({
       <Button disabled={busy} type="button" onClick={() => remove(p.id)}>
         انصراف
       </Button>
-    </form>
+    </LayoutUI.Form>
   )
 }

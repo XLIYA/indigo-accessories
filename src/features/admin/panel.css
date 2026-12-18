@@ -27,7 +27,7 @@
 .panel aside a,
 .panel aside button,
 .panel main header > a,
-.panel main button:not(.button),
+.panel main button:not(.button, .date-trigger, [data-slot="select-trigger"],[data-slot="checkbox"]),
 .pager,
 .spread,
 .panel-tools,
@@ -96,7 +96,7 @@
   margin-right: auto;
   font-size: 0.85rem;
 }
-.panel main button:not(.button),
+.panel main button:not(.button, .date-trigger, [data-slot="select-trigger"],[data-slot="checkbox"]),
 .panel aside .close-side {
   background: transparent;
   border: 0;
@@ -106,7 +106,7 @@
   padding: 6px;
   border-radius: 12px;
 }
-.panel main button:not(.button):hover {
+.panel main button:not(.button, .date-trigger, [data-slot="select-trigger"],[data-slot="checkbox"]):hover {
   background: #eee9df;
 }
 .panel main > fieldset {
@@ -127,11 +127,11 @@
   flex: 1;
   min-width: min(100%, 210px);
 }
-.panel .panel-tools select {
+.panel .panel-tools .choice-field {
   width: auto;
   max-width: 100%;
 }
-.panel-tools select,
+.panel-tools .choice-field,
 .panel-tools input {
   min-height: 48px;
 }
@@ -302,19 +302,14 @@
   width: min(810px, 96%);
   overflow: visible;
 }
-.product-dialog::backdrop {
-  background: #15161188;
-  backdrop-filter: blur(6px);
-}
+
 .product-dialog .admin-editor {
   width: 100%;
   border-radius: 24px;
   max-height: 90dvh;
   overscroll-behavior: contain;
 }
-body:has(.product-dialog[open]) {
-  overflow: hidden;
-}
+
 .product-dialog fieldset {
   min-width: 0;
 }
@@ -329,7 +324,7 @@ body:has(.product-dialog[open]) {
   width: 52px;
   flex-shrink: 0;
 }
-.color-row input[type='number'] {
+.color-row input[inputmode='numeric'] {
   max-width: 84px;
 }
 .panel main button.drawer,
@@ -428,7 +423,7 @@ body:has(.product-dialog[open]) {
   .record img {
     width: 50px;
   }
-  .panel .panel-tools select {
+  .panel .panel-tools .choice-field {
     flex: 1;
   }
   .panel-tools .button {
@@ -463,7 +458,7 @@ body:has(.product-dialog[open]) {
     grid-column: span 2;
     min-width: 0;
   }
-  .panel .order-filters select {
+  .panel .order-filters .choice-field {
     font-size: 0.82rem;
     width: 100%;
     padding-inline: 6px;

@@ -1,4 +1,7 @@
-import { Skeleton, Button } from '../../components/ui/Controls'
+import { FieldSet } from '../../components/ui/field'
+import * as LayoutUI from '../../components/ui/layout'
+import { AdminLoading } from '../../components/ui/Loading'
+import { Button } from '../../components/ui/Controls'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -47,16 +50,16 @@ export function AdminPage() {
   const tab = tabs.find(([id]) => path.split('/')[2] === id)
   if (!profile || !canAccessAdmin(profile))
     return (
-      <main className="not-found shell">
-        <h1>دسترسی به این بخش محدود است</h1>
+      <LayoutUI.Region as="main" className="not-found shell">
+        <LayoutUI.Heading as="h1">دسترسی به این بخش محدود است</LayoutUI.Heading>
         <Link className="button button-dark" to={profile ? '/' : '/auth?next=admin'}>
           {profile ? 'بازگشت به خانه' : 'ورود مدیر'}
         </Link>
-      </main>
+      </LayoutUI.Region>
     )
   if (!tab) return <Navigate replace to="/admin/dashboard" />
   return (
-    <div
+    <LayoutUI.Box
       className={'panel ' + (small ? 'mini ' : '') + (open ? 'expanded' : '')}
       onKeyDown={(e) => {
         if (e.key === 'Escape') setOpen(false)
@@ -65,14 +68,14 @@ export function AdminPage() {
       {open && (
         <Button className="shade" aria-label="بستن" onClick={() => setOpen(false)} />
       )}
-      <aside>
+      <LayoutUI.Region as="aside">
         <Link to="/">
-          <img src="/indigo.webp" alt="ایندیگو" />
+          <LayoutUI.Image src="/indigo.webp" alt="ایندیگو" />
         </Link>
         <Button className="close-side" onClick={() => setOpen(false)} aria-label="بستن منو">
           <X />
         </Button>
-        <small>فضای مدیریت</small>
+        <LayoutUI.Inline as="small">فضای مدیریت</LayoutUI.Inline>
         {tabs.map(([id, label, Icon]) => (
           <NavLink
             key={id}
@@ -81,15 +84,15 @@ export function AdminPage() {
             to={'/admin/' + id}
           >
             <Icon />
-            <span>{label}</span>
+            <LayoutUI.Text>{label}</LayoutUI.Text>
           </NavLink>
         ))}
         <Link title="فروشگاه" to="/">
           <ArrowUpLeft />
-          <span>مشاهده فروشگاه</span>
+          <LayoutUI.Text>مشاهده فروشگاه</LayoutUI.Text>
         </Link>
-        <footer>
-          <strong>{profile.displayName}</strong>
+        <LayoutUI.Region as="footer">
+          <LayoutUI.Inline as="strong">{profile.displayName}</LayoutUI.Inline>
           <Button
             title="خروج"
             onClick={async () => {
@@ -97,12 +100,12 @@ export function AdminPage() {
             }}
           >
             <LogOut />
-            <span>خروج از حساب</span>
+            <LayoutUI.Text>خروج از حساب</LayoutUI.Text>
           </Button>
-        </footer>
-      </aside>
-      <main>
-        <header>
+        </LayoutUI.Region>
+      </LayoutUI.Region>
+      <LayoutUI.Region as="main">
+        <LayoutUI.Region as="header">
           <Button
             aria-label="تغییر اندازه منو"
             className="collapse"
@@ -113,21 +116,23 @@ export function AdminPage() {
           <Button aria-label="منوی مدیریت" className="drawer" onClick={() => setOpen(true)}>
             <Menu />
           </Button>
-          <h1>{tab[1]}</h1>
+          <LayoutUI.Heading as="h1">{tab[1]}</LayoutUI.Heading>
           <Link to="/">
             فروشگاه <ArrowUpLeft />
           </Link>
-        </header>
-        {demoMode && <small>پیش‌نمایش · سفارش‌های نمونه</small>}
+        </LayoutUI.Region>
+        {demoMode && (
+          <LayoutUI.Inline as="small">پیش‌نمایش · سفارش‌های نمونه</LayoutUI.Inline>
+        )}
         {notice && (
           <Button className="panel-notice" onClick={dismissNotice}>
             {notice.message} <X />
           </Button>
         )}
         {!online && <OfflineAdminNotice />}
-        <fieldset disabled={!online} key={tab[0]}>
+        <FieldSet disabled={!online} key={tab[0]}>
           {loading && (tab[0] === 'orders' || tab[0] === 'dashboard') ? (
-            <Skeleton />
+            <AdminLoading tab={tab[0]} />
           ) : error && (tab[0] === 'orders' || tab[0] === 'dashboard') ? (
             <Button onClick={reload}>دریافت سفارش‌ها ناموفق بود. تلاش دوباره</Button>
           ) : tab[0] === 'dashboard' ? (
@@ -141,8 +146,8 @@ export function AdminPage() {
           ) : (
             <Catalog key={tab[0]} inventory={tab[0] === 'inventory'} />
           )}
-        </fieldset>
-      </main>
-    </div>
+        </FieldSet>
+      </LayoutUI.Region>
+    </LayoutUI.Box>
   )
 }

@@ -1,4 +1,8 @@
-import { SelectField } from '../../components/ui/Controls'
+import { Badge } from '../../components/ui/badge'
+import { Card } from '../../components/ui/card'
+import * as LayoutUI from '../../components/ui/layout'
+import { CustomSelect } from '../../components/CustomSelect'
+
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../../context/useStore'
@@ -33,76 +37,75 @@ export function Dashboard() {
     low = products.filter((p) => p.stockQuantity <= 5)
   return (
     <>
-      <div className="panel-tools">
-        <h2>گزارش فروش</h2>
-        <SelectField
-          aria-label="بازه گزارش"
-          value={days}
-          onChange={(e) => setDays(Number(e.target.value))}
-        >
-          {[7, 14, 30, 90].map((d) => (
-            <option key={d} value={d}>
-              {formatNumber(d)} روز اخیر
-            </option>
-          ))}
-        </SelectField>
-      </div>
+      <LayoutUI.Box className="panel-tools">
+        <LayoutUI.Heading as="h2">گزارش فروش</LayoutUI.Heading>
+        <CustomSelect
+          hideLabel
+          label="بازه گزارش"
+          value={String(days)}
+          onChange={(v) => setDays(Number(v))}
+          options={[7, 14, 30, 90].map((d) => ({
+            value: String(d),
+            label: formatNumber(d) + ' روز اخیر',
+          }))}
+        />
+      </LayoutUI.Box>
       <DashboardCards
         amount={paid.reduce((a, o) => a + o.total, 0)}
         count={recent.length}
         products={products.length}
         low={low.length}
       />
-      <div className="reports">
-        <section className="paper">
-          <h2>روند فروش</h2>
+      <LayoutUI.Box className="reports">
+        <Card as="section" className="paper">
+          <LayoutUI.Heading as="h2">روند فروش</LayoutUI.Heading>
           {paid.length ? (
             <>
-              <div className="bars">
+              <LayoutUI.Box className="bars">
                 {amounts.map((d) => (
-                  <div
+                  <LayoutUI.Box
                     key={d.date}
                     tabIndex={0}
                     aria-label={d.date + ' ' + formatPrice(d.amount)}
                     style={{ height: Math.max(1, (d.amount * 100) / max) + '%' }}
                   >
-                    <span>
+                    <LayoutUI.Text>
                       {d.date}
-                      <br />
+                      <LayoutUI.LineBreak />
                       {formatPrice(d.amount)}
-                    </span>
-                  </div>
+                    </LayoutUI.Text>
+                  </LayoutUI.Box>
                 ))}
-              </div>
-              <div className="spread">
-                <small>{amounts[0].date}</small>
-                <small>امروز</small>
-              </div>
+              </LayoutUI.Box>
+              <LayoutUI.Box className="spread">
+                <LayoutUI.Inline as="small">{amounts[0].date}</LayoutUI.Inline>
+                <LayoutUI.Inline as="small">امروز</LayoutUI.Inline>
+              </LayoutUI.Box>
             </>
           ) : (
-            <p>فروشی در این بازه ثبت نشده.</p>
+            <LayoutUI.Paragraph>فروشی در این بازه ثبت نشده.</LayoutUI.Paragraph>
           )}
-        </section>
-        <section className="paper">
-          <h2>وضعیت سفارش‌ها</h2>
+        </Card>
+        <Card as="section" className="paper">
+          <LayoutUI.Heading as="h2">وضعیت سفارش‌ها</LayoutUI.Heading>
           {states.map((s) => (
             <Link className="spread stat" key={s} to={'/admin/orders?status=' + s}>
-              <span className={'chip ' + s}>{labels[s]}</span>
+              <Badge className={'chip ' + s}>{labels[s]}</Badge>
               {formatNumber(recent.filter((o) => o.status === s).length)}
             </Link>
           ))}
-        </section>
-        <section className="paper">
-          <h2>آخرین سفارش‌ها</h2>
+        </Card>
+        <Card as="section" className="paper">
+          <LayoutUI.Heading as="h2">آخرین سفارش‌ها</LayoutUI.Heading>
           {orders.slice(0, 5).map((o) => (
             <Link className="spread stat" key={o.id} to={'/admin/orders/' + o.id}>
               {o.recipient}
-              <b>{formatPrice(o.total)}</b>
+              <LayoutUI.Inline as="b">{formatPrice(o.total)}</LayoutUI.Inline>
             </Link>
           ))}
-        </section>
-        <section className="paper">
-          <h2>نیاز به تأمین</h2>
+        </Card>
+        <Card as="section" className="paper">
+          <LayoutUI.Heading as="h2">نیاز به تأمین</LayoutUI.Heading>
           {low
             .toSorted((a, b) => a.stockQuantity - b.stockQuantity)
             .slice(0, 5)
@@ -113,11 +116,13 @@ export function Dashboard() {
                 key={p.id}
               >
                 {p.name}
-                <b>{formatNumber(p.stockQuantity)} عدد</b>
+                <LayoutUI.Inline as="b">
+                  {formatNumber(p.stockQuantity)} عدد
+                </LayoutUI.Inline>
               </Link>
             ))}
-        </section>
-      </div>
+        </Card>
+      </LayoutUI.Box>
       <InstallAppCard />
     </>
   )

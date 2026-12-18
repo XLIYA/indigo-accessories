@@ -1,4 +1,9 @@
-import { Confirm, Button, Input, SelectField, Label } from '../../components/ui/Controls'
+import { Card } from '../../components/ui/card'
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
+import { PersianDatePicker } from '../../components/PersianDatePicker'
+import { CustomSelect } from '../../components/CustomSelect'
+import { Confirm, Button, Input } from '../../components/ui/Controls'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, ChevronLeft } from 'lucide-react'
@@ -33,48 +38,54 @@ export function Orders() {
         </Link>
         {order ? (
           <>
-            <div className="panel-tools">
-              <h2>
+            <LayoutUI.Box className="panel-tools">
+              <LayoutUI.Heading as="h2">
                 سفارش{' '}
                 {order.id.startsWith('sample-') ? order.id.slice(-4) : order.id.slice(-8)}
-              </h2>
-              <span className={'chip ' + order.status}>{labels[order.status]}</span>
-            </div>
-            <div className="reports">
-              <div className="paper">
-                <h2>اقلام سفارش</h2>
+              </LayoutUI.Heading>
+              <Badge className={'chip ' + order.status}>{labels[order.status]}</Badge>
+            </LayoutUI.Box>
+            <LayoutUI.Box className="reports">
+              <Card className="paper">
+                <LayoutUI.Heading as="h2">اقلام سفارش</LayoutUI.Heading>
                 {order.items.map((l) => (
-                  <div className="record" key={l.id + l.color}>
-                    <img src={l.image} alt="" />
-                    <div>
+                  <LayoutUI.Box className="record" key={l.id + l.color}>
+                    <LayoutUI.Image src={l.image} alt="" />
+                    <LayoutUI.Box>
                       {l.name} {l.color} × {formatNumber(l.quantity)}
-                    </div>
-                    <b>{formatPrice(l.quantity * l.price)}</b>
-                  </div>
+                    </LayoutUI.Box>
+                    <LayoutUI.Inline as="b">
+                      {formatPrice(l.quantity * l.price)}
+                    </LayoutUI.Inline>
+                  </LayoutUI.Box>
                 ))}
-                <div className="spread stat">
-                  جمع کل<b>{formatPrice(order.total)}</b>
-                </div>
-              </div>
-              <div className="paper">
-                <h2>تحویل</h2>
-                <strong>{order.recipient}</strong>
-                <p>{order.phone}</p>
-                <p>{order.address}</p>
+                <LayoutUI.Box className="spread stat">
+                  جمع کل<LayoutUI.Inline as="b">{formatPrice(order.total)}</LayoutUI.Inline>
+                </LayoutUI.Box>
+              </Card>
+              <Card className="paper">
+                <LayoutUI.Heading as="h2">تحویل</LayoutUI.Heading>
+                <LayoutUI.Inline as="strong">{order.recipient}</LayoutUI.Inline>
+                <LayoutUI.Paragraph>{order.phone}</LayoutUI.Paragraph>
+                <LayoutUI.Paragraph>{order.address}</LayoutUI.Paragraph>
                 {!order.address.includes('کد پستی ') &&
                   (order.delivery === 'morning' ? 'صبح، ۹ تا ۱۳' : 'عصر، ۱۵ تا ۱۹')}
-                <p>پرداخت نمایشی · {order.payment === 'failed' ? 'ناموفق' : 'موفق'}</p>
-              </div>
-            </div>
-            <div className="paper">
-              <h2>روند سفارش</h2>
+                <LayoutUI.Paragraph>
+                  پرداخت نمایشی · {order.payment === 'failed' ? 'ناموفق' : 'موفق'}
+                </LayoutUI.Paragraph>
+              </Card>
+            </LayoutUI.Box>
+            <Card className="paper">
+              <LayoutUI.Heading as="h2">روند سفارش</LayoutUI.Heading>
               {order.history.map((h) => (
-                <div className="spread stat" key={h.at}>
+                <LayoutUI.Box className="spread stat" key={h.at}>
                   {labels[h.status]}
-                  <time>{new Date(h.at).toLocaleString('fa-IR')}</time>
-                </div>
+                  <LayoutUI.Timestamp>
+                    {new Date(h.at).toLocaleString('fa-IR')}
+                  </LayoutUI.Timestamp>
+                </LayoutUI.Box>
               ))}
-              <div className="panel-tools">
+              <LayoutUI.Box className="panel-tools">
                 {steps[order.status].map((s) =>
                   s === 'cancelled' ? (
                     <Confirm
@@ -98,92 +109,89 @@ export function Orders() {
                     </Button>
                   ),
                 )}
-              </div>
-            </div>
+              </LayoutUI.Box>
+            </Card>
           </>
         ) : (
-          <p>سفارش پیدا نشد.</p>
+          <LayoutUI.Paragraph>سفارش پیدا نشد.</LayoutUI.Paragraph>
         )}
       </>
     )
   const rows = orders.filter(
     (o) =>
       (!payment || payment === o.payment) &&
-      (!from || new Date(o.created_at) >= new Date(from + 'T00:00:00')) &&
-      (!until || new Date(o.created_at) <= new Date(until + 'T23:59:59.999')) &&
+      (!from || new Date(o.created_at) >= new Date(from + 'T00:00:00+03:30')) &&
+      (!until || new Date(o.created_at) <= new Date(until + 'T23:59:59.999+03:30')) &&
       (!status || o.status === status) &&
       digits([o.id, o.recipient, o.phone].join(' ')).includes(digits(delayedQuery.trim())),
   )
   return (
     <>
-      <div className="panel-tools order-filters">
+      <LayoutUI.Box className="panel-tools order-filters">
         <Input
+          type="search"
           placeholder="نام، تلفن یا کد سفارش"
           value={q}
           onChange={(e) => filter('q', e.target.value)}
         />
-        <SelectField
-          aria-label="وضعیت"
+        <CustomSelect
+          hideLabel
+          label="وضعیت"
           value={status}
-          onChange={(e) => filter('status', e.target.value)}
-        >
-          <option value="">همه وضعیت‌ها</option>
-          {states.map((s) => (
-            <option key={s} value={s}>
-              {labels[s]}
-            </option>
-          ))}
-        </SelectField>
-        <SelectField
-          aria-label="وضعیت پرداخت"
+          onChange={(v) => filter('status', v)}
+          options={[
+            { value: '', label: 'همه وضعیت‌ها' },
+            ...states.map((s) => ({ value: s, label: labels[s] })),
+          ]}
+        />
+        <CustomSelect
+          hideLabel
+          label="وضعیت پرداخت"
           value={payment}
-          onChange={(e) => filter('payment', e.target.value)}
-        >
-          <option value="">همه پرداخت‌ها</option>
-          <option value="paid">موفق</option>
-          <option value="failed">ناموفق</option>
-        </SelectField>
-        <Label>
-          از تاریخ
-          <Input
-            type="date"
-            value={from}
-            max={until}
-            onChange={(e) => filter('from', e.target.value)}
-          />
-        </Label>
-        <Label>
-          تا تاریخ
-          <Input
-            type="date"
-            value={until}
-            min={from}
-            onChange={(e) => filter('until', e.target.value)}
-          />
-        </Label>
+          onChange={(v) => filter('payment', v)}
+          options={[
+            { value: '', label: 'همه پرداخت‌ها' },
+            { value: 'paid', label: 'موفق' },
+            { value: 'failed', label: 'ناموفق' },
+          ]}
+        />
+        <PersianDatePicker
+          label="از تاریخ"
+          value={from}
+          max={until}
+          onChange={(v) => filter('from', v)}
+        />
+        <PersianDatePicker
+          label="تا تاریخ"
+          value={until}
+          min={from}
+          onChange={(v) => filter('until', v)}
+        />
         {params.size > 0 && <Button onClick={() => setParams({})}>پاک کردن فیلترها</Button>}
-      </div>
-      <div className="paper">
+      </LayoutUI.Box>
+      <Card className="paper">
         <Paged
           rows={rows}
           key={params.toString()}
           render={(o) => (
             <Link key={o.id} className="record" to={'/admin/orders/' + o.id + '?' + params}>
-              <div>
-                <b>{o.recipient}</b>
-                <small>
+              <LayoutUI.Box>
+                <LayoutUI.Inline as="b">{o.recipient}</LayoutUI.Inline>
+                <LayoutUI.Inline as="small">
                   {o.id.startsWith('sample-') ? o.id.slice(-4) : o.id.slice(-8)} ·{' '}
                   {formatDate(o.created_at)}
-                </small>
-              </div>
-              <b>{formatPrice(o.total)}</b>
-              <small>{o.payment === 'failed' ? 'پرداخت ناموفق' : 'پرداخت موفق'}</small>
-              <span className={'chip ' + o.status}>{labels[o.status]}</span>
+                </LayoutUI.Inline>
+              </LayoutUI.Box>
+              <LayoutUI.Inline as="b">{formatPrice(o.total)}</LayoutUI.Inline>
+              <LayoutUI.Inline as="small">
+                {o.payment === 'failed' ? 'پرداخت ناموفق' : 'پرداخت موفق'}
+              </LayoutUI.Inline>
+              <Badge className={'chip ' + o.status}>{labels[o.status]}</Badge>
               <ChevronLeft />
             </Link>
           )}
         />
-      </div>
+      </Card>
     </>
   )
 }

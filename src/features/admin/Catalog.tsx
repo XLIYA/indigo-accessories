@@ -1,4 +1,8 @@
-import { Confirm, Input, SelectField, Button } from '../../components/ui/Controls'
+import { Badge } from '../../components/ui/badge'
+import { Card } from '../../components/ui/card'
+import * as LayoutUI from '../../components/ui/layout'
+import { CustomSelect } from '../../components/CustomSelect'
+import { Confirm, Input, Button } from '../../components/ui/Controls'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -31,39 +35,43 @@ export function Catalog({ inventory }: { inventory: boolean }) {
     )
   return (
     <>
-      <div className="panel-tools">
+      <LayoutUI.Box className="panel-tools">
         <Input
           placeholder="جست‌وجوی محصول…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <SelectField value={cat} aria-label="دسته" onChange={(e) => setCat(e.target.value)}>
-          <option value="">همه دسته‌ها</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </SelectField>
+        <CustomSelect
+          hideLabel
+          label="دسته"
+          value={cat}
+          onChange={setCat}
+          options={[
+            { value: '', label: 'همه دسته‌ها' },
+            ...categories.map((c) => ({ value: c.id, label: c.name })),
+          ]}
+        />
         {inventory && (
-          <SelectField
-            aria-label="وضعیت موجودی"
+          <CustomSelect
+            hideLabel
+            label="وضعیت موجودی"
             value={availability}
-            onChange={(e) => setAvailability(e.target.value)}
-          >
-            <option value="all">همه موجودی‌ها</option>
-            <option value="low">رو به اتمام</option>
-            <option value="empty">ناموجود</option>
-          </SelectField>
+            onChange={setAvailability}
+            options={[
+              { value: 'all', label: 'همه موجودی‌ها' },
+              { value: 'low', label: 'رو به اتمام' },
+              { value: 'empty', label: 'ناموجود' },
+            ]}
+          />
         )}
         {!inventory && (
           <Button className="button button-dark" onClick={() => setEditor('new')}>
             <Plus /> محصول جدید
           </Button>
         )}
-      </div>
+      </LayoutUI.Box>
       {inventory && stock.ids.length > 0 && (
-        <div className="panel-tools">
+        <LayoutUI.Box className="panel-tools">
           <Button
             className="button button-dark"
             pending={stock.busy}
@@ -76,9 +84,9 @@ export function Catalog({ inventory }: { inventory: boolean }) {
             onAccept={stock.reset}
             trigger={<Button disabled={stock.busy}>انصراف از همه</Button>}
           />
-        </div>
+        </LayoutUI.Box>
       )}
-      <div className="paper">
+      <Card className="paper">
         <Paged
           key={search + cat + availability}
           rows={rows}
@@ -86,21 +94,21 @@ export function Catalog({ inventory }: { inventory: boolean }) {
             inventory ? (
               <Inventory editor={stock} key={p.id} p={p} />
             ) : (
-              <article key={p.id} className="record">
-                <img src={p.images[0]} alt="" />
-                <div>
+              <Card as="article" key={p.id} className="record">
+                <LayoutUI.Image src={p.images[0]} alt="" />
+                <LayoutUI.Box>
                   <Link to={'/product/' + p.slug}>
-                    <b>{p.name}</b>
+                    <LayoutUI.Inline as="b">{p.name}</LayoutUI.Inline>
                   </Link>
-                  <small>
+                  <LayoutUI.Inline as="small">
                     {p.categories.map((c) => c.name).join('، ')} ·{' '}
                     {formatNumber(p.viewCount)} بازدید · {formatNumber(p.likeCount)} پسند
-                  </small>
-                </div>
-                <span>{formatPrice(p.price)}</span>
-                <span className={'chip ' + (p.inStock ? 'delivered' : 'cancelled')}>
+                  </LayoutUI.Inline>
+                </LayoutUI.Box>
+                <LayoutUI.Text>{formatPrice(p.price)}</LayoutUI.Text>
+                <Badge className={'chip ' + (p.inStock ? 'delivered' : 'cancelled')}>
                   {p.inStock ? 'موجود' : 'ناموجود'}
-                </span>
+                </Badge>
                 <Button aria-label={'ویرایش ' + p.name} onClick={() => setEditor(p)}>
                   <Pencil />
                 </Button>
@@ -121,11 +129,11 @@ export function Catalog({ inventory }: { inventory: boolean }) {
                     </Button>
                   }
                 />
-              </article>
+              </Card>
             )
           }
         />
-      </div>
+      </Card>
       {editor && (
         <ProductEditor
           product={editor === 'new' ? undefined : editor}

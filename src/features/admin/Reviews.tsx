@@ -1,3 +1,5 @@
+import * as LayoutUI from '../../components/ui/layout'
+import { Card } from '../../components/ui/card'
 import { Button } from '../../components/ui/Controls'
 import { useStore } from '../../context/useStore'
 import { formatNumber } from '../../lib/format'
@@ -6,17 +8,17 @@ import { Paged } from './Paged'
 export function Reviews() {
   const { reviews: list, setReviews: setList, notify } = useStore()
   return (
-    <div className="paper">
+    <Card className="paper">
       <Paged
         rows={list}
         render={(r) => (
-          <div key={r.id} className="record">
-            <div>
-              <strong>
+          <LayoutUI.Box key={r.id} className="record">
+            <LayoutUI.Box>
+              <LayoutUI.Inline as="strong">
                 {r.reviewerName} · {formatNumber(r.rating)} از ۵
-              </strong>
-              <p>{r.comment}</p>
-            </div>
+              </LayoutUI.Inline>
+              <LayoutUI.Paragraph>{r.comment}</LayoutUI.Paragraph>
+            </LayoutUI.Box>
             <Button
               onClick={async () => {
                 if (supabase) {
@@ -35,9 +37,9 @@ export function Reviews() {
             >
               {r.featured ? 'حذف از ویترین' : 'نمایش در ویترین'}
             </Button>
-          </div>
+          </LayoutUI.Box>
         )}
       />
-    </div>
+    </Card>
   )
 }

@@ -1,26 +1,22 @@
+import { quantitySchema, priceSchema } from '../../lib/validation'
 import { useState, useRef, useEffect } from 'react'
 import type { Product } from '../../lib/types'
 import { useStore } from '../../context/useStore'
-import { digits } from '../cart/orders'
 import { formatNumber } from '../../lib/format'
 type Draft = { original: Product; fields: Record<string, string> }
 export function parseInventory({ original: p, fields }: Draft) {
-  const num = (key: string, initial: number, maximum: number) => {
-    const raw = digits(fields[key] ?? String(initial))
-    if (!/^\d+$/.test(raw) || Number(raw) > maximum || (!Number(raw) && key === 'price'))
-      throw Error()
-    return Number(raw)
-  }
+  const num = (key: string, initial: number) =>
+    (key === 'price' ? priceSchema : quantitySchema).parse(fields[key] ?? String(initial))
   const variants = (p.variants ?? []).map((v, i) => ({
     ...v,
-    quantity: num('q' + i, v.quantity, 999999),
+    quantity: num('q' + i, v.quantity),
   }))
   const stockQuantity = variants.length
     ? variants.reduce((n, v) => n + v.quantity, 0)
-    : num('q', p.stockQuantity, 999999)
+    : num('q', p.stockQuantity)
   return {
     ...p,
-    price: num('price', p.price, 999999999999),
+    price: num('price', p.price),
     variants,
     stockQuantity,
     inStock: stockQuantity > 0,

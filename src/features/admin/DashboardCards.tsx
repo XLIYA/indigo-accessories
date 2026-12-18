@@ -1,3 +1,5 @@
+import { Card } from '../../components/ui/card'
+import * as LayoutUI from '../../components/ui/layout'
 import { formatPrice, formatNumber } from '../../lib/format'
 export function DashboardCards({
   amount,
@@ -11,18 +13,18 @@ export function DashboardCards({
   low: number
 }) {
   return (
-    <div className="metrics">
+    <LayoutUI.Box className="metrics">
       {[
         ['فروش نمایشی', formatPrice(amount)],
         ['سفارش‌ها', formatNumber(count)],
         ['محصولات', formatNumber(products)],
         ['موجودی ۵ عدد یا کمتر', formatNumber(low)],
       ].map(([label, n]) => (
-        <article key={label}>
-          <span>{label}</span>
-          <strong>{n}</strong>
-        </article>
+        <Card as="article" key={label}>
+          <LayoutUI.Text>{label}</LayoutUI.Text>
+          <LayoutUI.Inline as="strong">{n}</LayoutUI.Inline>
+        </Card>
       ))}
-    </div>
+    </LayoutUI.Box>
   )
 }

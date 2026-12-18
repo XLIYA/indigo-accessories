@@ -1,40 +1,49 @@
-import { Input, SelectField, Button } from '../../components/ui/Controls'
+import { Badge } from '../../components/ui/badge'
+import { CardHeader, Card } from '../../components/ui/card'
+import * as LayoutUI from '../../components/ui/layout'
+import { categorySchema } from '../../lib/validation'
+import { CustomSelect } from '../../components/CustomSelect'
+import { Input, Button } from '../../components/ui/Controls'
 import { useState } from 'react'
 import type { Category } from '../../lib/types'
 import { Plus, Trash2 } from 'lucide-react'
 import { useStore } from '../../context/useStore'
 
 export function CategoryManager() {
+  const [formKey, resetForm] = useState(0)
   const [editing, setEditing] = useState<Category | null>(null)
-  const { products, categories, saveCategory, deleteCategory } = useStore()
+  const { products, categories, notify, saveCategory, deleteCategory } = useStore()
 
+  const unique = new Map(
+    products.filter((p) => p.images[0]).map((p) => [p.images[0], p.name]),
+  )
+  if (editing?.image) unique.set(editing.image, 'تصویر فعلی')
+  const images = Array.from(unique, ([value, label]) => ({ value, label }))
   return (
-    <section className="admin-section">
-      <div className="admin-section-heading">
-        <div>
-          <span className="eyebrow latin">CATEGORIES</span>
-          <h2>دسته‌بندی‌ها</h2>
-        </div>
-      </div>
-      <form
+    <LayoutUI.Region as="section" className="admin-section">
+      <CardHeader className="admin-section-heading">
+        <LayoutUI.Box>
+          <Badge className="eyebrow latin">CATEGORIES</Badge>
+          <LayoutUI.Heading as="h2">دسته‌بندی‌ها</LayoutUI.Heading>
+        </LayoutUI.Box>
+      </CardHeader>
+      <LayoutUI.Form
         className="category-create-form"
-        key={editing?.id ?? 'new'}
+        key={editing?.id ?? formKey}
         onSubmit={async (event) => {
           event.preventDefault()
           const target = event.currentTarget
           const form = new FormData(target)
-          const name = String(form.get('name')).trim()
-          if (!name) return
+          const result = categorySchema.safeParse(Object.fromEntries(form))
+          if (!result.success) return notify(result.error.issues[0].message)
           if (
             await saveCategory({
               id: editing?.id ?? crypto.randomUUID(),
-              name,
-              slug: String(form.get('slug')).trim(),
-              description: String(form.get('description')).trim(),
-              image: String(form.get('image')),
+              ...result.data,
             })
           ) {
             target.reset()
+            resetForm((key) => key + 1)
             setEditing(null)
           }
         }}
@@ -44,12 +53,14 @@ export function CategoryManager() {
           maxLength={80}
           defaultValue={editing?.name}
           placeholder="نام دسته"
+          aria-label="نام دسته"
           required
         />
         <Input
           name="slug"
           defaultValue={editing?.slug}
           placeholder="bracelets"
+          aria-label="شناسه نشانی دسته"
           dir="ltr"
           pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
           title="فقط حروف کوچک انگلیسی، عدد و خط تیره"
@@ -59,15 +70,15 @@ export function CategoryManager() {
           name="description"
           defaultValue={editing?.description}
           placeholder="توضیح کوتاه"
+          aria-label="توضیح کوتاه"
         />
-        <SelectField name="image" aria-label="تصویر دسته" defaultValue={editing?.image}>
-          {editing && <option value={editing.image}>تصویر فعلی</option>}
-          {products.map((p) => (
-            <option key={p.id} value={p.images[0]}>
-              {p.name}
-            </option>
-          ))}
-        </SelectField>
+        <CustomSelect
+          name="image"
+          hideLabel
+          label="تصویر دسته"
+          defaultValue={editing?.image || images[0]?.value}
+          options={images}
+        />
         <Button className="button button-dark">
           <Plus /> {editing ? 'ذخیره' : 'افزودن'}
         </Button>
@@ -76,13 +87,13 @@ export function CategoryManager() {
             انصراف
           </Button>
         )}
-      </form>
-      <div className="category-admin-list">
+      </LayoutUI.Form>
+      <LayoutUI.Box className="category-admin-list">
         {categories.map((category) => (
-          <article key={category.id}>
-            <img src={category.image} alt="" />
-            <div>
-              <strong>{category.name}</strong>
+          <Card as="article" key={category.id}>
+            <LayoutUI.Image src={category.image} alt="" />
+            <LayoutUI.Box>
+              <LayoutUI.Inline as="strong">{category.name}</LayoutUI.Inline>
               <Button
                 type="button"
                 onClick={() => {
@@ -92,8 +103,8 @@ export function CategoryManager() {
               >
                 ویرایش
               </Button>
-              <span>{category.slug}</span>
-            </div>
+              <LayoutUI.Text>{category.slug}</LayoutUI.Text>
+            </LayoutUI.Box>
             <Button
               type="button"
               aria-label={`حذف ${category.name}`}
@@ -105,9 +116,9 @@ export function CategoryManager() {
             >
               <Trash2 />
             </Button>
-          </article>
+          </Card>
         ))}
-      </div>
-    </section>
+      </LayoutUI.Box>
+    </LayoutUI.Region>
   )
 }
