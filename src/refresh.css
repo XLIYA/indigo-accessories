@@ -417,7 +417,7 @@ textarea:focus-visible {
     overflow: visible;
   }
   .filter-row button {
-    padding: 5px 12px;
+    padding: 5px clamp(7px, 10vw - 29px, 12px);
     min-height: 38px;
     font-size: 0.81rem;
   }

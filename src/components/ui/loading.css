@@ -315,3 +315,8 @@
     width: 100%;
   }
 }
+@media (max-width: 349px) {
+  .sk-loading .sk-chips {
+    max-height: 132px;
+  }
+}
