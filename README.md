@@ -4,7 +4,7 @@
 [![Latest release](https://img.shields.io/github/v/release/XLIYA/indigo-accessories?color=e85aa7)](https://github.com/XLIYA/indigo-accessories/releases/latest)
 [![Live on Vercel](https://img.shields.io/badge/Vercel-Live-151611?logo=vercel)](https://indigo-accessories.vercel.app/)
 
-**[مشاهدهٔ فروشگاه](https://indigo-accessories.vercel.app/shop) · [راهنمای خرید](https://indigo-accessories.vercel.app/finder) · [استقرارها](https://github.com/XLIYA/indigo-accessories/deployments) · [نسخه‌ها](https://github.com/XLIYA/indigo-accessories/releases)**
+**[مشاهدهٔ فروشگاه](https://indigo-accessories.vercel.app/shop) · [راهنمای خرید](https://indigo-accessories.vercel.app/finder) · [گزارش استقرار و سرعت](docs/deployments.md) · [بستهٔ Docker](https://github.com/XLIYA/indigo-accessories/pkgs/container/indigo-accessories) · [نسخه‌ها](https://github.com/XLIYA/indigo-accessories/releases)**
 
 ![صفحهٔ اصلی فروشگاه ایندیگو در دسکتاپ](docs/screenshots/home.jpg)
 
@@ -58,7 +58,11 @@ npm run preview
 
 ## دریافت و انتشار
 
-[گردش کار GitHub Actions](.github/workflows/storefront.yml) کد، تست‌ها، کاتالوگ و اجرای مسیرهای مستقیم داخل Docker را بررسی می‌کند. با ارسال تگ نسخهٔ مطابق `package.json`، همان خروجی نمایشی با برچسب نسخه و `latest` در [GitHub Packages](https://github.com/XLIYA/indigo-accessories/pkgs/container/indigo-accessories) منتشر می‌شود. دسترسی به رجیستری به مجوز بسته بستگی دارد.
+[گردش کار GitHub Actions](.github/workflows/storefront.yml) کد، تست‌ها، کاتالوگ و اجرای مسیرهای مستقیم داخل Docker را بررسی می‌کند. با ارسال تگ نسخهٔ مطابق `package.json`، همان خروجی نمایشی با برچسب نسخه و `latest` در [GitHub Packages](https://github.com/XLIYA/indigo-accessories/pkgs/container/indigo-accessories) منتشر می‌شود. برای اجرای مستقیم نسخهٔ منتشرشده از دستور زیر استفاده کنید.
+
+```bash
+docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/xliya/indigo-accessories:1.0.0
+```
 
 برای اجرای محلی Docker، پس از `npm run build` در حالت نمایشی از دستورهای زیر استفاده کنید.
 
