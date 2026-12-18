@@ -1,21 +1,22 @@
+import { FieldGroup } from '../../components/ui/field'
+import { Card } from '../../components/ui/card'
+import * as LayoutUI from '../../components/ui/layout'
+import { PersianDatePicker } from '../../components/PersianDatePicker'
+import { RouteFallback } from '../../components/ui/Loading'
+import { Skeleton } from '../../components/ui/skeleton'
+import { useAddressLookup } from './useAddressLookup'
+import { CustomSelect } from '../../components/CustomSelect'
 import { lazy, Suspense, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CheckCircle2, XCircle, MapPin } from 'lucide-react'
 import { useStore } from '../../context/useStore'
 import { useCart } from '../cart/useCart'
 import { available } from '../cart/orders'
 import { formatNumber, formatPrice } from '../../lib/format'
-import {
-  Button,
-  Input,
-  Label,
-  SelectField,
-  Textarea,
-  Skeleton,
-} from '../../components/ui/Controls'
-import { slots, days, displayDay, schema, deliveryAddress, type Delivery } from './delivery'
+import { Button, Input, Label, Textarea } from '../../components/ui/Controls'
+import { slots, days, schema, deliveryAddress, type Delivery } from './delivery'
 import { thumbnail } from '../../lib/thumbnail'
 const Map = lazy(() => import('./DeliveryMap'))
 
@@ -43,37 +44,45 @@ export function Checkout() {
   )
 
   const [point, setPoint] = useState<[number, number] | null>(draft?.point ?? null)
+  const deliveryDays = days()
   const [map, setMap] = useState(!!point)
   const {
     register,
+    control,
     setValue,
-    setFocus,
+    getValues,
+
     handleSubmit,
     formState: { errors },
   } = useForm<Delivery>({
     resolver: zodResolver(schema),
-    defaultValues: draft?.info ?? { time: slots[0] },
+    defaultValues: draft?.info ?? { time: slots[0], day: '' },
   })
+  const address = useAddressLookup((value) =>
+    setValue('address', value, { shouldDirty: true, shouldValidate: true }),
+  )
   if (!profile) return <Navigate to="/auth?next=cart" replace />
   const payment = path === '/payment'
   if (path === '/payment/result') {
     const order = orders.find((o) => o.id === params.get('id') && o.user_id === profile.id)
-    if (loading) return <Skeleton />
+    if (loading) return <RouteFallback />
     const success = order?.payment === 'paid'
     return (
-      <section className="shell basket">
-        <div className="paper result-paper">
+      <LayoutUI.Region as="section" className="shell basket">
+        <Card className="paper result-paper">
           {success ? <CheckCircle2 size={54} /> : <XCircle size={54} />}
-          <h1>
+          <LayoutUI.Heading as="h1">
             {!order ? 'سفارش پیدا نشد' : success ? 'سفارش ثبت شد' : 'پرداخت ناموفق بود'}
-          </h1>
+          </LayoutUI.Heading>
           {order && (
-            <p>
+            <LayoutUI.Paragraph>
               کد پیگیری {order.id.slice(-8)} · {formatPrice(order.total)}
-            </p>
+            </LayoutUI.Paragraph>
           )}
           {success ? (
-            <p>پرداخت و ارسال در این فروشگاه نمایشی است.</p>
+            <LayoutUI.Paragraph>
+              پرداخت و ارسال در این فروشگاه نمایشی است.
+            </LayoutUI.Paragraph>
           ) : (
             <Link to="/cart" className="button button-dark">
               برگشت به سبد و تلاش دوباره
@@ -82,8 +91,8 @@ export function Checkout() {
           <Link className="button button-ghost" to="/orders">
             سفارش‌های من
           </Link>
-        </div>
-      </section>
+        </Card>
+      </LayoutUI.Region>
     )
   }
   if (!cart.length) return <Navigate to="/cart" replace />
@@ -125,24 +134,28 @@ export function Checkout() {
         inputMode={numeric ? 'numeric' : 'text'}
         aria-invalid={!!errors[name]}
       />
-      {errors[name] && <small role="alert">{errors[name]?.message}</small>}
+      {errors[name] && (
+        <LayoutUI.Inline as="small" role="alert">
+          {errors[name]?.message}
+        </LayoutUI.Inline>
+      )}
     </Label>
   )
   return (
-    <section className="shell basket checkout">
-      <h1 className="sr-only">{payment ? 'پرداخت' : 'تحویل سفارش'}</h1>
-      <nav className="steps">
+    <LayoutUI.Region as="section" className="shell basket checkout">
+      <LayoutUI.Navigation className="steps">
         <Link to="/cart">۱. سبد خرید</Link>
         <Link aria-current={!payment ? 'step' : undefined} to="/checkout">
           ۲. تحویل
         </Link>
-        <span aria-current={payment ? 'step' : undefined}>۳. پرداخت</span>
-      </nav>
-      <h1>{payment ? 'مرور و پرداخت' : 'اطلاعات تحویل'}</h1>
-      <div className="basket-grid">
+        <LayoutUI.Text aria-current={payment ? 'step' : undefined}>۳. پرداخت</LayoutUI.Text>
+      </LayoutUI.Navigation>
+      <LayoutUI.Heading as="h1">
+        {payment ? 'مرور و پرداخت' : 'اطلاعات تحویل'}
+      </LayoutUI.Heading>
+      <LayoutUI.Box className="basket-grid">
         {!payment ? (
-          <form
-            noValidate
+          <LayoutUI.Form
             className="paper fields delivery-form"
             onSubmit={handleSubmit((info) => {
               setDraft({
@@ -155,24 +168,34 @@ export function Checkout() {
               navigate('/payment')
             })}
           >
-            <p className="wide">سفارش آزمایشی است. لطفاً از اطلاعات ساختگی استفاده کن.</p>
+            <LayoutUI.Paragraph className="wide">
+              سفارش آزمایشی است. لطفاً از اطلاعات ساختگی استفاده کن.
+            </LayoutUI.Paragraph>
             {field('recipient', 'نام گیرنده', 100)}
             {field('phone', 'شماره همراه', 11, true)}
             <Label className="wide">
               نشانی
-              <Textarea {...register('address')} maxLength={220} />
-              {errors.address && <small role="alert">{errors.address.message}</small>}
+              <Textarea
+                {...register('address', { onChange: address.cancel })}
+                maxLength={220}
+              />
+              {errors.address && (
+                <LayoutUI.Inline as="small" role="alert">
+                  {errors.address.message}
+                </LayoutUI.Inline>
+              )}
             </Label>
             {field('postal', 'کد پستی', 10, true)}
-            <div className="split-fields">
+            <FieldGroup className="split-fields">
               {field('plaque', 'پلاک', 10)}
               {field('unit', 'واحد (اختیاری)', 10)}
-            </div>
+            </FieldGroup>
             <Button
               className="text-link wide"
               type="button"
               onClick={() => {
                 setMap(!map)
+                address.cancel()
                 setPoint(null)
               }}
             >
@@ -180,70 +203,98 @@ export function Checkout() {
               {map ? 'بستن نقشه و حذف نشان' : 'انتخاب از نقشه (اختیاری)'}
             </Button>
             {map && (
-              <div className="wide">
-                <Suspense fallback={<Skeleton count={1} />}>
+              <LayoutUI.Box className="wide">
+                <LayoutUI.Inline as="small">
+                  با انتخاب نقطه، مختصات به Photon فرستاده می‌شود و نشانی در فرم قرار
+                  می‌گیرد.
+                </LayoutUI.Inline>
+                <Suspense fallback={<Skeleton className="delivery-map" />}>
                   <Map
                     point={point}
-                    change={setPoint}
-                    apply={(address) => {
-                      setValue('address', address, {
-                        shouldDirty: true,
-                        shouldValidate: true,
-                      })
-                      setFocus('address')
+                    change={(next) => {
+                      setPoint(next)
+                      void address.lookup(next)
                     }}
                   />
                 </Suspense>
-                <small>
-                  {point
-                    ? point.map((n) => n.toFixed(5)).join(', ')
-                    : 'برای گذاشتن نشان، روی نقشه بزن.'}
-                </small>
-              </div>
+                <LayoutUI.Inline as="small" role="status">
+                  {address.status === 'loading'
+                    ? 'در حال دریافت نشانی…'
+                    : address.status === 'ready'
+                      ? getValues('address') + ' • نشانی را بررسی و در صورت نیاز ویرایش کن.'
+                      : address.status === 'error'
+                        ? 'نشانی دریافت نشد. دوباره تلاش کن یا نشانی را دستی بنویس.'
+                        : point
+                          ? 'نشان انتخاب شد.'
+                          : 'روی محل تحویل بزن.'}
+                </LayoutUI.Inline>
+                {address.status === 'error' && point && (
+                  <Button
+                    type="button"
+                    className="text-link"
+                    onClick={() => void address.lookup(point)}
+                  >
+                    دریافت دوبارهٔ نشانی
+                  </Button>
+                )}
+              </LayoutUI.Box>
             )}
-            <Label>
-              روز تحویل
-              <SelectField {...register('day')}>
-                <option value="">انتخاب روز</option>
-                {days().map((d) => (
-                  <option key={d} value={d}>
-                    {displayDay(d)}
-                  </option>
-                ))}
-              </SelectField>
-              {errors.day && <small role="alert">{errors.day.message}</small>}
-            </Label>
-            <Label>
-              بازهٔ تحویل
-              <SelectField {...register('time')}>
-                {slots.map((t) => (
-                  <option key={t} value={t}>
-                    {t
+            <Controller
+              control={control}
+              name="day"
+              render={({ field, fieldState }) => (
+                <PersianDatePicker
+                  {...field}
+                  required
+                  value={field.value ?? ''}
+                  label="روز تحویل"
+                  min={deliveryDays[0]}
+                  max={deliveryDays.at(-1)}
+                  error={fieldState.error?.message}
+                />
+              )}
+            />
+            <Controller
+              control={control}
+              name="time"
+              render={({ field, fieldState }) => (
+                <CustomSelect
+                  {...field}
+                  label="بازهٔ تحویل"
+                  error={fieldState.error?.message}
+                  options={slots.map((t) => ({
+                    value: t,
+                    label: t
                       .split('-')
                       .map((x) => Number(x.slice(0, 2)).toLocaleString('fa-IR'))
-                      .join(' تا ')}
-                  </option>
-                ))}
-              </SelectField>
-            </Label>
+                      .join(' تا '),
+                  }))}
+                />
+              )}
+            />
             <Label className="wide">
               یادداشت (اختیاری)
               <Textarea {...register('note')} maxLength={100} />
             </Label>
-            <Button className="button button-dark wide" disabled={!valid}>
+            <Button
+              className="button button-dark wide"
+              disabled={!valid || address.status === 'loading'}
+            >
               مرور سفارش
             </Button>
-          </form>
+          </LayoutUI.Form>
         ) : (
           draft && (
-            <div className="paper fields">
-              <h2>{draft.info.recipient}</h2>
-              <p>{deliveryAddress(draft.info, draft.point)}</p>
+            <Card className="paper fields">
+              <LayoutUI.Heading as="h2">{draft.info.recipient}</LayoutUI.Heading>
+              <LayoutUI.Paragraph>
+                {deliveryAddress(draft.info, draft.point)}
+              </LayoutUI.Paragraph>
               <Link className="text-link" to="/checkout">
                 ویرایش نشانی و زمان
               </Link>
-              <h2>پرداخت نمایشی</h2>
-              <p>مبلغی از حساب بانکی برداشت نمی‌شود.</p>
+              <LayoutUI.Heading as="h2">پرداخت نمایشی</LayoutUI.Heading>
+              <LayoutUI.Paragraph>مبلغی از حساب بانکی برداشت نمی‌شود.</LayoutUI.Paragraph>
               <Button
                 className="button button-dark"
                 pending={busy}
@@ -260,32 +311,34 @@ export function Checkout() {
                 آزمایش پرداخت ناموفق
               </Button>
               {error && <Button onClick={reload}>دریافت دوبارهٔ سفارش‌ها</Button>}
-            </div>
+            </Card>
           )
         )}
-        <aside className="paper basket-summary">
-          <h2>سفارش تو</h2>
+        <Card as="aside" className="paper basket-summary">
+          <LayoutUI.Heading as="h2">سفارش تو</LayoutUI.Heading>
           {lines.map(
             (l) =>
               l.p && (
-                <div className="compact-line" key={l.id + l.color}>
-                  <img src={thumbnail(l.p.images[0]) || l.p.images[0]} alt="" />
-                  <div>
+                <LayoutUI.Box className="compact-line" key={l.id + l.color}>
+                  <LayoutUI.Image src={thumbnail(l.p.images[0]) || l.p.images[0]} alt="" />
+                  <LayoutUI.Box>
                     {l.p.name} {l.color} × {formatNumber(l.quantity)}
-                    <small>{formatPrice(l.quantity * l.p.price)}</small>
-                  </div>
-                </div>
+                    <LayoutUI.Inline as="small">
+                      {formatPrice(l.quantity * l.p.price)}
+                    </LayoutUI.Inline>
+                  </LayoutUI.Box>
+                </LayoutUI.Box>
               ),
           )}
-          <div className="spread stat">
-            ارسال <b>رایگان</b>
-          </div>
-          <div className="spread stat">
-            پرداختی <b>{formatPrice(total)}</b>
-          </div>
+          <LayoutUI.Box className="spread stat">
+            ارسال <LayoutUI.Inline as="b">رایگان</LayoutUI.Inline>
+          </LayoutUI.Box>
+          <LayoutUI.Box className="spread stat">
+            پرداختی <LayoutUI.Inline as="b">{formatPrice(total)}</LayoutUI.Inline>
+          </LayoutUI.Box>
           {!valid && <Link to="/cart">موجودی تغییر کرده، سبدت را بررسی کن.</Link>}
-        </aside>
-      </div>
-    </section>
+        </Card>
+      </LayoutUI.Box>
+    </LayoutUI.Region>
   )
 }

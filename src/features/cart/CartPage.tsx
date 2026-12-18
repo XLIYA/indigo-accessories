@@ -1,3 +1,12 @@
+import { Card } from '../../components/ui/card'
+import { Empty } from '../../components/ui/empty'
+import * as LayoutUI from '../../components/ui/layout'
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from '../../components/ui/collapsible'
+import { OrdersLoading } from '../../components/ui/Loading'
 import { Confirm, Button } from '../../components/ui/Controls'
 import { Link } from 'react-router-dom'
 import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react'
@@ -18,37 +27,39 @@ export function CartPage() {
     return !p || l.quantity > available(p, l.color)
   })
   return (
-    <section className="shell basket">
-      <h1>سبد خرید</h1>
+    <LayoutUI.Region as="section" className="shell basket">
+      <LayoutUI.Heading as="h1">سبد خرید</LayoutUI.Heading>
       {!cart.length ? (
-        <div className="empty-state">
+        <Empty className="empty-state">
           <ShoppingBag size={56} />
-          <h2>سبدت خالیه</h2>
+          <LayoutUI.Heading as="h2">سبدت خالیه</LayoutUI.Heading>
           <Link className="button button-dark" to="/shop">
             انتخاب محصول
           </Link>
-        </div>
+        </Empty>
       ) : (
-        <div className="basket-grid">
-          <div>
+        <LayoutUI.Box className="basket-grid">
+          <LayoutUI.Box>
             {cart.map((l) => {
               const p = products.find((p) => p.id === l.id),
                 cap = p ? available(p, l.color) : 0
 
               return (
-                <article className="basket-item" key={l.id + l.color}>
-                  {p && <img src={p.images[0]} alt="" />}
-                  <div>
-                    <h3>
+                <Card as="article" className="basket-item" key={l.id + l.color}>
+                  {p && <LayoutUI.Image src={p.images[0]} alt="" />}
+                  <LayoutUI.Box>
+                    <LayoutUI.Heading as="h3">
                       {p ? (
                         <Link to={'/product/' + p.slug}>{p.name}</Link>
                       ) : (
                         'محصول حذف شده'
                       )}
-                    </h3>
+                    </LayoutUI.Heading>
                     {l.color} {p && formatPrice(p.price * l.quantity)}
-                    {l.quantity > cap && <p role="alert">موجودی کافی نیست</p>}
-                    <div className="counter">
+                    {l.quantity > cap && (
+                      <LayoutUI.Paragraph role="alert">موجودی کافی نیست</LayoutUI.Paragraph>
+                    )}
+                    <LayoutUI.Box className="counter">
                       <Button
                         aria-label="افزایش"
                         disabled={busy || l.quantity >= cap}
@@ -71,29 +82,31 @@ export function CartPage() {
                       >
                         <Trash2 />
                       </Button>
-                    </div>
-                  </div>
-                </article>
+                    </LayoutUI.Box>
+                  </LayoutUI.Box>
+                </Card>
               )
             })}
             <Link className="text-link" to="/shop">
               ادامه خرید
             </Link>
-          </div>
-          <aside className="paper fields basket-summary">
-            <h2>خلاصهٔ خرید</h2>
-            <div className="spread">
-              <span>تعداد</span>
-              <strong>{formatNumber(cart.reduce((sum, l) => sum + l.quantity, 0))}</strong>
-            </div>
-            <div className="spread">
-              <span>ارسال</span>
-              <strong>رایگان</strong>
-            </div>
-            <div className="spread stat">
-              <span>جمع کل</span>
-              <strong>{formatPrice(total)}</strong>
-            </div>
+          </LayoutUI.Box>
+          <Card as="aside" className="paper fields basket-summary">
+            <LayoutUI.Heading as="h2">خلاصهٔ خرید</LayoutUI.Heading>
+            <LayoutUI.Box className="spread">
+              <LayoutUI.Text>تعداد</LayoutUI.Text>
+              <LayoutUI.Inline as="strong">
+                {formatNumber(cart.reduce((sum, l) => sum + l.quantity, 0))}
+              </LayoutUI.Inline>
+            </LayoutUI.Box>
+            <LayoutUI.Box className="spread">
+              <LayoutUI.Text>ارسال</LayoutUI.Text>
+              <LayoutUI.Inline as="strong">رایگان</LayoutUI.Inline>
+            </LayoutUI.Box>
+            <LayoutUI.Box className="spread stat">
+              <LayoutUI.Text>جمع کل</LayoutUI.Text>
+              <LayoutUI.Inline as="strong">{formatPrice(total)}</LayoutUI.Inline>
+            </LayoutUI.Box>
             {!invalid && (
               <Link
                 to={profile ? '/checkout' : '/auth?next=cart'}
@@ -111,10 +124,10 @@ export function CartPage() {
                 </Button>
               }
             />
-          </aside>
-        </div>
+          </Card>
+        </LayoutUI.Box>
       )}
-    </section>
+    </LayoutUI.Region>
   )
 }
 export function MyOrders() {
@@ -122,15 +135,15 @@ export function MyOrders() {
     { orders, error, loading, reload } = useCart()
   const mine = orders.filter((o) => o.user_id === profile?.id)
   return (
-    <section className="shell basket">
-      <h1>سفارش‌های من</h1>
+    <LayoutUI.Region as="section" className="shell basket">
+      <LayoutUI.Heading as="h1">سفارش‌های من</LayoutUI.Heading>
       {loading ? (
-        'در حال دریافت…'
+        <OrdersLoading />
       ) : error ? (
         <Button onClick={reload}>تلاش دوباره</Button>
       ) : !mine.length ? (
         profile ? (
-          <p>هنوز سفارشی ثبت نکردی.</p>
+          <LayoutUI.Paragraph>هنوز سفارشی ثبت نکردی.</LayoutUI.Paragraph>
         ) : (
           <Link to="/auth" className="button button-ghost">
             ورود به حساب
@@ -138,44 +151,46 @@ export function MyOrders() {
         )
       ) : (
         mine.map((o) => (
-          <article key={o.id} className="paper">
-            <strong>
+          <Card as="article" key={o.id} className="paper">
+            <LayoutUI.Inline as="strong">
               کد {o.id.slice(-8)} · {labels[o.status]} ·{' '}
               {o.payment === 'failed' ? 'پرداخت ناموفق' : 'پرداخت موفق'}
-            </strong>
-            <p>
+            </LayoutUI.Inline>
+            <LayoutUI.Paragraph>
               {formatDate(o.created_at)} · {formatPrice(o.total)}
-            </p>
-            <details className="order-progress">
-              <summary>جزئیات تحویل و پیگیری</summary>
-              <p>
-                {o.recipient} · {o.address}
-              </p>
-              {o.history.map((entry, i) => (
-                <div className="spread stat" key={i}>
-                  <b>{labels[entry.status]}</b>
-                  <time dateTime={entry.at}>
-                    {new Date(entry.at).toLocaleString('fa-IR')}
-                  </time>
-                </div>
-              ))}
-            </details>
+            </LayoutUI.Paragraph>
+            <Collapsible className="order-progress">
+              <CollapsibleTrigger>جزئیات تحویل و پیگیری</CollapsibleTrigger>
+              <CollapsibleContent>
+                <LayoutUI.Paragraph>
+                  {o.recipient} · {o.address}
+                </LayoutUI.Paragraph>
+                {o.history.map((entry, i) => (
+                  <LayoutUI.Box className="spread stat" key={i}>
+                    <LayoutUI.Inline as="b">{labels[entry.status]}</LayoutUI.Inline>
+                    <LayoutUI.Timestamp dateTime={entry.at}>
+                      {new Date(entry.at).toLocaleString('fa-IR')}
+                    </LayoutUI.Timestamp>
+                  </LayoutUI.Box>
+                ))}
+              </CollapsibleContent>
+            </Collapsible>
             {o.payment === 'failed' && (
               <Link className="text-link" to="/cart">
                 بازگشت به سبد
               </Link>
             )}
             {o.items.map((i) => (
-              <div key={i.id + i.color}>
+              <LayoutUI.Box key={i.id + i.color}>
                 {i.name} {i.color} × {formatNumber(i.quantity)}
-              </div>
+              </LayoutUI.Box>
             ))}
-          </article>
+          </Card>
         ))
       )}
       <Link to="/shop" className="button button-dark">
         بازگشت به فروشگاه
       </Link>
-    </section>
+    </LayoutUI.Region>
   )
 }

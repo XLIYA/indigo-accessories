@@ -18,7 +18,11 @@ export function displayDay(date: string) {
   })
 }
 export const schema = z.object({
-  recipient: z.string().trim().min(2, 'نام گیرنده را کامل بنویس.').max(100),
+  recipient: z
+    .string()
+    .trim()
+    .min(2, 'نام گیرنده را کامل بنویس.')
+    .max(100, 'حداکثر ۱۰۰ نویسه وارد کن.'),
   phone: z
     .string()
     .trim()
@@ -29,12 +33,20 @@ export const schema = z.object({
     .trim()
     .transform(digits)
     .pipe(z.string().regex(/^\d{10}$/, 'کد پستی باید ۱۰ رقم باشد.')),
-  address: z.string().trim().min(10, 'نشانی را کامل بنویس.').max(220),
-  plaque: z.string().trim().min(1, 'شمارهٔ پلاک را وارد کن.').max(10),
-  unit: z.string().trim().max(10),
+  address: z
+    .string()
+    .trim()
+    .min(10, 'نشانی را کامل بنویس.')
+    .max(220, 'حداکثر ۲۲۰ نویسه وارد کن.'),
+  plaque: z
+    .string()
+    .trim()
+    .min(1, 'شمارهٔ پلاک را وارد کن.')
+    .max(10, 'حداکثر ۱۰ نویسه وارد کن.'),
+  unit: z.string().trim().max(10, 'حداکثر ۱۰ نویسه وارد کن.'),
   day: z.string().refine((day) => days().includes(day), 'تاریخ تحویل را انتخاب کن.'),
-  time: z.enum(slots),
-  note: z.string().trim().max(100),
+  time: z.enum(slots, 'ساعت تحویل را انتخاب کن.'),
+  note: z.string().trim().max(100, 'حداکثر ۱۰۰ نویسه وارد کن.'),
 })
 export type Delivery = z.infer<typeof schema>
 export function deliveryAddress(d: Delivery, point: [number, number] | null) {
