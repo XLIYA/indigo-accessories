@@ -1,6 +1,6 @@
 # منبع تصاویر نمونه
 
-شمارهٔ اول نام فایل در پوشه `public/catalog` شناسهٔ محصول در DummyJSON است. شمارهٔ دوم از صفر شروع می‌شود و ترتیب عکس را نشان می‌دهد.
+در مجموعهٔ اول، شمارهٔ اول نام فایل در پوشه `public/catalog` شناسهٔ محصول در DummyJSON است. شمارهٔ دوم از صفر شروع می‌شود و ترتیب عکس را نشان می‌دهد.
 
 - Green Crystal Earring — [182-0.webp](https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp) · [182-1.webp](https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/2.webp) · [182-2.webp](https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/3.webp)
 - Green Oval Earring — [183-0.webp](https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/1.webp) · [183-1.webp](https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/2.webp) · [183-2.webp](https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/3.webp)
@@ -15,8 +15,33 @@
 - Green and Black Glasses — [156-0.webp](https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/1.webp) · [156-1.webp](https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/2.webp) · [156-2.webp](https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/3.webp)
 - Party Glasses — [157-0.webp](https://cdn.dummyjson.com/product-images/sunglasses/party-glasses/1.webp) · [157-1.webp](https://cdn.dummyjson.com/product-images/sunglasses/party-glasses/2.webp) · [157-2.webp](https://cdn.dummyjson.com/product-images/sunglasses/party-glasses/3.webp)
 - Sunglasses — [158-0.webp](https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/1.webp) · [158-1.webp](https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/2.webp) · [158-2.webp](https://cdn.dummyjson.com/product-images/sunglasses/sunglasses/3.webp)
-- IWC Ingenieur Automatic Steel — [190-0.webp](https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/1.webp) · [190-1.webp](https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/2.webp) · [190-2.webp](https://cdn.dummyjson.com/product-images/womens-watches/iwc-ingenieur-automatic-steel/3.webp)
-- Rolex Cellini Moonphase — [191-0.webp](https://cdn.dummyjson.com/product-images/womens-watches/rolex-cellini-moonphase/1.webp) · [191-1.webp](https://cdn.dummyjson.com/product-images/womens-watches/rolex-cellini-moonphase/2.webp) · [191-2.webp](https://cdn.dummyjson.com/product-images/womens-watches/rolex-cellini-moonphase/3.webp)
-- Rolex Datejust Women — [192-0.webp](https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/1.webp) · [192-1.webp](https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/2.webp) · [192-2.webp](https://cdn.dummyjson.com/product-images/womens-watches/rolex-datejust-women/3.webp)
-- Watch Gold for Women — [193-0.webp](https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/1.webp) · [193-1.webp](https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/2.webp) · [193-2.webp](https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/3.webp)
-- Women's Wrist Watch — [194-0.webp](https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/1.webp) · [194-1.webp](https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/2.webp) · [194-2.webp](https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/3.webp)
+
+## مجموعهٔ دوم
+
+- انگشتر خط نور [عکس 1](https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_t.png)
+- دستبند بافت اژدها [عکس 1](https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png)
+- حلقه‌های دوتایی رز [عکس 1](https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_t.png)
+- انگشتر مکعب یخ [عکس 1](https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_t.png)
+
+## ویترین زنانه
+
+عکس‌ها برای نمایش مدل‌ها در نمونه‌کار انتخاب شده‌اند. قیمت و موجودی نمایشی‌اند و نام مدل به معنای تأیید اصالت یا نمایندگی برند نیست. برای استفادهٔ تجاری، مجوز عکس‌ها جداگانه بررسی شود.
+
+- گردنبند کروم هارتس مدل دابل کراس — [301-0.webp](https://www.therealreal.com/products/jewelry/necklaces/pendant-necklace/chrome-hearts-double-cross-pendant-necklace-sqmit)
+- گردنبند ویوین وست‌وود مدل می‌فر — [302-0.webp](https://giraffehousevn.com/en/products/vivienne-westwood-mayfair-bas-relief-pendant-silver.html)
+- عینک گربه‌ای بالنسیاگا BB0270S — [303-0.webp](https://miaburton.com/en/sunglasses/balenciaga/bb0270s-001)
+- کلیپس پاپیونی آبنباتی — [304-0.webp](https://www.matas.dk/kicks-beauty-claw-clip-pastel-bow-pastel-bow)
+- چوکر سه‌ردیفهٔ ویوین وست‌وود — [305-0.webp](https://www.parlourx.com/products/three-row-pearl-bas-relief-choker-silver-pearl-crystal) · [305-1.webp](https://www.harrods.com/en-us/p/vivienne-westwood-three-row-pearl-bas-relief-choker-000000000007201670)
+- دستبند آویزدار قلب و پاپیون — [306-0.webp](https://www.faire.com/fr/product/p_83skq9zxxb)
+- گوشوارهٔ ویوین وست‌وود مدل اورب — [307-0.webp](https://www.elandmall.co.kr/i/item?itemNo=2412622619&lowerVendNo=LV24007991)
+- عینک صورتی بالنسیاگا BB0324SK — [308-0.webp](https://balardi.com/products/balenciaga-round-sunglasses-bb0324-sk-011)
+- گردنبند قلب کروم هارتس — [309-0.webp](https://www.kenshi.ca/products/chrome-hearts-las-vegas-exclusive-heart-pendant)
+- گردنبند ویوین وست‌وود مدل پترا — [310-0.webp](https://www.locondo.jp/shop/commodity/SAXS1543D/V03487DW017483/)
+- عینک قلبی پاستیلی — [311-0.webp](https://uk.zeelool.com/goods-detail/UJTM894408-01)
+- گیرهٔ مو پروانه‌ای دوتایی — [312-0.webp](https://yellowchimes.com/products/yellow-chimes-claw-clips-for-women-hair-clutches-1000000038309)
+- دستبند مرواریدی ویوین وست‌وود — [313-0.webp](https://www.dealmoon.com/product/vivienne-westwood-vivienne-westwood-roxanne-faux-pearl-braceletvivienne-westwood-roxanne-faux-pearl-bracelet/6154077)
+- گردنبند قلب قاب‌دار کروم هارتس — [314-0.webp](https://www.therealreal.com/products/jewelry/necklaces/pendant-necklace/chrome-hearts-framed-heart-pendant-necklace-i8s0u)
+- کلیپس پاپیونی لاته — [315-0.webp](https://osewaya.jp/products/25bs0703)
+- گردنبند قلب و ستارهٔ کوکت — [316-0.webp](https://www.litlookzstudio.com/products/coquette-heart-pearl-beaded-necklace)
+- گیرهٔ موی مروارید و روبان — [317-0.webp](https://makeupstore.co.il/product/872183/)
+- دستبند ظریف پاپیون — [318-0.webp](https://www.walmart.com/ip/17770207721)

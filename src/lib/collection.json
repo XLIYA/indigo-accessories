@@ -22,14 +22,753 @@
       "image": "/catalog/157-0.webp"
     },
     {
-      "id": "10000000-0000-4000-8000-000000000013",
-      "name": "ساعت",
-      "slug": "watches",
+      "id": "10000000-0000-4000-8000-000000000014",
+      "slug": "rings",
+      "name": "انگشتر",
       "description": "",
-      "image": "/catalog/193-0.webp"
+      "image": "/catalog/206-0.webp"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000015",
+      "slug": "hair",
+      "name": "اکسسوری مو",
+      "description": "گیره‌ها و کلیپس‌های رنگی",
+      "image": "/catalog/304-0.webp"
     }
   ],
   "products": [
+    {
+      "id": "20000000-0000-4000-8000-000000000301",
+      "slug": "chrome-cross",
+      "name": "گردنبند کروم هارتس مدل دابل کراس",
+      "price": 580000,
+      "description": "آویز صلیب با انتهای گل‌دار روی زنجیر توپی ریز.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/301-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "name": "گردنبند",
+          "slug": "necklaces",
+          "description": "",
+          "image": "/products/crescent-pendant-detail.jpg"
+        }
+      ],
+      "tags": [
+        "نقره‌ای",
+        "زنانه",
+        "کروم هارتس",
+        "Chrome Hearts"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "نقره‌ای"
+        },
+        {
+          "key": "طرح",
+          "value": "کروم هارتس"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 4,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000302",
+      "slug": "mayfair-rose",
+      "name": "گردنبند ویوین وست‌وود مدل می‌فر",
+      "price": 695000,
+      "description": "نگین‌های صورتی روی حلقه و بدنهٔ آویز سیاره‌ای کنار هم نشسته‌اند.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/302-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "name": "گردنبند",
+          "slug": "necklaces",
+          "description": "",
+          "image": "/products/crescent-pendant-detail.jpg"
+        }
+      ],
+      "tags": [
+        "صورتی",
+        "زنانه",
+        "ویوین وست‌وود",
+        "Vivienne Westwood",
+        "ویوین وست وود"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صورتی"
+        },
+        {
+          "key": "طرح",
+          "value": "ویوین وست‌وود"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 5,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000303",
+      "slug": "balenciaga-cat",
+      "name": "عینک گربه‌ای بالنسیاگا BB0270S",
+      "price": 890000,
+      "description": "قاب باریک و گوشه‌های رو به بالا با عدسی دودی.",
+      "usageText": "برای تمیز کردن عدسی‌ها از دستمال میکروفایبر استفاده کن و عینک را در قاب بگذار.",
+      "images": [
+        "/catalog/303-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000012",
+          "name": "عینک",
+          "slug": "glasses",
+          "description": "",
+          "image": "/catalog/157-0.webp"
+        }
+      ],
+      "tags": [
+        "مشکی",
+        "زنانه",
+        "بالنسیاگا",
+        "Balenciaga"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "مشکی"
+        },
+        {
+          "key": "طرح",
+          "value": "بالنسیاگا"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 6,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000304",
+      "slug": "sugar-bow",
+      "name": "کلیپس پاپیونی آبنباتی",
+      "price": 175000,
+      "description": "پاپیون شفاف صورتی با دندانه‌های دو طرفه برای جمع کردن مو.",
+      "usageText": "گیره را از قسمت فنر باز کن تا به تزئینات آن فشار نیاید.",
+      "images": [
+        "/catalog/304-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000015",
+          "slug": "hair",
+          "name": "اکسسوری مو",
+          "description": "گیره‌ها و کلیپس‌های رنگی",
+          "image": "/catalog/304-0.webp"
+        }
+      ],
+      "tags": [
+        "صورتی",
+        "زنانه"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صورتی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 7,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000305",
+      "slug": "pearl-orb",
+      "name": "چوکر سه‌ردیفهٔ ویوین وست‌وود",
+      "price": 960000,
+      "description": "سه ردیف مروارید کرم با نشان سیاره‌ای در مرکز گردنبند.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/305-0.webp",
+        "/catalog/305-1.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "name": "گردنبند",
+          "slug": "necklaces",
+          "description": "",
+          "image": "/products/crescent-pendant-detail.jpg"
+        }
+      ],
+      "tags": [
+        "صدفی",
+        "زنانه",
+        "ویوین وست‌وود",
+        "Vivienne Westwood",
+        "ویوین وست وود"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صدفی"
+        },
+        {
+          "key": "طرح",
+          "value": "ویوین وست‌وود"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 8,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000306",
+      "slug": "rosy-charms",
+      "name": "دستبند آویزدار قلب و پاپیون",
+      "price": 325000,
+      "description": "قلب صورتی شفاف، ستاره و پاپیون روی زنجیر حلقه‌درشت.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/306-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "slug": "bracelets",
+          "name": "دستبند",
+          "description": "",
+          "image": "/products/bracelet-stack-front.jpg"
+        }
+      ],
+      "tags": [
+        "صورتی",
+        "زنانه"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صورتی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 9,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000307",
+      "slug": "rose-orbit",
+      "name": "گوشوارهٔ ویوین وست‌وود مدل اورب",
+      "price": 525000,
+      "description": "دو سیارهٔ کوچک نگین‌دار با حلقهٔ نقره‌ای دور کریستال صورتی.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/307-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000010",
+          "name": "گوشواره",
+          "slug": "earrings",
+          "description": "",
+          "image": "/catalog/183-0.webp"
+        }
+      ],
+      "tags": [
+        "صورتی",
+        "زنانه",
+        "ویوین وست‌وود",
+        "Vivienne Westwood",
+        "ویوین وست وود"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صورتی"
+        },
+        {
+          "key": "طرح",
+          "value": "ویوین وست‌وود"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 10,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000308",
+      "slug": "balenciaga-blush",
+      "name": "عینک صورتی بالنسیاگا BB0324SK",
+      "price": 945000,
+      "description": "قاب صورتی ملایم و دسته‌های پهن با نشان طلایی در دو طرف.",
+      "usageText": "برای تمیز کردن عدسی‌ها از دستمال میکروفایبر استفاده کن و عینک را در قاب بگذار.",
+      "images": [
+        "/catalog/308-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000012",
+          "name": "عینک",
+          "slug": "glasses",
+          "description": "",
+          "image": "/catalog/157-0.webp"
+        }
+      ],
+      "tags": [
+        "صورتی",
+        "زنانه",
+        "بالنسیاگا",
+        "Balenciaga"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صورتی"
+        },
+        {
+          "key": "طرح",
+          "value": "بالنسیاگا"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 11,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000309",
+      "slug": "chrome-heart",
+      "name": "گردنبند قلب کروم هارتس",
+      "price": 540000,
+      "description": "یک سمت قلب صیقلی است و سمت دیگر نقش‌های برجستهٔ تیره دارد.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/309-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "name": "گردنبند",
+          "slug": "necklaces",
+          "description": "",
+          "image": "/products/crescent-pendant-detail.jpg"
+        }
+      ],
+      "tags": [
+        "نقره‌ای",
+        "زنانه",
+        "کروم هارتس",
+        "Chrome Hearts"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "نقره‌ای"
+        },
+        {
+          "key": "طرح",
+          "value": "کروم هارتس"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 4,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000310",
+      "slug": "petra",
+      "name": "گردنبند ویوین وست‌وود مدل پترا",
+      "price": 645000,
+      "description": "آویز قلب هلویی با دور نگین‌دار و نشان طلایی روی قلب.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/310-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "name": "گردنبند",
+          "slug": "necklaces",
+          "description": "",
+          "image": "/products/crescent-pendant-detail.jpg"
+        }
+      ],
+      "tags": [
+        "هلویی",
+        "زنانه",
+        "ویوین وست‌وود",
+        "Vivienne Westwood",
+        "ویوین وست وود"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "هلویی"
+        },
+        {
+          "key": "طرح",
+          "value": "ویوین وست‌وود"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 5,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000311",
+      "slug": "candy-heart",
+      "name": "عینک قلبی پاستیلی",
+      "price": 335000,
+      "description": "عدسی‌های قلبی بدون قاب که از صورتی پررنگ به شفاف می‌رسند.",
+      "usageText": "برای تمیز کردن عدسی‌ها از دستمال میکروفایبر استفاده کن و عینک را در قاب بگذار.",
+      "images": [
+        "/catalog/311-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000012",
+          "name": "عینک",
+          "slug": "glasses",
+          "description": "",
+          "image": "/catalog/157-0.webp"
+        }
+      ],
+      "tags": [
+        "صورتی",
+        "زنانه"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صورتی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 6,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000312",
+      "slug": "butterfly-duo",
+      "name": "گیرهٔ مو پروانه‌ای دوتایی",
+      "price": 135000,
+      "description": "دو پروانه با بال‌های نیمه‌شفاف، یکی آبی آسمانی و یکی صورتی.",
+      "usageText": "گیره را از قسمت فنر باز کن تا به تزئینات آن فشار نیاید.",
+      "images": [
+        "/catalog/312-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000015",
+          "slug": "hair",
+          "name": "اکسسوری مو",
+          "description": "گیره‌ها و کلیپس‌های رنگی",
+          "image": "/catalog/304-0.webp"
+        }
+      ],
+      "tags": [
+        "آبی",
+        "زنانه"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "آبی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 7,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000313",
+      "slug": "roxanne",
+      "name": "دستبند مرواریدی ویوین وست‌وود",
+      "price": 485000,
+      "description": "یک ردیف مروارید روشن با آویز صورتی سیاره و زنجیر تنظیم اندازه.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/313-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "slug": "bracelets",
+          "name": "دستبند",
+          "description": "",
+          "image": "/products/bracelet-stack-front.jpg"
+        }
+      ],
+      "tags": [
+        "صدفی",
+        "زنانه",
+        "ویوین وست‌وود",
+        "Vivienne Westwood",
+        "ویوین وست وود"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صدفی"
+        },
+        {
+          "key": "طرح",
+          "value": "ویوین وست‌وود"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 8,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000314",
+      "slug": "framed-heart",
+      "name": "گردنبند قلب قاب‌دار کروم هارتس",
+      "price": 565000,
+      "description": "قلب برجسته در قاب مربعی تیره با زنجیر توپی ظریف.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/314-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "name": "گردنبند",
+          "slug": "necklaces",
+          "description": "",
+          "image": "/products/crescent-pendant-detail.jpg"
+        }
+      ],
+      "tags": [
+        "نقره‌ای",
+        "زنانه",
+        "کروم هارتس",
+        "Chrome Hearts"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "نقره‌ای"
+        },
+        {
+          "key": "طرح",
+          "value": "کروم هارتس"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 9,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000315",
+      "slug": "latte-bow",
+      "name": "کلیپس پاپیونی لاته",
+      "price": 210000,
+      "description": "پاپیون چندلایه با لبه‌های نازک و نقطه‌های درخشان روی بال‌ها.",
+      "usageText": "گیره را از قسمت فنر باز کن تا به تزئینات آن فشار نیاید.",
+      "images": [
+        "/catalog/315-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000015",
+          "slug": "hair",
+          "name": "اکسسوری مو",
+          "description": "گیره‌ها و کلیپس‌های رنگی",
+          "image": "/catalog/304-0.webp"
+        }
+      ],
+      "tags": [
+        "کرمی",
+        "زنانه"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "کرمی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 10,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000316",
+      "slug": "coquette",
+      "name": "گردنبند قلب و ستارهٔ کوکت",
+      "price": 380000,
+      "description": "مهره‌های کرم، پاپیون صورتی و دو آویز نامتقارن قلب و ستاره.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/316-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "name": "گردنبند",
+          "slug": "necklaces",
+          "description": "",
+          "image": "/products/crescent-pendant-detail.jpg"
+        }
+      ],
+      "tags": [
+        "طلایی",
+        "زنانه"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "طلایی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 11,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000317",
+      "slug": "blush-pearl",
+      "name": "گیرهٔ موی مروارید و روبان",
+      "price": 190000,
+      "description": "روبان صورتی با دو مروارید درشت روی پایهٔ طلایی.",
+      "usageText": "گیره را از قسمت فنر باز کن تا به تزئینات آن فشار نیاید.",
+      "images": [
+        "/catalog/317-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000015",
+          "slug": "hair",
+          "name": "اکسسوری مو",
+          "description": "گیره‌ها و کلیپس‌های رنگی",
+          "image": "/catalog/304-0.webp"
+        }
+      ],
+      "tags": [
+        "صورتی",
+        "زنانه"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "صورتی"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 4,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000318",
+      "slug": "tiny-bow",
+      "name": "دستبند ظریف پاپیون",
+      "price": 255000,
+      "description": "زنجیر باریک نقره‌ای‌رنگ با پاپیون سیمی و یک قلب کوچک صورتی.",
+      "usageText": "بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.",
+      "images": [
+        "/catalog/318-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "slug": "bracelets",
+          "name": "دستبند",
+          "description": "",
+          "image": "/products/bracelet-stack-front.jpg"
+        }
+      ],
+      "tags": [
+        "نقره‌ای",
+        "زنانه"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "نقره‌ای"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 5,
+      "featured": false,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
     {
       "id": "20000000-0000-4000-8000-000000000183",
       "slug": "mint-check",
@@ -139,45 +878,6 @@
       ],
       "inStock": true,
       "stockQuantity": 5,
-      "featured": true,
-      "viewCount": 0,
-      "likeCount": 0,
-      "reviewCount": 0,
-      "averageRating": 0
-    },
-    {
-      "id": "20000000-0000-4000-8000-000000000193",
-      "slug": "blue-hour",
-      "name": "ساعت نیمه‌شب",
-      "price": 2280000,
-      "description": "صفحه سرمه‌ای با نشانگرهای خطی و بند فلزی طلایی.",
-      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
-      "images": [
-        "/catalog/193-0.webp",
-        "/catalog/193-1.webp",
-        "/catalog/193-2.webp"
-      ],
-      "categories": [
-        {
-          "id": "10000000-0000-4000-8000-000000000013",
-          "name": "ساعت",
-          "slug": "watches",
-          "description": "",
-          "image": "/catalog/193-0.webp"
-        }
-      ],
-      "tags": [
-        "طلایی",
-        "سرمه‌ای"
-      ],
-      "specs": [
-        {
-          "key": "رنگ",
-          "value": "طلایی و سرمه‌ای"
-        }
-      ],
-      "inStock": true,
-      "stockQuantity": 6,
       "featured": true,
       "viewCount": 0,
       "likeCount": 0,
@@ -565,28 +1265,27 @@
       "averageRating": 0
     },
     {
-      "id": "20000000-0000-4000-8000-000000000190",
-      "slug": "graphite-time",
-      "name": "ساعت گرافیت",
-      "price": 2480000,
-      "description": "صفحه تیره با نشانگرهای روشن و بند فلزی پهن.",
-      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
+      "id": "20000000-0000-4000-8000-000000000206",
+      "slug": "silver-orbit",
+      "name": "انگشتر خط نور",
+      "price": 420000,
+      "description": "ردیفی از نگین‌های ریز روی حلقه‌ای باریک، برای پوشیدن تکی یا کنار حلقه‌های ساده.",
+      "usageText": "بعد از استفاده با پارچهٔ نرم پاک کن و جدا از بقیهٔ زیورآلات نگه دار.",
       "images": [
-        "/catalog/190-0.webp",
-        "/catalog/190-1.webp",
-        "/catalog/190-2.webp"
+        "/catalog/206-0.webp"
       ],
       "categories": [
         {
-          "id": "10000000-0000-4000-8000-000000000013",
-          "name": "ساعت",
-          "slug": "watches",
+          "id": "10000000-0000-4000-8000-000000000014",
+          "slug": "rings",
+          "name": "انگشتر",
           "description": "",
-          "image": "/catalog/193-0.webp"
+          "image": "/catalog/206-0.webp"
         }
       ],
       "tags": [
-        "نقره‌ای"
+        "نقره‌ای",
+        "انگشتر"
       ],
       "specs": [
         {
@@ -595,41 +1294,77 @@
         }
       ],
       "inStock": true,
-      "stockQuantity": 8,
-      "featured": false,
+      "stockQuantity": 7,
+      "featured": true,
       "viewCount": 0,
       "likeCount": 0,
       "reviewCount": 0,
       "averageRating": 0
     },
     {
-      "id": "20000000-0000-4000-8000-000000000191",
-      "slug": "lunar-time",
-      "name": "ساعت ماه‌نما",
-      "price": 3190000,
-      "description": "بند قهوه‌ای با بافت برجسته و نشان ماه روی صفحه روشن.",
-      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
+      "id": "20000000-0000-4000-8000-000000000205",
+      "slug": "silver-braid",
+      "name": "دستبند بافت اژدها",
+      "price": 575000,
+      "description": "بافت زنجیری با قفل طرح اژدها، مناسب استایل‌های تک‌رنگ.",
+      "usageText": "بعد از استفاده با پارچهٔ نرم پاک کن و جدا از بقیهٔ زیورآلات نگه دار.",
       "images": [
-        "/catalog/191-0.webp",
-        "/catalog/191-1.webp",
-        "/catalog/191-2.webp"
+        "/catalog/205-0.webp"
       ],
       "categories": [
         {
-          "id": "10000000-0000-4000-8000-000000000013",
-          "name": "ساعت",
-          "slug": "watches",
+          "id": "10000000-0000-4000-8000-000000000001",
+          "slug": "bracelets",
+          "name": "دستبند",
           "description": "",
-          "image": "/catalog/193-0.webp"
+          "image": "/products/bracelet-stack-front.jpg"
         }
       ],
       "tags": [
-        "قهوه‌ای"
+        "نقره‌ای",
+        "دستبند"
       ],
       "specs": [
         {
           "key": "رنگ",
-          "value": "قهوه‌ای"
+          "value": "نقره‌ای"
+        }
+      ],
+      "inStock": true,
+      "stockQuantity": 6,
+      "featured": true,
+      "viewCount": 0,
+      "likeCount": 0,
+      "reviewCount": 0,
+      "averageRating": 0
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000208",
+      "slug": "rose-pair",
+      "name": "حلقه‌های دوتایی رز",
+      "price": 690000,
+      "description": "یک جفت حلقهٔ پهن و ساده با سطح براق و لبه‌های گرد.",
+      "usageText": "بعد از استفاده با پارچهٔ نرم پاک کن و جدا از بقیهٔ زیورآلات نگه دار.",
+      "images": [
+        "/catalog/208-0.webp"
+      ],
+      "categories": [
+        {
+          "id": "10000000-0000-4000-8000-000000000014",
+          "slug": "rings",
+          "name": "انگشتر",
+          "description": "",
+          "image": "/catalog/206-0.webp"
+        }
+      ],
+      "tags": [
+        "رزگلد",
+        "انگشتر"
+      ],
+      "specs": [
+        {
+          "key": "رنگ",
+          "value": "رزگلد"
         }
       ],
       "inStock": true,
@@ -641,77 +1376,36 @@
       "averageRating": 0
     },
     {
-      "id": "20000000-0000-4000-8000-000000000192",
-      "slug": "sun-time",
-      "name": "ساعت دورنگ خورشید",
-      "price": 2950000,
-      "description": "ترکیب دو رنگ در بند فلزی، با قاب طلایی دور صفحه تیره.",
-      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
+      "id": "20000000-0000-4000-8000-000000000207",
+      "slug": "ice-cube",
+      "name": "انگشتر مکعب یخ",
+      "price": 780000,
+      "description": "نگین چهارگوش با دور نگین‌کاری‌شده و رکاب ظریف.",
+      "usageText": "بعد از استفاده با پارچهٔ نرم پاک کن و جدا از بقیهٔ زیورآلات نگه دار.",
       "images": [
-        "/catalog/192-0.webp",
-        "/catalog/192-1.webp",
-        "/catalog/192-2.webp"
+        "/catalog/207-0.webp"
       ],
       "categories": [
         {
-          "id": "10000000-0000-4000-8000-000000000013",
-          "name": "ساعت",
-          "slug": "watches",
+          "id": "10000000-0000-4000-8000-000000000014",
+          "slug": "rings",
+          "name": "انگشتر",
           "description": "",
-          "image": "/catalog/193-0.webp"
+          "image": "/catalog/206-0.webp"
         }
       ],
       "tags": [
-        "طلایی",
-        "نقره‌ای"
+        "نقره‌ای",
+        "انگشتر"
       ],
       "specs": [
         {
           "key": "رنگ",
-          "value": "طلایی و نقره‌ای"
+          "value": "نقره‌ای"
         }
       ],
       "inStock": true,
-      "stockQuantity": 10,
-      "featured": false,
-      "viewCount": 0,
-      "likeCount": 0,
-      "reviewCount": 0,
-      "averageRating": 0
-    },
-    {
-      "id": "20000000-0000-4000-8000-000000000194",
-      "slug": "noir-time",
-      "name": "ساعت شب‌تاب",
-      "price": 2130000,
-      "description": "صفحه گرد مشکی با عقربه‌های باریک و بند نقره‌ای.",
-      "usageText": "پیش از شستن دست‌ها ساعت را باز کنید و بند را خشک نگه دارید.",
-      "images": [
-        "/catalog/194-0.webp",
-        "/catalog/194-1.webp",
-        "/catalog/194-2.webp"
-      ],
-      "categories": [
-        {
-          "id": "10000000-0000-4000-8000-000000000013",
-          "name": "ساعت",
-          "slug": "watches",
-          "description": "",
-          "image": "/catalog/193-0.webp"
-        }
-      ],
-      "tags": [
-        "مشکی",
-        "نقره‌ای"
-      ],
-      "specs": [
-        {
-          "key": "رنگ",
-          "value": "مشکی و نقره‌ای"
-        }
-      ],
-      "inStock": true,
-      "stockQuantity": 11,
+      "stockQuantity": 8,
       "featured": false,
       "viewCount": 0,
       "likeCount": 0,

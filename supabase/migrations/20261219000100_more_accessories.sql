@@ -1,0 +1,99 @@
+-- Preserve unrelated items and products with activity. Retire only the five demo watches.
+delete from public.products p where p.id='20000000-0000-4000-8000-000000000193' and p.slug='blue-hour' and not exists(select from public.likes where product_id=p.id) and not exists(select from public.reviews where product_id=p.id) and not exists(select from public.orders o where o.items @> jsonb_build_array(jsonb_build_object('id',p.id)));
+delete from public.products p where p.id='20000000-0000-4000-8000-000000000190' and p.slug='graphite-time' and not exists(select from public.likes where product_id=p.id) and not exists(select from public.reviews where product_id=p.id) and not exists(select from public.orders o where o.items @> jsonb_build_array(jsonb_build_object('id',p.id)));
+delete from public.products p where p.id='20000000-0000-4000-8000-000000000191' and p.slug='lunar-time' and not exists(select from public.likes where product_id=p.id) and not exists(select from public.reviews where product_id=p.id) and not exists(select from public.orders o where o.items @> jsonb_build_array(jsonb_build_object('id',p.id)));
+delete from public.products p where p.id='20000000-0000-4000-8000-000000000192' and p.slug='sun-time' and not exists(select from public.likes where product_id=p.id) and not exists(select from public.reviews where product_id=p.id) and not exists(select from public.orders o where o.items @> jsonb_build_array(jsonb_build_object('id',p.id)));
+delete from public.products p where p.id='20000000-0000-4000-8000-000000000194' and p.slug='noir-time' and not exists(select from public.likes where product_id=p.id) and not exists(select from public.reviews where product_id=p.id) and not exists(select from public.orders o where o.items @> jsonb_build_array(jsonb_build_object('id',p.id)));
+delete from public.categories c where c.id='10000000-0000-4000-8000-000000000013' and slug='watches' and not exists(select from public.product_categories where category_id=c.id);
+insert into public.categories(id,name,slug,description,image_url) values ('10000000-0000-4000-8000-000000000001','دستبند','bracelets','','/products/bracelet-stack-front.jpg') on conflict do nothing;
+insert into public.categories(id,name,slug,description,image_url) values ('10000000-0000-4000-8000-000000000002','گردنبند','necklaces','','/products/crescent-pendant-detail.jpg') on conflict do nothing;
+insert into public.categories(id,name,slug,description,image_url) values ('10000000-0000-4000-8000-000000000014','انگشتر','rings','','/catalog/206-0.webp') on conflict do nothing;
+insert into public.categories(id,name,slug,description,image_url) values ('10000000-0000-4000-8000-000000000015','اکسسوری مو','hair','گیره‌ها و کلیپس‌های رنگی','/catalog/304-0.webp') on conflict do nothing;
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000301','chrome-cross','گردنبند کروم هارتس مدل دابل کراس','آویز صلیب با انتهای گل‌دار روی زنجیر توپی ریز.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','580000','4','true','{نقره‌ای,زنانه,کروم هارتس,Chrome Hearts}','[{"key":"رنگ","value":"نقره‌ای"},{"key":"طرح","value":"کروم هارتس"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='necklaces')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/301-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000302','mayfair-rose','گردنبند ویوین وست‌وود مدل می‌فر','نگین‌های صورتی روی حلقه و بدنهٔ آویز سیاره‌ای کنار هم نشسته‌اند.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','695000','5','true','{صورتی,زنانه,ویوین وست‌وود,Vivienne Westwood,ویوین وست وود}','[{"key":"رنگ","value":"صورتی"},{"key":"طرح","value":"ویوین وست‌وود"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='necklaces')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/302-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000303','balenciaga-cat','عینک گربه‌ای بالنسیاگا BB0270S','قاب باریک و گوشه‌های رو به بالا با عدسی دودی.','برای تمیز کردن عدسی‌ها از دستمال میکروفایبر استفاده کن و عینک را در قاب بگذار.','890000','6','true','{مشکی,زنانه,بالنسیاگا,Balenciaga}','[{"key":"رنگ","value":"مشکی"},{"key":"طرح","value":"بالنسیاگا"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='glasses')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/303-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000304','sugar-bow','کلیپس پاپیونی آبنباتی','پاپیون شفاف صورتی با دندانه‌های دو طرفه برای جمع کردن مو.','گیره را از قسمت فنر باز کن تا به تزئینات آن فشار نیاید.','175000','7','true','{صورتی,زنانه}','[{"key":"رنگ","value":"صورتی"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='hair')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/304-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000305','pearl-orb','چوکر سه‌ردیفهٔ ویوین وست‌وود','سه ردیف مروارید کرم با نشان سیاره‌ای در مرکز گردنبند.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','960000','8','true','{صدفی,زنانه,ویوین وست‌وود,Vivienne Westwood,ویوین وست وود}','[{"key":"رنگ","value":"صدفی"},{"key":"طرح","value":"ویوین وست‌وود"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='necklaces')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/305-0.webp','/catalog/305-1.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000306','rosy-charms','دستبند آویزدار قلب و پاپیون','قلب صورتی شفاف، ستاره و پاپیون روی زنجیر حلقه‌درشت.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','325000','9','true','{صورتی,زنانه}','[{"key":"رنگ","value":"صورتی"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='bracelets')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/306-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000307','rose-orbit','گوشوارهٔ ویوین وست‌وود مدل اورب','دو سیارهٔ کوچک نگین‌دار با حلقهٔ نقره‌ای دور کریستال صورتی.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','525000','10','true','{صورتی,زنانه,ویوین وست‌وود,Vivienne Westwood,ویوین وست وود}','[{"key":"رنگ","value":"صورتی"},{"key":"طرح","value":"ویوین وست‌وود"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='earrings')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/307-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000308','balenciaga-blush','عینک صورتی بالنسیاگا BB0324SK','قاب صورتی ملایم و دسته‌های پهن با نشان طلایی در دو طرف.','برای تمیز کردن عدسی‌ها از دستمال میکروفایبر استفاده کن و عینک را در قاب بگذار.','945000','11','true','{صورتی,زنانه,بالنسیاگا,Balenciaga}','[{"key":"رنگ","value":"صورتی"},{"key":"طرح","value":"بالنسیاگا"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='glasses')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/308-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000309','chrome-heart','گردنبند قلب کروم هارتس','یک سمت قلب صیقلی است و سمت دیگر نقش‌های برجستهٔ تیره دارد.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','540000','4','false','{نقره‌ای,زنانه,کروم هارتس,Chrome Hearts}','[{"key":"رنگ","value":"نقره‌ای"},{"key":"طرح","value":"کروم هارتس"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='necklaces')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/309-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000310','petra','گردنبند ویوین وست‌وود مدل پترا','آویز قلب هلویی با دور نگین‌دار و نشان طلایی روی قلب.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','645000','5','false','{هلویی,زنانه,ویوین وست‌وود,Vivienne Westwood,ویوین وست وود}','[{"key":"رنگ","value":"هلویی"},{"key":"طرح","value":"ویوین وست‌وود"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='necklaces')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/310-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000311','candy-heart','عینک قلبی پاستیلی','عدسی‌های قلبی بدون قاب که از صورتی پررنگ به شفاف می‌رسند.','برای تمیز کردن عدسی‌ها از دستمال میکروفایبر استفاده کن و عینک را در قاب بگذار.','335000','6','false','{صورتی,زنانه}','[{"key":"رنگ","value":"صورتی"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='glasses')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/311-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000312','butterfly-duo','گیرهٔ مو پروانه‌ای دوتایی','دو پروانه با بال‌های نیمه‌شفاف، یکی آبی آسمانی و یکی صورتی.','گیره را از قسمت فنر باز کن تا به تزئینات آن فشار نیاید.','135000','7','false','{آبی,زنانه}','[{"key":"رنگ","value":"آبی"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='hair')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/312-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000313','roxanne','دستبند مرواریدی ویوین وست‌وود','یک ردیف مروارید روشن با آویز صورتی سیاره و زنجیر تنظیم اندازه.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','485000','8','false','{صدفی,زنانه,ویوین وست‌وود,Vivienne Westwood,ویوین وست وود}','[{"key":"رنگ","value":"صدفی"},{"key":"طرح","value":"ویوین وست‌وود"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='bracelets')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/313-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000314','framed-heart','گردنبند قلب قاب‌دار کروم هارتس','قلب برجسته در قاب مربعی تیره با زنجیر توپی ظریف.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','565000','9','false','{نقره‌ای,زنانه,کروم هارتس,Chrome Hearts}','[{"key":"رنگ","value":"نقره‌ای"},{"key":"طرح","value":"کروم هارتس"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='necklaces')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/314-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000315','latte-bow','کلیپس پاپیونی لاته','پاپیون چندلایه با لبه‌های نازک و نقطه‌های درخشان روی بال‌ها.','گیره را از قسمت فنر باز کن تا به تزئینات آن فشار نیاید.','210000','10','false','{کرمی,زنانه}','[{"key":"رنگ","value":"کرمی"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='hair')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/315-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000316','coquette','گردنبند قلب و ستارهٔ کوکت','مهره‌های کرم، پاپیون صورتی و دو آویز نامتقارن قلب و ستاره.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','380000','11','false','{طلایی,زنانه}','[{"key":"رنگ","value":"طلایی"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='necklaces')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/316-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000317','blush-pearl','گیرهٔ موی مروارید و روبان','روبان صورتی با دو مروارید درشت روی پایهٔ طلایی.','گیره را از قسمت فنر باز کن تا به تزئینات آن فشار نیاید.','190000','4','false','{صورتی,زنانه}','[{"key":"رنگ","value":"صورتی"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='hair')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/317-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000318','tiny-bow','دستبند ظریف پاپیون','زنجیر باریک نقره‌ای‌رنگ با پاپیون سیمی و یک قلب کوچک صورتی.','بعد از استفاده با دستمال نرم خشک کن و دور از عطر و رطوبت نگه دار.','255000','5','false','{نقره‌ای,زنانه}','[{"key":"رنگ","value":"نقره‌ای"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='bracelets')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/318-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000206','silver-orbit','انگشتر خط نور','ردیفی از نگین‌های ریز روی حلقه‌ای باریک، برای پوشیدن تکی یا کنار حلقه‌های ساده.','بعد از استفاده با پارچهٔ نرم پاک کن و جدا از بقیهٔ زیورآلات نگه دار.','420000','7','true','{نقره‌ای,انگشتر}','[{"key":"رنگ","value":"نقره‌ای"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='rings')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/206-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000205','silver-braid','دستبند بافت اژدها','بافت زنجیری با قفل طرح اژدها، مناسب استایل‌های تک‌رنگ.','بعد از استفاده با پارچهٔ نرم پاک کن و جدا از بقیهٔ زیورآلات نگه دار.','575000','6','true','{نقره‌ای,دستبند}','[{"key":"رنگ","value":"نقره‌ای"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='bracelets')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/205-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000208','rose-pair','حلقه‌های دوتایی رز','یک جفت حلقهٔ پهن و ساده با سطح براق و لبه‌های گرد.','بعد از استفاده با پارچهٔ نرم پاک کن و جدا از بقیهٔ زیورآلات نگه دار.','690000','9','false','{رزگلد,انگشتر}','[{"key":"رنگ","value":"رزگلد"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='rings')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/208-0.webp']) with ordinality as images(photo,i);
+
+with added as (insert into public.products(id,slug,name,description,usage_text,price,stock_quantity,featured,tags,specs) values ('20000000-0000-4000-8000-000000000207','ice-cube','انگشتر مکعب یخ','نگین چهارگوش با دور نگین‌کاری‌شده و رکاب ظریف.','بعد از استفاده با پارچهٔ نرم پاک کن و جدا از بقیهٔ زیورآلات نگه دار.','780000','8','false','{نقره‌ای,انگشتر}','[{"key":"رنگ","value":"نقره‌ای"}]') on conflict do nothing returning id),
+linked as (insert into public.product_categories select added.id,c.id from added,public.categories c where c.slug='rings')
+insert into public.product_images(product_id,url,sort_order) select added.id,photo,i-1 from added,unnest(array['/catalog/207-0.webp']) with ordinality as images(photo,i);

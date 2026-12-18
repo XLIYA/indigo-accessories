@@ -158,7 +158,13 @@ export const demoProducts: Product[] = [
   },
 ]
 
-export const previewProducts: Product[] = [...collection.products, ...demoProducts]
+export const previewProducts: Product[] = [
+  ...collection.products.map((p) => ({
+    ...p,
+    categories: p.categories.map((c) => demoCategories.find((d) => d.slug === c.slug) ?? c),
+  })),
+  ...demoProducts,
+]
 
 export const demoReviews: Review[] = [
   {
@@ -169,7 +175,7 @@ export const demoReviews: Review[] = [
     reviewerName: 'هلیا',
     reviewerAvatar: 'ه',
     rating: 5,
-    comment: 'هلال از نزدیک حتی خاص‌تره و وزنش هم برای استفاده طولانی مناسبه.',
+    comment: 'زنجیرش ظریفه. روی یقهٔ ساده خیلی خوب می‌شینه.',
     createdAt: '2026-07-18T12:00:00.000Z',
     featured: true,
   },
@@ -181,7 +187,7 @@ export const demoReviews: Review[] = [
     reviewerName: 'رها',
     reviewerAvatar: 'ر',
     rating: 5,
-    comment: 'بسته‌بندی خیلی تمیز بود و برای انتخاب استایل راهنمایی دقیقی گرفتم.',
+    comment: 'برای هدیه گرفته بودم، بسته‌بندیش مرتب بود.',
     createdAt: '2026-07-20T09:30:00.000Z',
     featured: true,
   },
@@ -193,7 +199,7 @@ export const demoReviews: Review[] = [
     reviewerName: 'سارا',
     reviewerAvatar: 'س',
     rating: 5,
-    comment: 'رنگ فیروزه‌ای دقیقاً همون نقطه جذابی بود که استایلم کم داشت.',
+    comment: 'رنگش شبیه عکسه، فقط روی مچ من یکم آزاده.',
     createdAt: '2026-07-22T16:00:00.000Z',
     featured: true,
   },
