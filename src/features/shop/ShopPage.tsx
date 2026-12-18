@@ -1,3 +1,8 @@
+import { Empty } from '../../components/ui/empty'
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
+import { PriceRange } from '../../components/PriceRange'
+import { usePriceRange } from '../../hooks/usePriceRange'
 import { Label, Input, Button } from '../../components/ui/Controls'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { Link, useParams, useNavigate } from 'react-router-dom'
@@ -6,7 +11,7 @@ import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CustomSelect } from '../../components/CustomSelect'
-import { StarIcon } from '../../components/StarIcon'
+import { StarIcon } from '../../components/ui/StarIcon'
 import { useStore } from '../../context/useStore'
 import { searchProducts } from '../../lib/search'
 import { ProductCard } from './ProductCard'
@@ -41,16 +46,14 @@ export function ShopPage() {
   const category = slug ?? searchParams.get('category') ?? 'all'
   const collection = categories.find((c) => c.slug === slug)
   const ceiling = Math.max(...products.map((p) => p.price), 1)
-  const maxPrice = Math.min(
-    ceiling,
-    Math.max(0, Number(searchParams.get('max') || ceiling) || ceiling),
-  )
+  const range = usePriceRange(ceiling)
+  const { min: minPrice, max: maxPrice } = range
   const availability = searchParams.get('stock') ?? 'all'
   const sort = searchParams.get('sort') ?? 'featured'
 
   const visibleProducts = useMemo(() => {
     const searched = searchProducts(products, delayedQuery)
-      .filter((p) => p.price <= maxPrice)
+      .filter((p) => p.price >= minPrice && p.price <= maxPrice)
       .filter(
         (product) =>
           category === 'all' || product.categories.some((item) => item.slug === category),
@@ -68,7 +71,7 @@ export function ShopPage() {
       if (sort === 'price-desc') return b.price - a.price
       return Number(b.featured) - Number(a.featured)
     })
-  }, [availability, category, products, delayedQuery, sort, maxPrice])
+  }, [availability, category, products, delayedQuery, sort, minPrice, maxPrice])
 
   function updateParam(key: string, value: string) {
     const next = new URLSearchParams(searchParams)
@@ -84,23 +87,25 @@ export function ShopPage() {
   }
 
   return (
-    <div className="shop-page shell">
-      <header className="page-hero compact-hero">
-        <div>
-          <span className="eyebrow latin">FIND YOUR PIECE</span>
-          <h1>{slug ? (collection?.name ?? 'مجموعه پیدا نشد') : 'اکسسوری زنانه'}</h1>
-        </div>
-        <div className="shop-tools">
+    <LayoutUI.Box className="shop-page shell">
+      <LayoutUI.Region as="header" className="page-hero compact-hero">
+        <LayoutUI.Box>
+          <Badge className="eyebrow latin">FIND YOUR PIECE</Badge>
+          <LayoutUI.Heading as="h1">
+            {slug ? (collection?.name ?? 'مجموعه پیدا نشد') : 'اکسسوری زنانه'}
+          </LayoutUI.Heading>
+        </LayoutUI.Box>
+        <LayoutUI.Box className="shop-tools">
           <Link to="/compare">مقایسه</Link>
           <Link to="/finder">راهنمای خرید</Link>
-        </div>
+        </LayoutUI.Box>
         <StarIcon size={76} color="pink" rotation={-10} />
-      </header>
+      </LayoutUI.Region>
 
-      <div className="shop-toolbar">
+      <LayoutUI.Box className="shop-toolbar">
         <Label className="search-field">
           <Search />
-          <span className="sr-only">جست‌وجوی محصول</span>
+          <LayoutUI.Text className="sr-only">جست‌وجوی محصول</LayoutUI.Text>
           <Input
             type="search"
             value={query}
@@ -119,7 +124,7 @@ export function ShopPage() {
           )}
         </Label>
 
-        <div className="filter-row" aria-label="فیلتر دسته‌بندی">
+        <LayoutUI.Box className="filter-row" aria-label="فیلتر دسته‌بندی">
           <Button
             type="button"
             className={category === 'all' ? 'is-active' : ''}
@@ -137,7 +142,7 @@ export function ShopPage() {
               {item.name}
             </Button>
           ))}
-        </div>
+        </LayoutUI.Box>
 
         <Button
           className="refine"
@@ -147,32 +152,15 @@ export function ShopPage() {
           onClick={() => setExpanded(!expanded)}
         >
           <SlidersHorizontal size={17} /> فیلتر و مرتب‌سازی{' '}
-          {availability !== 'all' || maxPrice < ceiling || sort !== 'featured'
-            ? '· فعال'
-            : ''}
-          <span>{expanded ? '−' : '+'}</span>
+          {availability !== 'all' || range.active || sort !== 'featured' ? '· فعال' : ''}
+          <LayoutUI.Text>{expanded ? '−' : '+'}</LayoutUI.Text>
         </Button>
-        <div
+        <LayoutUI.Box
           id="shop-filters"
           className={expanded ? 'filter-options visible' : 'filter-options'}
         >
-          <Label className="price-filter">
-            <span>تا {maxPrice.toLocaleString('fa-IR')} تومان</span>
-            <Input
-              type="range"
-              min={Math.min(100000, ceiling)}
-              max={ceiling}
-              step={ceiling % 10000 === 0 ? 10000 : 1}
-              value={maxPrice}
-              onChange={(e) => {
-                const next = new URLSearchParams(searchParams)
-                if (+e.target.value === ceiling) next.delete('max')
-                else next.set('max', e.target.value)
-                setSearchParams(next, { replace: true })
-              }}
-            />
-          </Label>
-          <div className="select-filters">
+          <PriceRange range={range} />
+          <LayoutUI.Box className="select-filters">
             <CustomSelect
               label="موجودی"
               value={availability}
@@ -185,29 +173,31 @@ export function ShopPage() {
               options={sortOptions}
               onChange={(value) => updateParam('sort', value)}
             />
-          </div>
-        </div>
-      </div>
+          </LayoutUI.Box>
+        </LayoutUI.Box>
+      </LayoutUI.Box>
 
-      <div
+      <LayoutUI.Box
         className="results-summary"
         aria-live="polite"
         aria-busy={delayedQuery !== query}
       >
-        <span>{visibleProducts.length.toLocaleString('fa-IR')} محصول</span>
+        <LayoutUI.Text>
+          {visibleProducts.length.toLocaleString('fa-IR')} محصول
+        </LayoutUI.Text>
         {(query ||
           category !== 'all' ||
           availability !== 'all' ||
           sort !== 'featured' ||
-          maxPrice < ceiling) && (
+          range.active) && (
           <Button type="button" className="text-link" onClick={clearFilters}>
             پاک کردن فیلترها
           </Button>
         )}
-      </div>
+      </LayoutUI.Box>
 
       {visibleProducts.length > 0 ? (
-        <div className="product-grid shop-grid">
+        <LayoutUI.Box className="product-grid shop-grid">
           {visibleProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -216,18 +206,20 @@ export function ShopPage() {
               onToggleLike={toggleLike}
             />
           ))}
-        </div>
+        </LayoutUI.Box>
       ) : (
-        <div className="empty-state large-empty">
+        <Empty className="empty-state large-empty">
           <StarIcon color="periwinkle" size={64} />
-          <h2>چیزی با این مشخصات پیدا نشد</h2>
-          <p>عبارت دقیق‌تری امتحان کن یا فیلترها را پاک کن.</p>
+          <LayoutUI.Heading as="h2">چیزی با این مشخصات پیدا نشد</LayoutUI.Heading>
+          <LayoutUI.Paragraph>
+            عبارت دقیق‌تری امتحان کن یا فیلترها را پاک کن.
+          </LayoutUI.Paragraph>
           <Button type="button" className="button button-dark" onClick={clearFilters}>
             نمایش همه محصولات
           </Button>
-        </div>
+        </Empty>
       )}
       <ProductRail />
-    </div>
+    </LayoutUI.Box>
   )
 }

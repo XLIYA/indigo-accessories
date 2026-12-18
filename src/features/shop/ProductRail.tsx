@@ -1,3 +1,4 @@
+import * as LayoutUI from '../../components/ui/layout'
 import useEmblaCarousel from 'embla-carousel-react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '../../components/ui/Controls'
@@ -14,10 +15,10 @@ export function ProductRail({ items, title }: { items?: Product[]; title?: strin
   const [ref, api] = useEmblaCarousel({ direction: 'rtl', align: 'start', dragFree: true })
   if (!list.length) return null
   return (
-    <section className="rail">
-      <div className="section-heading">
-        <h2>{title || 'تازه دیدی'}</h2>
-        <div className="rail-tools">
+    <LayoutUI.Region as="section" className="rail">
+      <LayoutUI.Box className="section-heading">
+        <LayoutUI.Heading as="h2">{title || 'تازه دیدی'}</LayoutUI.Heading>
+        <LayoutUI.Box className="rail-tools">
           <Button
             className="round-tool"
             aria-label="محصول قبلی"
@@ -32,10 +33,10 @@ export function ProductRail({ items, title }: { items?: Product[]; title?: strin
           >
             <ChevronLeft />
           </Button>
-        </div>
-      </div>
-      <div className="rail-mask" ref={ref}>
-        <div className="rail-track">
+        </LayoutUI.Box>
+      </LayoutUI.Box>
+      <LayoutUI.Box className="rail-mask" ref={ref}>
+        <LayoutUI.Box className="rail-track">
           {list.map((p) => (
             <ProductCard
               product={p}
@@ -44,8 +45,8 @@ export function ProductRail({ items, title }: { items?: Product[]; title?: strin
               onToggleLike={toggleLike}
             />
           ))}
-        </div>
-      </div>
-    </section>
+        </LayoutUI.Box>
+      </LayoutUI.Box>
+    </LayoutUI.Region>
   )
 }

@@ -1,3 +1,10 @@
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from '../../components/ui/collapsible'
 import { Button } from '../../components/ui/Controls'
 import { useDispatch } from 'react-redux'
 import { basket } from '../../store/shopping'
@@ -8,7 +15,7 @@ import { useState } from 'react'
 import { ChevronLeft, Heart, PackageCheck, ShieldCheck } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { StarIcon } from '../../components/StarIcon'
+import { StarIcon } from '../../components/ui/StarIcon'
 import { useStore } from '../../context/useStore'
 import { formatNumber, formatPrice } from '../../lib/format'
 import { ReviewForm } from '../reviews/ReviewForm'
@@ -35,13 +42,13 @@ export function ProductPage() {
 
   if (!product) {
     return (
-      <div className="not-found shell">
+      <LayoutUI.Box className="not-found shell">
         <StarIcon size={88} color="pink" />
-        <h1>این محصول پیدا نشد</h1>
+        <LayoutUI.Heading as="h1">این محصول پیدا نشد</LayoutUI.Heading>
         <Link to="/shop" className="button button-dark">
           بازگشت به فروشگاه
         </Link>
-      </div>
+      </LayoutUI.Box>
     )
   }
 
@@ -64,41 +71,45 @@ export function ProductPage() {
     .slice(0, 3)
 
   return (
-    <div className="product-page shell">
-      <nav className="breadcrumbs" aria-label="مسیر صفحه">
+    <LayoutUI.Box className="product-page shell">
+      <LayoutUI.Navigation className="breadcrumbs" aria-label="مسیر صفحه">
         <Link to="/">خانه</Link>
         <ChevronLeft />
         <Link to="/shop">فروشگاه</Link>
         <ChevronLeft />
-        <span>{product.name}</span>
-      </nav>
+        <LayoutUI.Text>{product.name}</LayoutUI.Text>
+      </LayoutUI.Navigation>
 
-      <div className="product-detail-grid">
+      <LayoutUI.Box className="product-detail-grid">
         <ProductGallery images={product.images} name={product.name} />
-        <section className="product-info">
-          <span className="eyebrow">{product.inStock ? 'موجود' : 'ناموجود'}</span>
-          <h1>{product.name}</h1>
-          <div className="product-rating">
+        <LayoutUI.Region as="section" className="product-info">
+          <Badge className="eyebrow">{product.inStock ? 'موجود' : 'ناموجود'}</Badge>
+          <LayoutUI.Heading as="h1">{product.name}</LayoutUI.Heading>
+          <LayoutUI.Box className="product-rating">
             <StarIcon size={22} color="pink" />
-            <strong>
+            <LayoutUI.Inline as="strong">
               {product.reviewCount
                 ? product.averageRating.toLocaleString('fa-IR', {
                     maximumFractionDigits: 1,
                   })
                 : '—'}
-            </strong>
-            <a href="#product-reviews">
+            </LayoutUI.Inline>
+            <LayoutUI.Anchor href="#product-reviews">
               {productReviews.length.toLocaleString('fa-IR')} نظر
-            </a>
-            <span>{formatNumber(product.viewCount)} بازدید</span>
-          </div>
-          <p className="product-price">{formatPrice(product.price)}</p>
+            </LayoutUI.Anchor>
+            <LayoutUI.Text>{formatNumber(product.viewCount)} بازدید</LayoutUI.Text>
+          </LayoutUI.Box>
+          <LayoutUI.Paragraph className="product-price">
+            {formatPrice(product.price)}
+          </LayoutUI.Paragraph>
 
-          <div className={`inventory-status ${product.inStock ? 'in-stock' : 'out-stock'}`}>
-            <span />
+          <LayoutUI.Box
+            className={`inventory-status ${product.inStock ? 'in-stock' : 'out-stock'}`}
+          >
+            <LayoutUI.Text />
             {stock > 0 ? `${stock.toLocaleString('fa-IR')} عدد موجود` : 'فعلاً ناموجود'}
-          </div>
-          <div className="swatches">
+          </LayoutUI.Box>
+          <LayoutUI.Box className="swatches">
             {product.variants?.map((v) => (
               <Button
                 key={v.name}
@@ -106,11 +117,11 @@ export function ProductPage() {
                 aria-pressed={color === v.name}
                 onClick={() => setShade(v.name)}
               >
-                <i style={{ background: v.hex }} />
+                <LayoutUI.ColorSwatch color={v.hex} />
                 {v.name}
               </Button>
             ))}
-          </div>
+          </LayoutUI.Box>
           {quantity > 0 ? (
             <CartLink className="button button-dark buy" to="/cart">
               مشاهده سبد خرید · {formatNumber(quantity)} عدد
@@ -133,65 +144,75 @@ export function ProductPage() {
             {liked ? 'در پسندیده‌های توست' : 'افزودن به پسندیده‌ها'}
           </Button>
 
-          <div className="piece-links">
+          <LayoutUI.Box className="piece-links">
             <Button className="text-link" onClick={() => toggleCompare(product.id)}>
               {compare.includes(product.id) ? 'حذف از مقایسه' : 'افزودن به مقایسه'}
             </Button>
             {compare.length > 0 && <Link to="/compare">دیدن مقایسه</Link>}
-          </div>
-          <div className="product-assurances">
-            <span>
+          </LayoutUI.Box>
+          <LayoutUI.Box className="product-assurances">
+            <LayoutUI.Text>
               <PackageCheck /> بسته‌بندی آماده هدیه
-            </span>
-            <span>
+            </LayoutUI.Text>
+            <LayoutUI.Text>
               <ShieldCheck /> بررسی کیفیت پیش از ارسال
-            </span>
-          </div>
+            </LayoutUI.Text>
+          </LayoutUI.Box>
 
-          <details open>
-            <summary>درباره این محصول</summary>
-            <p>{product.description}</p>
-          </details>
-          <details>
-            <summary>نحوه استفاده و نگهداری</summary>
-            <p>{product.usageText}</p>
-          </details>
-          <details>
-            <summary>مشخصات</summary>
-            <dl className="spec-list">
-              {product.specs.map((spec) => (
-                <div key={spec.key + spec.value}>
-                  <dt>{spec.key}</dt>
-                  <dd>{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        </section>
-      </div>
+          <Collapsible defaultOpen>
+            <CollapsibleTrigger>درباره این محصول</CollapsibleTrigger>
+            <CollapsibleContent>
+              <LayoutUI.Paragraph>{product.description}</LayoutUI.Paragraph>
+            </CollapsibleContent>
+          </Collapsible>
+          <Collapsible>
+            <CollapsibleTrigger>نحوه استفاده و نگهداری</CollapsibleTrigger>
+            <CollapsibleContent>
+              <LayoutUI.Paragraph>{product.usageText}</LayoutUI.Paragraph>
+            </CollapsibleContent>
+          </Collapsible>
+          <Collapsible>
+            <CollapsibleTrigger>مشخصات</CollapsibleTrigger>
+            <CollapsibleContent>
+              <LayoutUI.Region as="dl" className="spec-list">
+                {product.specs.map((spec) => (
+                  <LayoutUI.Box key={spec.key + spec.value}>
+                    <LayoutUI.Region as="dt">{spec.key}</LayoutUI.Region>
+                    <LayoutUI.Region as="dd">{spec.value}</LayoutUI.Region>
+                  </LayoutUI.Box>
+                ))}
+              </LayoutUI.Region>
+            </CollapsibleContent>
+          </Collapsible>
+        </LayoutUI.Region>
+      </LayoutUI.Box>
 
-      <section className="product-reviews-section" id="product-reviews">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow latin">YOUR SAY</span>
-            <h2>نظرها درباره {product.name}</h2>
-          </div>
-        </div>
-        <div className="reviews-layout">
+      <LayoutUI.Region
+        as="section"
+        className="product-reviews-section"
+        id="product-reviews"
+      >
+        <LayoutUI.Box className="section-heading">
+          <LayoutUI.Box>
+            <Badge className="eyebrow latin">YOUR SAY</Badge>
+            <LayoutUI.Heading as="h2">نظرها درباره {product.name}</LayoutUI.Heading>
+          </LayoutUI.Box>
+        </LayoutUI.Box>
+        <LayoutUI.Box className="reviews-layout">
           <ReviewList reviews={productReviews} />
           <ReviewForm type="product" productId={product.id} />
-        </div>
-      </section>
+        </LayoutUI.Box>
+      </LayoutUI.Region>
 
       {related.length > 0 && (
-        <section className="related-section">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow latin">YOU MAY ALSO LIKE</span>
-              <h2>این‌ها هم به حالت می‌آیند</h2>
-            </div>
-          </div>
-          <div className="product-grid">
+        <LayoutUI.Region as="section" className="related-section">
+          <LayoutUI.Box className="section-heading">
+            <LayoutUI.Box>
+              <Badge className="eyebrow latin">YOU MAY ALSO LIKE</Badge>
+              <LayoutUI.Heading as="h2">این‌ها هم به حالت می‌آیند</LayoutUI.Heading>
+            </LayoutUI.Box>
+          </LayoutUI.Box>
+          <LayoutUI.Box className="product-grid">
             {related.map((item) => (
               <ProductCard
                 key={item.id}
@@ -200,9 +221,9 @@ export function ProductPage() {
                 onToggleLike={toggleLike}
               />
             ))}
-          </div>
-        </section>
+          </LayoutUI.Box>
+        </LayoutUI.Region>
       )}
-    </div>
+    </LayoutUI.Box>
   )
 }

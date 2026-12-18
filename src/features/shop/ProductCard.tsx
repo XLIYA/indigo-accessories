@@ -1,3 +1,7 @@
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
+import { Card, CardContent } from '../../components/ui/card'
+import { Skeleton } from '../../components/ui/skeleton'
 import {
   ArrowUpLeft,
   Check,
@@ -20,6 +24,7 @@ interface ProductCardProps {
 }
 export function ProductCard({ product: p, liked, onToggleLike }: ProductCardProps) {
   const shop = useContext(CartContext)
+  const [cover, setCover] = useState('')
   const [preview, setPreview] = useState(false)
   const [loaded, setLoaded] = useState('')
   const to = '/product/' + p.slug,
@@ -27,7 +32,8 @@ export function ProductCard({ product: p, liked, onToggleLike }: ProductCardProp
     inCart = shop?.cart.some((l) => l.id === p.id)
   const other = p.images[1]
   return (
-    <article
+    <Card
+      as="article"
       className="product-card piece"
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse' && other) setPreview(true)
@@ -38,10 +44,13 @@ export function ProductCard({ product: p, liked, onToggleLike }: ProductCardProp
         className="product-card-link"
         aria-label={p.name + '، ' + formatPrice(p.price)}
       >
-        <div
+        <LayoutUI.Box
           className={'product-image-wrap ' + (other && loaded === other ? 'double' : '')}
         >
-          <img
+          {cover !== p.images[0] && <Skeleton aria-hidden="true" className="sk-cover" />}
+          <LayoutUI.Image
+            onLoad={() => setCover(p.images[0])}
+            onError={() => setCover(p.images[0])}
             src={p.images[0]}
             srcSet={thumbnail(p.images[0])}
             alt={p.name}
@@ -50,7 +59,7 @@ export function ProductCard({ product: p, liked, onToggleLike }: ProductCardProp
             decoding="async"
           />
           {preview && other && (
-            <img
+            <LayoutUI.Image
               className="alternate"
               src={other}
               decoding="async"
@@ -59,21 +68,23 @@ export function ProductCard({ product: p, liked, onToggleLike }: ProductCardProp
             />
           )}
           {!p.inStock ? (
-            <span className="stock-badge">ناموجود</span>
+            <Badge className="stock-badge">ناموجود</Badge>
           ) : p.featured ? (
-            <span className="new-badge">ویژه</span>
+            <Badge className="new-badge">ویژه</Badge>
           ) : null}
-          <span className="see-piece">
+          <LayoutUI.Text className="see-piece">
             جزئیات <ArrowUpLeft size={16} />
-          </span>
-        </div>
-        <div className="product-meta">
-          <div>
-            <p>{p.categories.map((c) => c.name).join(' · ')}</p>
-            <h3>{p.name}</h3>
-          </div>
-          <strong>{formatPrice(p.price)}</strong>
-        </div>
+          </LayoutUI.Text>
+        </LayoutUI.Box>
+        <CardContent className="product-meta">
+          <LayoutUI.Box>
+            <LayoutUI.Paragraph>
+              {p.categories.map((c) => c.name).join(' · ')}
+            </LayoutUI.Paragraph>
+            <LayoutUI.Heading as="h3">{p.name}</LayoutUI.Heading>
+          </LayoutUI.Box>
+          <LayoutUI.Inline as="strong">{formatPrice(p.price)}</LayoutUI.Inline>
+        </CardContent>
       </Link>
       <Button
         type="button"
@@ -118,6 +129,6 @@ export function ProductCard({ product: p, liked, onToggleLike }: ProductCardProp
             ))}
         </>
       )}
-    </article>
+    </Card>
   )
 }

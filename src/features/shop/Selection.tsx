@@ -1,3 +1,4 @@
+import * as LayoutUI from '../../components/ui/layout'
 import { Link } from 'react-router-dom'
 import { useCart } from '../cart/useCart'
 import { useStore } from '../../context/useStore'
@@ -24,7 +25,9 @@ export function QuickCart() {
           aria-label={'سبد خرید، ' + formatNumber(count) + ' محصول'}
         >
           <ShoppingBag />
-          {count > 0 && <span className="action-count">{formatNumber(count)}</span>}
+          {count > 0 && (
+            <LayoutUI.Text className="action-count">{formatNumber(count)}</LayoutUI.Text>
+          )}
         </Button>
       }
     >
@@ -32,16 +35,16 @@ export function QuickCart() {
         const p = products.find((p) => p.id === l.id)
         return (
           p && (
-            <div className="compact-line" key={l.id + l.color}>
-              <img src={thumbnail(p.images[0]) || p.images[0]} alt="" />
-              <div>
+            <LayoutUI.Box className="compact-line" key={l.id + l.color}>
+              <LayoutUI.Image src={thumbnail(p.images[0]) || p.images[0]} alt="" />
+              <LayoutUI.Box>
                 <Link to={'/product/' + p.slug}>
                   {p.name} {l.color}
                 </Link>
-                <small>
+                <LayoutUI.Inline as="small">
                   {formatNumber(l.quantity)} عدد · {formatPrice(p.price * l.quantity)}
-                </small>
-              </div>
+                </LayoutUI.Inline>
+              </LayoutUI.Box>
               <Button
                 className="round-tool"
                 aria-label={'حذف ' + p.name}
@@ -49,22 +52,22 @@ export function QuickCart() {
               >
                 <Trash2 />
               </Button>
-            </div>
+            </LayoutUI.Box>
           )
         )
       })}
       {count ? (
         <>
-          <div className="spread stat">
-            جمع کل <strong>{formatPrice(total)}</strong>
-          </div>
+          <LayoutUI.Box className="spread stat">
+            جمع کل <LayoutUI.Inline as="strong">{formatPrice(total)}</LayoutUI.Inline>
+          </LayoutUI.Box>
           <Link className="button button-dark" to="/cart">
             مشاهده سبد و ادامه خرید
           </Link>
         </>
       ) : (
         <>
-          <p>سبدت خالیه.</p>
+          <LayoutUI.Paragraph>سبدت خالیه.</LayoutUI.Paragraph>
           <Link className="button button-dark" to="/shop">
             انتخاب محصول
           </Link>
