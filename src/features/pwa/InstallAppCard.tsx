@@ -1,3 +1,5 @@
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
 import { Button } from '../../components/ui/Controls'
 import { Download, Share, Smartphone } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -54,25 +56,38 @@ export function InstallAppCard({ platform, standalone }: InstallAppCardProps) {
   }
 
   return (
-    <section className="install-app-card" aria-labelledby="install-app-title">
-      <div className="install-app-icon">
+    <LayoutUI.Region
+      as="section"
+      className="install-app-card"
+      aria-labelledby="install-app-title"
+    >
+      <LayoutUI.Box className="install-app-icon">
         <Smartphone aria-hidden="true" />
-      </div>
-      <div>
-        <span className="eyebrow latin">INDIGO IN YOUR POCKET</span>
-        <h2 id="install-app-title">اپ مدیریت را نصب کن</h2>
+      </LayoutUI.Box>
+      <LayoutUI.Box>
+        <Badge className="eyebrow latin">INDIGO IN YOUR POCKET</Badge>
+        <LayoutUI.Heading as="h2" id="install-app-title">
+          اپ مدیریت را نصب کن
+        </LayoutUI.Heading>
         {resolvedPlatform === 'ios' ? (
-          <p>
+          <LayoutUI.Paragraph>
             در Safari دکمهٔ <Share aria-label="Share" /> را بزن و سپس
-            <bdi dir="ltr"> Add to Home Screen </bdi>
+            <LayoutUI.Inline as="bdi" dir="ltr">
+              {' '}
+              Add to Home Screen{' '}
+            </LayoutUI.Inline>
             را انتخاب کن.
-          </p>
+          </LayoutUI.Paragraph>
         ) : installPrompt ? (
-          <p>پنل ایندیگو را مثل یک اپ مستقل و سریع از صفحهٔ اصلی باز کن.</p>
+          <LayoutUI.Paragraph>
+            پنل ایندیگو را مثل یک اپ مستقل و سریع از صفحهٔ اصلی باز کن.
+          </LayoutUI.Paragraph>
         ) : (
-          <p>از منوی مرورگر گزینهٔ «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کن.</p>
+          <LayoutUI.Paragraph>
+            از منوی مرورگر گزینهٔ «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کن.
+          </LayoutUI.Paragraph>
         )}
-      </div>
+      </LayoutUI.Box>
       {resolvedPlatform !== 'ios' && installPrompt && (
         <Button
           type="button"
@@ -83,6 +98,6 @@ export function InstallAppCard({ platform, standalone }: InstallAppCardProps) {
           <Download aria-hidden="true" /> نصب اپ مدیریت
         </Button>
       )}
-    </section>
+    </LayoutUI.Region>
   )
 }

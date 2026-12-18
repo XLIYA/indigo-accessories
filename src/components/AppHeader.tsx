@@ -1,3 +1,4 @@
+import * as LayoutUI from './ui/layout'
 import { Button } from './ui/Controls'
 import { ShoppingBag, ChevronDown, Heart, Menu, Search, UserRound, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -52,12 +53,12 @@ export function AppHeader({
   }
 
   return (
-    <header className="site-header">
-      <div className="announcement">
-        <span className="latin">INDIGO MOOD</span>
-        <span>اکسسوری برای حالِ خودت</span>
-      </div>
-      <div className="header-main shell">
+    <LayoutUI.Region as="header" className="site-header">
+      <LayoutUI.Box className="announcement">
+        <LayoutUI.Text className="latin">INDIGO MOOD</LayoutUI.Text>
+        <LayoutUI.Text>اکسسوری برای حالِ خودت</LayoutUI.Text>
+      </LayoutUI.Box>
+      <LayoutUI.Box className="header-main shell">
         <Button
           type="button"
           className="icon-button menu-button"
@@ -74,7 +75,7 @@ export function AppHeader({
           aria-label="صفحه اصلی ایندیگو"
           onClick={closeNavigation}
         >
-          <img
+          <LayoutUI.Image
             src="/indigo.webp"
             alt="Indigo Accessories"
             width="360"
@@ -83,14 +84,17 @@ export function AppHeader({
           />
         </Link>
 
-        <nav className={`main-nav ${open ? 'is-open' : ''}`} aria-label="منوی اصلی">
+        <LayoutUI.Navigation
+          className={`main-nav ${open ? 'is-open' : ''}`}
+          aria-label="منوی اصلی"
+        >
           <NavLink to="/" end onClick={closeNavigation}>
             خانه
           </NavLink>
           <NavLink to="/shop" onClick={closeNavigation}>
             فروشگاه
           </NavLink>
-          <div className="category-menu" ref={categoryMenuRef}>
+          <LayoutUI.Box className="category-menu" ref={categoryMenuRef}>
             <Button
               type="button"
               className="category-menu-trigger"
@@ -102,7 +106,7 @@ export function AppHeader({
               <ChevronDown aria-hidden="true" />
             </Button>
             {categoriesOpen && (
-              <div className="category-menu-panel" role="menu">
+              <LayoutUI.Box className="category-menu-panel" role="menu">
                 <Link to="/shop" role="menuitem" onClick={closeNavigation}>
                   همه محصولات
                 </Link>
@@ -114,21 +118,21 @@ export function AppHeader({
                     aria-label={category.name}
                     onClick={closeNavigation}
                   >
-                    <span>{category.name}</span>
+                    <LayoutUI.Text>{category.name}</LayoutUI.Text>
                   </Link>
                 ))}
-              </div>
+              </LayoutUI.Box>
             )}
-          </div>
+          </LayoutUI.Box>
           <NavLink to="/finder" onClick={closeNavigation}>
             راهنمای خرید
           </NavLink>
           <Link to="/#story" onClick={closeNavigation}>
             درباره ما
           </Link>
-        </nav>
+        </LayoutUI.Navigation>
 
-        <div className="header-actions">
+        <LayoutUI.Box className="header-actions">
           <Link to="/shop?focus=search" className="icon-button" aria-label="جست‌وجو">
             <Search />
           </Link>
@@ -140,9 +144,9 @@ export function AppHeader({
             >
               <ShoppingBag />
               {cartCount > 0 && (
-                <span key={cartCount} className="action-count">
+                <LayoutUI.Text key={cartCount} className="action-count">
                   {cartCount.toLocaleString('fa-IR')}
-                </span>
+                </LayoutUI.Text>
               )}
             </Link>
           )}
@@ -153,14 +157,16 @@ export function AppHeader({
           >
             <Heart />
             {wishlistCount > 0 && (
-              <span className="action-count">{wishlistCount.toLocaleString('fa-IR')}</span>
+              <LayoutUI.Text className="action-count">
+                {wishlistCount.toLocaleString('fa-IR')}
+              </LayoutUI.Text>
             )}
           </Link>
           <Link to="/profile" className="icon-button profile-link" aria-label="پروفایل">
             <UserRound />
           </Link>
-        </div>
-      </div>
-    </header>
+        </LayoutUI.Box>
+      </LayoutUI.Box>
+    </LayoutUI.Region>
   )
 }

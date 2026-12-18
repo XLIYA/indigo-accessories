@@ -9,7 +9,6 @@ button:disabled {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid #495fb7;
   outline-offset: 3px;
@@ -273,8 +272,6 @@ textarea:focus-visible {
 }
 .fields input,
 .fields textarea,
-.fields select,
-.panel select,
 .panel-tools input,
 .record input {
   width: 100%;
@@ -649,10 +646,7 @@ textarea:focus-visible {
   padding: 12px;
   background: var(--color-cream);
 }
-.zoom::backdrop {
-  background: #151611c7;
-  backdrop-filter: blur(8px);
-}
+
 .zoom img {
   width: min(85vw, 800px);
   height: 65dvh;
@@ -662,23 +656,6 @@ textarea:focus-visible {
   display: flex;
   justify-content: center;
   gap: 12px;
-}
-body:has(.zoom[open]) {
-  overflow: hidden;
-}
-.price-filter {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.81rem;
-}
-.price-filter input {
-  flex: 1;
-  min-width: 0;
-  accent-color: var(--color-ink);
-}
-.price-filter span {
-  min-width: 136px;
 }
 @media (min-width: 900px) {
   .hero-section {
@@ -694,10 +671,6 @@ body:has(.zoom[open]) {
   .filter-row {
     grid-row: 1;
     grid-column: 2;
-  }
-  .price-filter {
-    grid-column: 1;
-    grid-row: 2;
   }
   .select-filters {
     grid-row: 2;
@@ -809,10 +782,7 @@ body:has(.zoom[open]) {
   .filter-row {
     padding-bottom: 0;
   }
-  .price-filter input {
-    height: 28px;
-    padding: 0;
-  }
+
   .results-summary {
     margin-bottom: 14px;
   }
@@ -861,10 +831,7 @@ body:has(.zoom[open]) {
   }
 }
 
-.catalog-pending {
-  text-align: center;
-  padding: 70px 20px;
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .reveal-mood {
     animation: reveal-mood 0.62s cubic-bezier(0.22, 1, 0.36, 1);

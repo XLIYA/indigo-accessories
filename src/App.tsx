@@ -1,15 +1,19 @@
-import { Skeleton } from './components/ui/Controls'
+import { Badge } from './components/ui/badge'
+import * as LayoutUI from './components/ui/layout'
+import { RouteFallback } from './components/ui/Loading'
 import { Providers } from './store/Providers'
-import { ShopPage } from './features/shop/ShopPage'
 import { CartProvider } from './features/cart/CartProvider'
 import { useStore } from './context/useStore'
 import { HomePage } from './features/home/HomePage'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from './components/Layout'
-import { StarIcon } from './components/StarIcon'
+import { StarIcon } from './components/ui/StarIcon'
 import { StoreProvider } from './context/StoreContext'
 
+const ShopPage = lazy(() =>
+  import('./features/shop/ShopPage').then((m) => ({ default: m.ShopPage })),
+)
 const Discover = lazy(() =>
   import('./features/discover/Discover').then((m) => ({ default: m.Discover })),
 )
@@ -44,31 +48,23 @@ const ProfilePage = lazy(() =>
   })),
 )
 
-function RouteFallback() {
-  return (
-    <div className="shell loading-page">
-      <Skeleton count={8} />
-    </div>
-  )
-}
-
 function NotFoundPage() {
   return (
-    <div className="not-found shell">
+    <LayoutUI.Box className="not-found shell">
       <StarIcon size={96} color="periwinkle" rotation={12} />
-      <span className="eyebrow latin">404 · LOST STAR</span>
-      <h1>این صفحه بین ستاره‌ها گم شده</h1>
+      <Badge className="eyebrow latin">404 · LOST STAR</Badge>
+      <LayoutUI.Heading as="h1">این صفحه بین ستاره‌ها گم شده</LayoutUI.Heading>
       <Link to="/" className="button button-dark">
         برگشتن به خانه
       </Link>
-    </div>
+    </LayoutUI.Box>
   )
 }
 
 function StoreRoutes() {
   const { ready, profile } = useStore()
   const { pathname } = useLocation()
-  if (!ready && pathname !== '/') return <RouteFallback />
+  if (!ready && pathname.startsWith('/admin')) return <RouteFallback />
   return (
     <CartProvider key={profile?.id ?? 'guest'}>
       <Suspense fallback={<RouteFallback />}>

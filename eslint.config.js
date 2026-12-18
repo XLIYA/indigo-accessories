@@ -19,4 +19,18 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['src/components/ui/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXOpeningElement[name.type='JSXIdentifier'][name.name=/^[a-z]/]",
+          message:
+            'Use shadcn components and shared UI primitives. Keep native markup in src/components/ui.',
+        },
+      ],
+    },
+  },
 ])

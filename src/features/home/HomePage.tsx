@@ -1,11 +1,13 @@
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
 import { demoReviews } from '../../lib/demo-data'
-import { Skeleton } from '../../components/ui/Controls'
+import { HomeLoading } from '../../components/ui/Loading'
 import { thumbnail } from '../../lib/thumbnail'
 import { Hero } from './Hero'
 import { ArrowLeft, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 const storyImage = '/products/moon-necklace-lifestyle.jpg'
-import { StarIcon } from '../../components/StarIcon'
+import { StarIcon } from '../../components/ui/StarIcon'
 import { useStore } from '../../context/useStore'
 import { ProductCard } from '../shop/ProductCard'
 import { ReviewForm } from '../reviews/ReviewForm'
@@ -20,53 +22,51 @@ export function HomePage() {
     <>
       <Hero />
       {!ready ? (
-        <div className="shell catalog-pending">
-          <Skeleton />
-        </div>
+        <HomeLoading />
       ) : (
         <>
-          <section className="section shell" id="categories">
-            <div className="section-heading">
-              <div>
-                <span className="eyebrow latin">SHOP BY MOOD</span>
-                <h2>امروز دنبال چی هستی؟</h2>
-              </div>
+          <LayoutUI.Region as="section" className="section shell" id="categories">
+            <LayoutUI.Box className="section-heading">
+              <LayoutUI.Box>
+                <Badge className="eyebrow latin">SHOP BY MOOD</Badge>
+                <LayoutUI.Heading as="h2">امروز دنبال چی هستی؟</LayoutUI.Heading>
+              </LayoutUI.Box>
               <StarIcon color="periwinkle" size={48} rotation={20} />
-            </div>
-            <div className="category-grid">
+            </LayoutUI.Box>
+            <LayoutUI.Box className="category-grid">
               {categories.map((category, index) => (
                 <Link
                   to={`/collections/${category.slug}`}
                   className={`category-card category-card-${(index % 3) + 1}`}
                   key={category.id}
                 >
-                  <img
+                  <LayoutUI.Image
                     loading="lazy"
                     src={category.image}
                     srcSet={thumbnail(category.image)}
                     alt=""
                   />
-                  <div>
-                    <strong>{category.name}</strong>
+                  <LayoutUI.Box>
+                    <LayoutUI.Inline as="strong">{category.name}</LayoutUI.Inline>
                     <ArrowLeft size={18} />
-                  </div>
+                  </LayoutUI.Box>
                 </Link>
               ))}
-            </div>
-          </section>
+            </LayoutUI.Box>
+          </LayoutUI.Region>
 
-          <section className="section product-section">
-            <div className="shell">
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow latin">OUR PICKS</span>
-                  <h2>انتخاب‌های ایندیگو</h2>
-                </div>
+          <LayoutUI.Region as="section" className="section product-section">
+            <LayoutUI.Box className="shell">
+              <LayoutUI.Box className="section-heading">
+                <LayoutUI.Box>
+                  <Badge className="eyebrow latin">OUR PICKS</Badge>
+                  <LayoutUI.Heading as="h2">انتخاب‌های ایندیگو</LayoutUI.Heading>
+                </LayoutUI.Box>
                 <Link to="/shop" className="text-link">
                   دیدن همه <ArrowLeft />
                 </Link>
-              </div>
-              <div className="product-grid">
+              </LayoutUI.Box>
+              <LayoutUI.Box className="product-grid">
                 {featured.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -75,67 +75,71 @@ export function HomePage() {
                     onToggleLike={toggleLike}
                   />
                 ))}
-              </div>
-            </div>
-          </section>
+              </LayoutUI.Box>
+            </LayoutUI.Box>
+          </LayoutUI.Region>
 
-          <section className="story-section" id="story">
-            <div className="shell story-grid">
-              <div className="story-image">
-                <img
+          <LayoutUI.Region as="section" className="story-section" id="story">
+            <LayoutUI.Box className="shell story-grid">
+              <LayoutUI.Box className="story-image">
+                <LayoutUI.Image
                   loading="lazy"
                   src={storyImage}
                   alt="گردنبند هلال ایندیگو در استایل شب"
                 />
-                <span className="story-note latin">
+                <LayoutUI.Text className="story-note latin">
                   A LITTLE BOLD
-                  <br />A LOT YOU
-                </span>
-              </div>
-              <div className="story-copy">
-                <span className="eyebrow latin">OUR STORY</span>
-                <h2>فیروزه کنار صدف</h2>
-                <p>
+                  <LayoutUI.LineBreak />A LOT YOU
+                </LayoutUI.Text>
+              </LayoutUI.Box>
+              <LayoutUI.Box className="story-copy">
+                <Badge className="eyebrow latin">OUR STORY</Badge>
+                <LayoutUI.Heading as="h2">فیروزه کنار صدف</LayoutUI.Heading>
+                <LayoutUI.Paragraph>
                   یک دستبند فیروزه‌ای کنار صدف سفید، یا هلال نقره‌ای روی پارچه سرمه‌ای؟ در
                   ایندیگو می‌توانی از یک رنگ شروع کنی و باقی ترکیب را از بین کیف، عینک و
                   زیورآلات پیدا کنی.
-                </p>
-                <div className="story-points">
-                  <span>
+                </LayoutUI.Paragraph>
+                <LayoutUI.Box className="story-points">
+                  <LayoutUI.Text>
                     <Sparkles /> انتخاب‌های محدود و خاص
-                  </span>
-                  <span>
+                  </LayoutUI.Text>
+                  <LayoutUI.Text>
                     <Sparkles /> بسته‌بندی آماده هدیه
-                  </span>
-                </div>
-              </div>
-            </div>
-          </section>
+                  </LayoutUI.Text>
+                </LayoutUI.Box>
+              </LayoutUI.Box>
+            </LayoutUI.Box>
+          </LayoutUI.Region>
 
-          <section className="section reviews-section" id="reviews">
-            <div className="shell">
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow latin">YOUR NOTES</span>
-                  <h2>نظرهای شما</h2>
-                </div>
-              </div>
+          <LayoutUI.Region as="section" className="section reviews-section" id="reviews">
+            <LayoutUI.Box className="shell">
+              <LayoutUI.Box className="section-heading">
+                <LayoutUI.Box>
+                  <Badge className="eyebrow latin">YOUR NOTES</Badge>
+                  <LayoutUI.Heading as="h2">نظرهای شما</LayoutUI.Heading>
+                </LayoutUI.Box>
+              </LayoutUI.Box>
               {!featuredReviews.length && (
-                <small className="sample-note">نظرهای نمونه برای نمایش فروشگاه</small>
+                <LayoutUI.Inline as="small" className="sample-note">
+                  نظرهای نمونه برای نمایش فروشگاه
+                </LayoutUI.Inline>
               )}
               <ReviewList
                 reviews={featuredReviews.length ? featuredReviews : demoReviews.slice(0, 3)}
               />
-              <div className="service-review-box">
-                <div>
-                  <span className="eyebrow latin">TELL US</span>
-                  <h3>تجربه تو چطور بود؟</h3>
-                  <p>از انتخاب محصول تا دریافت بسته، تجربه‌ات را بنویس.</p>
-                </div>
+              <LayoutUI.Box className="service-review-box">
+                <LayoutUI.Box>
+                  <Badge className="eyebrow latin">TELL US</Badge>
+                  <LayoutUI.Heading as="h3">تجربه تو چطور بود؟</LayoutUI.Heading>
+                  <LayoutUI.Paragraph>
+                    از انتخاب محصول تا دریافت بسته، تجربه‌ات را بنویس.
+                  </LayoutUI.Paragraph>
+                </LayoutUI.Box>
                 <ReviewForm type="service" compact />
-              </div>
-            </div>
-          </section>
+              </LayoutUI.Box>
+            </LayoutUI.Box>
+          </LayoutUI.Region>
         </>
       )}
     </>

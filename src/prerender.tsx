@@ -1,3 +1,4 @@
+import * as LayoutUI from './components/ui/layout'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { AppHeader } from './components/AppHeader'
@@ -8,9 +9,9 @@ import { Hero } from './features/home/Hero'
 export const landing = renderToStaticMarkup(
   <StaticRouter location="/">
     <AppHeader categories={[]} />
-    <main id="main-content">
+    <LayoutUI.Region as="main" id="main-content">
       <Hero />
-    </main>
+    </LayoutUI.Region>
     <MobileNav />
   </StaticRouter>,
 )

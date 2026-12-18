@@ -1,34 +1,36 @@
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { MoodShowcase } from './MoodShowcase'
 export function Hero() {
   return (
-    <section className="hero-section">
-      <div className="hero-copy shell">
-        <span className="eyebrow latin">INDIGO ACCESSORIES</span>
-        <h1>
+    <LayoutUI.Region as="section" className="hero-section">
+      <LayoutUI.Box className="hero-copy shell">
+        <Badge className="eyebrow latin">INDIGO ACCESSORIES</Badge>
+        <LayoutUI.Heading as="h1">
           رنگِ امروزت چیه؟
-          <span className="latin hero-english">
+          <LayoutUI.Text className="latin hero-english">
             WEAR YOUR
-            <br /> MOOD
-          </span>
-        </h1>
+            <LayoutUI.LineBreak /> MOOD
+          </LayoutUI.Text>
+        </LayoutUI.Heading>
 
-        <div className="hero-actions">
+        <LayoutUI.Box className="hero-actions">
           <Link to="/shop" className="button button-dark">
             دیدن محصولات <ArrowLeft />
           </Link>
-          <a href="#story" className="button button-ghost">
+          <LayoutUI.Anchor href="#story" className="button button-ghost">
             قصه ایندیگو
-          </a>
-        </div>
-      </div>
+          </LayoutUI.Anchor>
+        </LayoutUI.Box>
+      </LayoutUI.Box>
       <MoodShowcase />
-      <div className="hero-marquee" aria-hidden="true">
-        <span className="latin">
+      <LayoutUI.Box className="hero-marquee" aria-hidden="true">
+        <LayoutUI.Text className="latin">
           {'INDIGO ACCESSORIES ✦ MADE FOR YOUR MOOD ✦ '.repeat(14)}
-        </span>
-      </div>
-    </section>
+        </LayoutUI.Text>
+      </LayoutUI.Box>
+    </LayoutUI.Region>
   )
 }

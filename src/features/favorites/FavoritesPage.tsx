@@ -1,41 +1,49 @@
+import { Empty } from '../../components/ui/empty'
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
 import { ArrowLeft, Heart } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { StarIcon } from '../../components/StarIcon'
+import { StarIcon } from '../../components/ui/StarIcon'
 import { useStore } from '../../context/useStore'
 import { ProductCard } from '../shop/ProductCard'
 
 export function FavoritesPage() {
   const { products, likedProductIds, toggleLike } = useStore()
-  const likedProducts = products.filter((product) =>
-    likedProductIds.includes(product.id),
-  )
+  const likedProducts = products.filter((product) => likedProductIds.includes(product.id))
 
   return (
-    <div className="favorites-page shell">
-      <header className="favorites-hero">
-        <div>
-          <span className="eyebrow latin">SAVED FOR YOUR MOOD</span>
-          <h1>پسندیده‌های تو</h1>
-          <p>
+    <LayoutUI.Box className="favorites-page shell">
+      <LayoutUI.Region as="header" className="favorites-hero">
+        <LayoutUI.Box>
+          <Badge className="eyebrow latin">SAVED FOR YOUR MOOD</Badge>
+          <LayoutUI.Heading as="h1">پسندیده‌های تو</LayoutUI.Heading>
+          <LayoutUI.Paragraph>
             انتخاب‌هایی که برای بعد نگه داشتی، همیشه همین‌جا منتظرت می‌مانند.
-          </p>
-        </div>
-        <div className="favorites-count" aria-label={`${likedProducts.length.toLocaleString('fa-IR')} محصول پسندیده`}>
+          </LayoutUI.Paragraph>
+        </LayoutUI.Box>
+        <LayoutUI.Box
+          className="favorites-count"
+          aria-label={`${likedProducts.length.toLocaleString('fa-IR')} محصول پسندیده`}
+        >
           <Heart fill="currentColor" aria-hidden="true" />
-          <strong>{likedProducts.length.toLocaleString('fa-IR')}</strong>
-          <span>محصول</span>
-        </div>
-      </header>
+          <LayoutUI.Inline as="strong">
+            {likedProducts.length.toLocaleString('fa-IR')}
+          </LayoutUI.Inline>
+          <LayoutUI.Text>محصول</LayoutUI.Text>
+        </LayoutUI.Box>
+      </LayoutUI.Region>
 
       {likedProducts.length > 0 ? (
         <>
-          <div className="favorites-toolbar">
-            <span>{likedProducts.length.toLocaleString('fa-IR')} انتخاب ذخیره‌شده</span>
+          <LayoutUI.Box className="favorites-toolbar">
+            <LayoutUI.Text>
+              {likedProducts.length.toLocaleString('fa-IR')} انتخاب ذخیره‌شده
+            </LayoutUI.Text>
             <Link to="/shop" className="text-link">
               ادامهٔ دیدن فروشگاه <ArrowLeft />
             </Link>
-          </div>
-          <div className="product-grid">
+          </LayoutUI.Box>
+          <LayoutUI.Box className="product-grid">
             {likedProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -44,18 +52,20 @@ export function FavoritesPage() {
                 onToggleLike={toggleLike}
               />
             ))}
-          </div>
+          </LayoutUI.Box>
         </>
       ) : (
-        <div className="empty-state favorites-empty">
+        <Empty className="empty-state favorites-empty">
           <StarIcon color="periwinkle" size={68} rotation={14} />
-          <h2>هنوز چیزی را برای بعد نگه نداشتی</h2>
-          <p>قلب کنار هر محصول را بزن تا انتخاب‌هایت اینجا جمع شوند.</p>
+          <LayoutUI.Heading as="h2">هنوز چیزی را برای بعد نگه نداشتی</LayoutUI.Heading>
+          <LayoutUI.Paragraph>
+            قلب کنار هر محصول را بزن تا انتخاب‌هایت اینجا جمع شوند.
+          </LayoutUI.Paragraph>
           <Link to="/shop" className="button button-dark">
             رفتن به فروشگاه <ArrowLeft />
           </Link>
-        </div>
+        </Empty>
       )}
-    </div>
+    </LayoutUI.Box>
   )
 }

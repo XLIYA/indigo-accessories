@@ -1,3 +1,6 @@
+import * as LayoutUI from './ui/layout'
+import { RouteFallback } from './ui/Loading'
+import { Suspense } from 'react'
 import { Button } from './ui/Controls'
 import { QuickCart, CompareDock } from '../features/shop/Selection'
 import { useCart } from '../features/cart/useCart'
@@ -35,9 +38,9 @@ export function Layout() {
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
+      <LayoutUI.Anchor href="#main-content" className="skip-link">
         رفتن به محتوای اصلی
-      </a>
+      </LayoutUI.Anchor>
 
       <AppHeader
         basket={<QuickCart />}
@@ -46,21 +49,27 @@ export function Layout() {
         wishlistCount={likedProductIds.length}
       />
       {notice && (
-        <div className={`store-notice is-${notice.type}`} role="status">
-          <span>{notice.message}</span>
+        <LayoutUI.Box className={`store-notice is-${notice.type}`} role="status">
+          <LayoutUI.Text>{notice.message}</LayoutUI.Text>
           <Button type="button" onClick={dismissNotice} aria-label="بستن پیام">
             <X aria-hidden="true" />
           </Button>
-        </div>
+        </LayoutUI.Box>
       )}
-      <main id="main-content" key={location.pathname}>
-        <Outlet />
-      </main>
+      <LayoutUI.Region as="main" id="main-content" key={location.pathname}>
+        {!ready && location.pathname !== '/' ? (
+          <RouteFallback />
+        ) : (
+          <Suspense fallback={<RouteFallback />}>
+            <Outlet />
+          </Suspense>
+        )}
+      </LayoutUI.Region>
       {ready && <AppFooter />}
       {demoMode && (
-        <div className="demo-notice">
+        <LayoutUI.Box className="demo-notice">
           نسخه نمایشی · سفارش‌های آزمایشی فقط در این تب ذخیره می‌شوند
-        </div>
+        </LayoutUI.Box>
       )}
       {(['/shop', '/favorites', '/finder'].includes(location.pathname) ||
         location.pathname.startsWith('/collections/')) && <CompareDock />}

@@ -1,25 +1,26 @@
+import * as LayoutUI from './ui/layout'
 import { Heart, Home, Search, UserRound } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 export function MobileNav() {
   return (
-    <nav className="mobile-bottom-nav" aria-label="میان‌بر موبایل">
+    <LayoutUI.Navigation className="mobile-bottom-nav" aria-label="میان‌بر موبایل">
       <NavLink to="/">
         <Home />
-        <span>خانه</span>
+        <LayoutUI.Text>خانه</LayoutUI.Text>
       </NavLink>
       <NavLink to="/shop">
         <Search />
-        <span>جست‌وجو</span>
+        <LayoutUI.Text>جست‌وجو</LayoutUI.Text>
       </NavLink>
       <NavLink to="/favorites">
         <Heart />
-        <span>پسندیده‌ها</span>
+        <LayoutUI.Text>پسندیده‌ها</LayoutUI.Text>
       </NavLink>
       <NavLink to="/profile">
         <UserRound />
-        <span>پروفایل</span>
+        <LayoutUI.Text>پروفایل</LayoutUI.Text>
       </NavLink>
-    </nav>
+    </LayoutUI.Navigation>
   )
 }

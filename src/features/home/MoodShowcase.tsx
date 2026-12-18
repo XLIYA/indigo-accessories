@@ -1,7 +1,8 @@
+import * as LayoutUI from '../../components/ui/layout'
 import { Button } from '../../components/ui/Controls'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StarIcon } from '../../components/StarIcon'
+import { StarIcon } from '../../components/ui/StarIcon'
 
 const moods = [
   {
@@ -44,13 +45,13 @@ export function MoodShowcase() {
     setActive(i)
   }
   return (
-    <div className="hero-visual">
+    <LayoutUI.Box className="hero-visual">
       <Link
         className="mood-frame"
         to={'/shop?category=' + mood.category}
         style={{ background: mood.tone }}
       >
-        <img
+        <LayoutUI.Image
           key={mood.photo}
           className={changed ? 'reveal-mood' : undefined}
           src={mood.photo}
@@ -65,14 +66,14 @@ export function MoodShowcase() {
         onClick={() => pick((active + 1) % moods.length)}
       >
         رنگ
-        <br />
+        <LayoutUI.LineBreak />
         بعدی!
       </Button>
       <Link
         to={'/shop?category=' + mood.extraCategory}
         className={'cutout piece-' + active}
       >
-        <img key={mood.extra} src={mood.extra} alt={mood.extraName} />
+        <LayoutUI.Image key={mood.extra} src={mood.extra} alt={mood.extraName} />
       </Link>
       <StarIcon className="floating-star star-one" size={82} rotation={12} />
       <StarIcon
@@ -81,7 +82,7 @@ export function MoodShowcase() {
         color="periwinkle"
         rotation={-16}
       />
-      <div className="mood-picker" role="group" aria-label="رنگ امروز">
+      <LayoutUI.Box className="mood-picker" role="group" aria-label="رنگ امروز">
         {moods.map((m, i) => (
           <Button
             type="button"
@@ -90,10 +91,10 @@ export function MoodShowcase() {
             aria-label={m.name}
             onClick={() => pick(i)}
           >
-            <span style={{ backgroundColor: m.tone }} />
+            <LayoutUI.Text style={{ backgroundColor: m.tone }} />
           </Button>
         ))}
-      </div>
-    </div>
+      </LayoutUI.Box>
+    </LayoutUI.Box>
   )
 }

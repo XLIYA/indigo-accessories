@@ -1,3 +1,5 @@
+import { Box, Text } from '../components/ui/layout'
+import { Button } from '../components/ui/button'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -58,12 +60,12 @@ function LikeHarness() {
   const store = useStore() as StoreWithNotice
   return (
     <>
-      <span>{store.profile ? 'آماده' : 'در حال بارگذاری'}</span>
-      <button type="button" onClick={() => store.toggleLike(demoProducts[0].id)}>
+      <Text>{store.profile ? 'آماده' : 'در حال بارگذاری'}</Text>
+      <Button type="button" onClick={() => store.toggleLike(demoProducts[0].id)}>
         پسندیدن
-      </button>
-      <span data-testid="liked-products">{store.likedProductIds.join(',')}</span>
-      {store.notice && <div role="status">{store.notice.message}</div>}
+      </Button>
+      <Text data-testid="liked-products">{store.likedProductIds.join(',')}</Text>
+      {store.notice && <Box role="status">{store.notice.message}</Box>}
     </>
   )
 }

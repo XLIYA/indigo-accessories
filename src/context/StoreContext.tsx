@@ -1,3 +1,4 @@
+import * as LayoutUI from '../components/ui/layout'
 import { Button } from '../components/ui/Controls'
 import { type PropsWithChildren, useEffect, useRef, useState } from 'react'
 import { demoCategories, previewProducts, demoProfile, demoReviews } from '../lib/demo-data'
@@ -337,8 +338,8 @@ export function StoreProvider({ children }: PropsWithChildren) {
   }
   if (failed)
     return (
-      <div className="not-found shell">
-        <h1>فروشگاه در دسترس نیست</h1>
+      <LayoutUI.Box className="not-found shell">
+        <LayoutUI.Heading as="h1">فروشگاه در دسترس نیست</LayoutUI.Heading>
         <Button
           className="button button-dark"
           onClick={() => {
@@ -348,7 +349,7 @@ export function StoreProvider({ children }: PropsWithChildren) {
         >
           تلاش دوباره
         </Button>
-      </div>
+      </LayoutUI.Box>
     )
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>
 }

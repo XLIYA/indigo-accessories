@@ -6,6 +6,23 @@ import { VitePWA } from 'vite-plugin-pwa'
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   publicDir: isSsrBuild ? false : 'public',
+  build: isSsrBuild
+    ? {}
+    : {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                {
+                  name: 'react-runtime',
+                  test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                },
+                { name: 'supabase', test: /[\\/]node_modules[\\/]@supabase[\\/]/ },
+              ],
+            },
+          },
+        },
+      },
   plugins: [
     react(),
     !isSsrBuild && {
