@@ -91,7 +91,6 @@ export function ShopPage() {
           <h1>{slug ? (collection?.name ?? 'مجموعه پیدا نشد') : 'اکسسوری زنانه'}</h1>
         </div>
         <div className="shop-tools">
-          <Link to="/try-on">پرو عینک</Link>
           <Link to="/compare">مقایسه</Link>
           <Link to="/finder">راهنمای خرید</Link>
         </div>

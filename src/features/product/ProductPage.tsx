@@ -1,4 +1,3 @@
-import { fitsPortrait } from '../../lib/frames'
 import { Button } from '../../components/ui/Controls'
 import { useDispatch } from 'react-redux'
 import { basket } from '../../store/shopping'
@@ -139,9 +138,6 @@ export function ProductPage() {
               {compare.includes(product.id) ? 'حذف از مقایسه' : 'افزودن به مقایسه'}
             </Button>
             {compare.length > 0 && <Link to="/compare">دیدن مقایسه</Link>}
-            {fitsPortrait(product.slug) && (
-              <Link to={'/try-on?item=' + product.slug}>پرو عینک</Link>
-            )}
           </div>
           <div className="product-assurances">
             <span>

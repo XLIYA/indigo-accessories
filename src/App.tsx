@@ -75,9 +75,8 @@ function StoreRoutes() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
-            {['compare', 'finder', 'try-on'].map((route) => (
-              <Route key={route} path={route} element={<Discover />} />
-            ))}
+            <Route path="compare" element={<Discover page="compare" />} />
+            <Route path="finder" element={<Discover page="finder" />} />
             {['checkout', 'payment', 'payment/result'].map((route) => (
               <Route key={route} path={route} element={<Checkout />} />
             ))}
