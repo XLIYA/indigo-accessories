@@ -1,30 +1,38 @@
-import { StarIcon } from '../../components/StarIcon'
+import { Card } from '../../components/ui/card'
+import * as LayoutUI from '../../components/ui/layout'
+import { StarIcon } from '../../components/ui/StarIcon'
 import { formatDate } from '../../lib/format'
 import type { Review } from '../../lib/types'
 
 export function ReviewList({ reviews }: { reviews: Review[] }) {
   if (reviews.length === 0) {
-    return <p className="empty-state">هنوز نظری ثبت نشده؛ اولین نفر باش.</p>
+    return (
+      <LayoutUI.Paragraph className="empty-state">
+        هنوز نظری ثبت نشده؛ اولین نفر باش.
+      </LayoutUI.Paragraph>
+    )
   }
 
   return (
-    <div className="review-list">
+    <LayoutUI.Box className="review-list">
       {reviews.map((review) => (
-        <article className="review-card" key={review.id}>
-          <div className="review-author">
-            <span className="review-avatar">
+        <Card as="article" className="review-card" key={review.id}>
+          <LayoutUI.Box className="review-author">
+            <LayoutUI.Text className="review-avatar">
               {/^https?:/.test(review.reviewerAvatar) ? (
-                <img src={review.reviewerAvatar} alt="" />
+                <LayoutUI.Image src={review.reviewerAvatar} alt="" />
               ) : (
                 review.reviewerAvatar || review.reviewerName[0]
               )}
-            </span>
-            <div>
-              <strong>{review.reviewerName}</strong>
-              <time dateTime={review.createdAt}>{formatDate(review.createdAt)}</time>
-            </div>
-          </div>
-          <div className="review-stars" aria-label={`${review.rating} از ۵`}>
+            </LayoutUI.Text>
+            <LayoutUI.Box>
+              <LayoutUI.Inline as="strong">{review.reviewerName}</LayoutUI.Inline>
+              <LayoutUI.Timestamp dateTime={review.createdAt}>
+                {formatDate(review.createdAt)}
+              </LayoutUI.Timestamp>
+            </LayoutUI.Box>
+          </LayoutUI.Box>
+          <LayoutUI.Box className="review-stars" aria-label={`${review.rating} از ۵`}>
             {Array.from({ length: 5 }, (_, index) => (
               <StarIcon
                 key={`${review.id}-${index}`}
@@ -33,10 +41,10 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
                 rotation={index * 9}
               />
             ))}
-          </div>
-          <p>{review.comment}</p>
-        </article>
+          </LayoutUI.Box>
+          <LayoutUI.Paragraph>{review.comment}</LayoutUI.Paragraph>
+        </Card>
       ))}
-    </div>
+    </LayoutUI.Box>
   )
 }

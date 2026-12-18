@@ -1,8 +1,11 @@
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
+import { avatarFile, profileSchema } from '../../lib/validation'
 import { Button, Input, Label } from '../../components/ui/Controls'
 import { ArrowLeft, Camera, Heart, LogOut, Settings, Shield } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StarIcon } from '../../components/StarIcon'
+import { StarIcon } from '../../components/ui/StarIcon'
 import { useStore } from '../../context/useStore'
 import { getBrowserGreeting } from '../../lib/greeting'
 import { supabase } from '../../lib/supabase'
@@ -22,24 +25,23 @@ export function ProfilePage() {
 
   if (!profile) {
     return (
-      <div className="profile-empty shell">
+      <LayoutUI.Box className="profile-empty shell">
         <StarIcon size={90} color="pink" />
-        <h1>فضای شخصی تو در ایندیگو</h1>
-        <p>برای مدیریت پروفایل و ذخیره دائمی انتخاب‌ها، وارد حساب شو.</p>
+        <LayoutUI.Heading as="h1">فضای شخصی تو در ایندیگو</LayoutUI.Heading>
+        <LayoutUI.Paragraph>
+          برای مدیریت پروفایل و ذخیره دائمی انتخاب‌ها، وارد حساب شو.
+        </LayoutUI.Paragraph>
         <Link to="/auth" className="button button-dark">
           ورود یا ساخت حساب
         </Link>
-      </div>
+      </LayoutUI.Box>
     )
   }
 
   const currentProfile = profile
   async function uploadAvatar(file?: File) {
     if (!file) return
-    if (
-      !['image/png', 'image/jpeg', 'image/webp'].includes(file.type) ||
-      file.size > 3145728
-    )
+    if (!avatarFile.safeParse(file).success)
       return notify('تصویر باید JPG، PNG یا WebP و حداکثر ۳ مگابایت باشد.')
     setUploading(true)
     if (!supabase) {
@@ -63,16 +65,19 @@ export function ProfilePage() {
   }
 
   return (
-    <div className="profile-page shell">
-      <section className="profile-hero">
-        <div className="profile-avatar-wrap">
-          <div className="profile-avatar">
+    <LayoutUI.Box className="profile-page shell">
+      <LayoutUI.Region as="section" className="profile-hero">
+        <LayoutUI.Box className="profile-avatar-wrap">
+          <LayoutUI.Box className="profile-avatar">
             {profile.avatarUrl ? (
-              <img src={profile.avatarUrl} alt={`آواتار ${profile.displayName}`} />
+              <LayoutUI.Image
+                src={profile.avatarUrl}
+                alt={`آواتار ${profile.displayName}`}
+              />
             ) : (
-              <span>{profile.displayName.slice(0, 1)}</span>
+              <LayoutUI.Text>{profile.displayName.slice(0, 1)}</LayoutUI.Text>
             )}
-          </div>
+          </LayoutUI.Box>
           <Button
             type="button"
             className="avatar-upload"
@@ -89,12 +94,14 @@ export function ProfilePage() {
             onChange={(event) => uploadAvatar(event.target.files?.[0])}
           />
           <StarIcon className="avatar-star" size={56} color="periwinkle" />
-        </div>
-        <div className="profile-copy">
-          <span className="eyebrow latin">YOUR INDIGO SPACE</span>
-          <h1>{getBrowserGreeting(profile.displayName)}</h1>
-          <p>{profile.email}</p>
-          <div className="avatar-options" aria-label="انتخاب آواتار آماده">
+        </LayoutUI.Box>
+        <LayoutUI.Box className="profile-copy">
+          <Badge className="eyebrow latin">YOUR INDIGO SPACE</Badge>
+          <LayoutUI.Heading as="h1">
+            {getBrowserGreeting(profile.displayName)}
+          </LayoutUI.Heading>
+          <LayoutUI.Paragraph>{profile.email}</LayoutUI.Paragraph>
+          <LayoutUI.Box className="avatar-options" aria-label="انتخاب آواتار آماده">
             {avatarOptions.map((option) => (
               <Button
                 type="button"
@@ -110,8 +117,8 @@ export function ProfilePage() {
                 {option.value}
               </Button>
             ))}
-          </div>
-          <div className="profile-actions">
+          </LayoutUI.Box>
+          <LayoutUI.Box className="profile-actions">
             <Link className="button button-dark" to="/orders">
               سفارش‌های من
             </Link>
@@ -125,29 +132,27 @@ export function ProfilePage() {
             <Button type="button" className="button button-text" onClick={handleSignOut}>
               <LogOut /> خروج
             </Button>
-          </div>
-          {uploading && <span className="form-message">در حال آپلود تصویر...</span>}
-        </div>
+          </LayoutUI.Box>
+          {uploading && (
+            <LayoutUI.Text className="form-message">در حال آپلود تصویر...</LayoutUI.Text>
+          )}
+        </LayoutUI.Box>
         {profile.role === 'admin' && (
           <Link to="/admin" className="admin-shortcut">
             <Shield /> ورود به پنل مدیریت
           </Link>
         )}
-      </section>
+      </LayoutUI.Region>
 
       {editing && (
-        <form
+        <LayoutUI.Form
           className="inline-profile-form"
           onSubmit={async (event) => {
             event.preventDefault()
             const form = new FormData(event.currentTarget)
-            if (
-              !(await updateProfile({
-                displayName: String(form.get('displayName')).trim(),
-              }))
-            )
-              return
-            setEditing(false)
+            const parsed = profileSchema.safeParse(Object.fromEntries(form))
+            if (!parsed.success) return notify(parsed.error.issues[0].message)
+            if (await updateProfile(parsed.data)) setEditing(false)
           }}
         >
           <Label>
@@ -160,26 +165,26 @@ export function ProfilePage() {
             />
           </Label>
           <Button className="button button-dark">ذخیره تغییرات</Button>
-        </form>
+        </LayoutUI.Form>
       )}
 
-      <section className="profile-favorites-summary">
-        <div className="profile-favorites-icon">
+      <LayoutUI.Region as="section" className="profile-favorites-summary">
+        <LayoutUI.Box className="profile-favorites-icon">
           <Heart fill="currentColor" aria-hidden="true" />
-        </div>
-        <div>
-          <span className="eyebrow latin">SAVED FOR YOU</span>
-          <h2>پسندیده‌های تو</h2>
-          <p>
+        </LayoutUI.Box>
+        <LayoutUI.Box>
+          <Badge className="eyebrow latin">SAVED FOR YOU</Badge>
+          <LayoutUI.Heading as="h2">پسندیده‌های تو</LayoutUI.Heading>
+          <LayoutUI.Paragraph>
             {likedProductIds.length > 0
               ? `${likedProductIds.length.toLocaleString('fa-IR')} محصول را برای بعد نگه داشتی.`
               : 'هنوز محصولی را برای بعد نگه نداشتی.'}
-          </p>
-        </div>
+          </LayoutUI.Paragraph>
+        </LayoutUI.Box>
         <Link to="/favorites" className="button button-dark">
           مشاهده پسندیده‌ها <ArrowLeft />
         </Link>
-      </section>
-    </div>
+      </LayoutUI.Region>
+    </LayoutUI.Box>
   )
 }

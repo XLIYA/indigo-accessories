@@ -1,8 +1,9 @@
+import * as LayoutUI from '../../components/ui/layout'
 import { Button, Label, Textarea } from '../../components/ui/Controls'
 import { useState } from 'react'
 import { useStore } from '../../context/useStore'
 import type { ReviewType } from '../../lib/types'
-import { StarIcon } from '../../components/StarIcon'
+import { StarIcon } from '../../components/ui/StarIcon'
 import { validateReview, type ReviewErrors } from './review-validation'
 
 interface ReviewFormProps {
@@ -35,20 +36,23 @@ export function ReviewForm({ type, productId, compact = false }: ReviewFormProps
 
   if (!profile) {
     return (
-      <div className="auth-nudge">
-        <p>برای ثبت نظر، اول وارد حساب خودت شو.</p>
-        <a href="/auth" className="text-link">
+      <LayoutUI.Box className="auth-nudge">
+        <LayoutUI.Paragraph>برای ثبت نظر، اول وارد حساب خودت شو.</LayoutUI.Paragraph>
+        <LayoutUI.Anchor href="/auth" className="text-link">
           ورود یا ساخت حساب
-        </a>
-      </div>
+        </LayoutUI.Anchor>
+      </LayoutUI.Box>
     )
   }
 
   return (
-    <form className={`review-form ${compact ? 'is-compact' : ''}`} onSubmit={handleSubmit}>
-      <div>
-        <span className="field-label">امتیاز تو</span>
-        <div className="rating-input" aria-label="انتخاب امتیاز">
+    <LayoutUI.Form
+      className={`review-form ${compact ? 'is-compact' : ''}`}
+      onSubmit={handleSubmit}
+    >
+      <LayoutUI.Box>
+        <LayoutUI.Text className="field-label">امتیاز تو</LayoutUI.Text>
+        <LayoutUI.Box className="rating-input" aria-label="انتخاب امتیاز">
           {[1, 2, 3, 4, 5].map((value) => (
             <Button
               key={value}
@@ -64,13 +68,15 @@ export function ReviewForm({ type, productId, compact = false }: ReviewFormProps
               />
             </Button>
           ))}
-        </div>
-        {errors.rating && <span className="field-error">{errors.rating}</span>}
-      </div>
+        </LayoutUI.Box>
+        {errors.rating && (
+          <LayoutUI.Text className="field-error">{errors.rating}</LayoutUI.Text>
+        )}
+      </LayoutUI.Box>
       <Label>
-        <span className="field-label">
+        <LayoutUI.Text className="field-label">
           {type === 'service' ? 'تجربه‌ات از ایندیگو' : 'نظرت درباره محصول'}
-        </span>
+        </LayoutUI.Text>
         <Textarea
           maxLength={1500}
           value={comment}
@@ -81,12 +87,18 @@ export function ReviewForm({ type, productId, compact = false }: ReviewFormProps
           placeholder="چند کلمه واقعی از تجربه‌ات بنویس..."
           rows={compact ? 3 : 5}
         />
-        {errors.comment && <span className="field-error">{errors.comment}</span>}
+        {errors.comment && (
+          <LayoutUI.Text className="field-error">{errors.comment}</LayoutUI.Text>
+        )}
       </Label>
       <Button type="submit" disabled={sending} className="button button-dark">
         ثبت نظر
       </Button>
-      {sent && <p className="success-message">نظر تو ثبت شد؛ ممنون که گفتی ✦</p>}
-    </form>
+      {sent && (
+        <LayoutUI.Paragraph className="success-message">
+          نظر تو ثبت شد؛ ممنون که گفتی ✦
+        </LayoutUI.Paragraph>
+      )}
+    </LayoutUI.Form>
   )
 }

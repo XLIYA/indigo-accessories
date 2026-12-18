@@ -1,8 +1,11 @@
+import { Badge } from '../../components/ui/badge'
+import * as LayoutUI from '../../components/ui/layout'
+import { loginSchema, signupSchema } from '../../lib/validation'
 import { Button, Label, Input } from '../../components/ui/Controls'
 import { Eye, EyeOff, LockKeyhole, Mail, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { StarIcon } from '../../components/StarIcon'
+import { StarIcon } from '../../components/ui/StarIcon'
 import { useStore } from '../../context/useStore'
 import { supabase } from '../../lib/supabase'
 
@@ -33,9 +36,11 @@ export function AuthPage() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    const email = String(form.get('email'))
-    const password = String(form.get('password'))
-    const displayName = String(form.get('displayName') ?? '')
+    const parsed = (mode === 'login' ? loginSchema : signupSchema).safeParse(
+      Object.fromEntries(form),
+    )
+    if (!parsed.success) return setMessage(parsed.error.issues[0].message)
+    const { email, password, displayName } = parsed.data
     setLoading(true)
     setMessage('')
 
@@ -69,25 +74,27 @@ export function AuthPage() {
   }
 
   return (
-    <div className="auth-page shell">
-      <section className="auth-panel">
-        <div className="auth-heading">
+    <LayoutUI.Box className="auth-page shell">
+      <LayoutUI.Region as="section" className="auth-panel">
+        <LayoutUI.Box className="auth-heading">
           <StarIcon size={58} color="pink" rotation={12} />
-          <span className="eyebrow latin">WELCOME TO INDIGO</span>
-          <h1>{mode === 'login' ? 'دوباره سلام!' : 'به جمع ایندیگو بیا'}</h1>
-          <p>
+          <Badge className="eyebrow latin">WELCOME TO INDIGO</Badge>
+          <LayoutUI.Heading as="h1">
+            {mode === 'login' ? 'دوباره سلام!' : 'به جمع ایندیگو بیا'}
+          </LayoutUI.Heading>
+          <LayoutUI.Paragraph>
             {mode === 'login'
               ? 'پسندیده‌ها و نظرهایت منتظر تو هستند.'
               : 'برای ذخیره انتخاب‌ها و ثبت تجربه‌ات حساب بساز.'}
-          </p>
-        </div>
+          </LayoutUI.Paragraph>
+        </LayoutUI.Box>
         {demoMode ? (
           <Button className="button button-dark" onClick={signInDemo}>
             ورود به پیش‌نمایش مدیریت
           </Button>
         ) : (
           <>
-            <div className="auth-tabs" role="tablist" aria-label="نوع ورود">
+            <LayoutUI.Box className="auth-tabs" role="tablist" aria-label="نوع ورود">
               <Button
                 type="button"
                 role="tab"
@@ -106,12 +113,12 @@ export function AuthPage() {
               >
                 ساخت حساب
               </Button>
-            </div>
-            <form className="auth-form" onSubmit={handleSubmit}>
+            </LayoutUI.Box>
+            <LayoutUI.Form className="auth-form" onSubmit={handleSubmit}>
               {mode === 'register' && (
                 <Label>
-                  <span>نام نمایشی</span>
-                  <div className="input-with-icon">
+                  <LayoutUI.Text>نام نمایشی</LayoutUI.Text>
+                  <LayoutUI.Box className="input-with-icon">
                     <UserRound />
                     <Input
                       maxLength={80}
@@ -119,12 +126,12 @@ export function AuthPage() {
                       required
                       placeholder="مثلاً نیلا"
                     />
-                  </div>
+                  </LayoutUI.Box>
                 </Label>
               )}
               <Label>
-                <span>ایمیل</span>
-                <div className="input-with-icon">
+                <LayoutUI.Text>ایمیل</LayoutUI.Text>
+                <LayoutUI.Box className="input-with-icon">
                   <Mail />
                   <Input
                     name="email"
@@ -134,11 +141,11 @@ export function AuthPage() {
                     placeholder="name@example.com"
                     dir="ltr"
                   />
-                </div>
+                </LayoutUI.Box>
               </Label>
               <Label>
-                <span>رمز عبور</span>
-                <div className="input-with-icon">
+                <LayoutUI.Text>رمز عبور</LayoutUI.Text>
+                <LayoutUI.Box className="input-with-icon">
                   <LockKeyhole />
                   <Input
                     name="password"
@@ -155,7 +162,7 @@ export function AuthPage() {
                   >
                     {showPassword ? <EyeOff /> : <Eye />}
                   </Button>
-                </div>
+                </LayoutUI.Box>
               </Label>
               <Button type="submit" className="button button-dark" disabled={loading}>
                 {loading
@@ -164,14 +171,16 @@ export function AuthPage() {
                     ? 'ورود به حساب'
                     : 'ساخت حساب من'}
               </Button>
-              {message && <p className="form-message">{message}</p>}
-            </form>
+              {message && (
+                <LayoutUI.Paragraph className="form-message">{message}</LayoutUI.Paragraph>
+              )}
+            </LayoutUI.Form>
           </>
         )}
         <Link to="/" className="text-link auth-back">
           بازگشت به خانه
         </Link>
-      </section>
-    </div>
+      </LayoutUI.Region>
+    </LayoutUI.Box>
   )
 }
