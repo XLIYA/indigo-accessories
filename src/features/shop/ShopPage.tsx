@@ -1,3 +1,7 @@
+import { Label, Input, Button } from '../../components/ui/Controls'
+import { useDebouncedValue } from '../../hooks/useDebouncedValue'
+import { Link, useParams, useNavigate } from 'react-router-dom'
+import { ProductRail } from './ProductRail'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -25,13 +29,17 @@ export function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [expanded, setExpanded] = useState(false)
   const query = searchParams.get('q') ?? ''
+  const delayedQuery = useDebouncedValue(query, 280)
   const setQuery = (q: string) => {
     const next = new URLSearchParams(searchParams)
     if (q) next.set('q', q)
     else next.delete('q')
     setSearchParams(next, { replace: true })
   }
-  const category = searchParams.get('category') ?? 'all'
+  const { slug } = useParams(),
+    navigate = useNavigate()
+  const category = slug ?? searchParams.get('category') ?? 'all'
+  const collection = categories.find((c) => c.slug === slug)
   const ceiling = Math.max(...products.map((p) => p.price), 1)
   const maxPrice = Math.min(
     ceiling,
@@ -41,7 +49,7 @@ export function ShopPage() {
   const sort = searchParams.get('sort') ?? 'featured'
 
   const visibleProducts = useMemo(() => {
-    const searched = searchProducts(products, query)
+    const searched = searchProducts(products, delayedQuery)
       .filter((p) => p.price <= maxPrice)
       .filter(
         (product) =>
@@ -60,17 +68,19 @@ export function ShopPage() {
       if (sort === 'price-desc') return b.price - a.price
       return Number(b.featured) - Number(a.featured)
     })
-  }, [availability, category, products, query, sort, maxPrice])
+  }, [availability, category, products, delayedQuery, sort, maxPrice])
 
   function updateParam(key: string, value: string) {
     const next = new URLSearchParams(searchParams)
     if (value === 'all') next.delete(key)
     else next.set(key, value)
-    setSearchParams(next)
+    if (slug && key === 'category') navigate('/shop?' + next.toString())
+    else setSearchParams(next)
   }
 
   function clearFilters() {
-    setSearchParams({})
+    if (slug) navigate('/shop')
+    else setSearchParams({})
   }
 
   return (
@@ -78,53 +88,59 @@ export function ShopPage() {
       <header className="page-hero compact-hero">
         <div>
           <span className="eyebrow latin">FIND YOUR PIECE</span>
-          <h1>فروشگاه ایندیگو</h1>
+          <h1>{slug ? (collection?.name ?? 'مجموعه پیدا نشد') : 'اکسسوری زنانه'}</h1>
+        </div>
+        <div className="shop-tools">
+          <Link to="/try-on">پرو عینک</Link>
+          <Link to="/compare">مقایسه</Link>
+          <Link to="/finder">راهنمای خرید</Link>
         </div>
         <StarIcon size={76} color="pink" rotation={-10} />
       </header>
 
       <div className="shop-toolbar">
-        <label className="search-field">
+        <Label className="search-field">
           <Search />
           <span className="sr-only">جست‌وجوی محصول</span>
-          <input
+          <Input
+            type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="نام محصول، دسته یا برچسب..."
             autoFocus={searchParams.get('focus') === 'search'}
           />
           {query && (
-            <button
+            <Button
               type="button"
               onClick={() => setQuery('')}
               aria-label="پاک کردن جست‌وجو"
             >
               <X />
-            </button>
+            </Button>
           )}
-        </label>
+        </Label>
 
         <div className="filter-row" aria-label="فیلتر دسته‌بندی">
-          <button
+          <Button
             type="button"
             className={category === 'all' ? 'is-active' : ''}
             onClick={() => updateParam('category', 'all')}
           >
             همه
-          </button>
+          </Button>
           {categories.map((item) => (
-            <button
+            <Button
               type="button"
               key={item.id}
               className={category === item.slug ? 'is-active' : ''}
               onClick={() => updateParam('category', item.slug)}
             >
               {item.name}
-            </button>
+            </Button>
           ))}
         </div>
 
-        <button
+        <Button
           className="refine"
           type="button"
           aria-expanded={expanded}
@@ -136,14 +152,14 @@ export function ShopPage() {
             ? '· فعال'
             : ''}
           <span>{expanded ? '−' : '+'}</span>
-        </button>
+        </Button>
         <div
           id="shop-filters"
           className={expanded ? 'filter-options visible' : 'filter-options'}
         >
-          <label className="price-filter">
+          <Label className="price-filter">
             <span>تا {maxPrice.toLocaleString('fa-IR')} تومان</span>
-            <input
+            <Input
               type="range"
               min={Math.min(100000, ceiling)}
               max={ceiling}
@@ -156,7 +172,7 @@ export function ShopPage() {
                 setSearchParams(next, { replace: true })
               }}
             />
-          </label>
+          </Label>
           <div className="select-filters">
             <CustomSelect
               label="موجودی"
@@ -174,16 +190,20 @@ export function ShopPage() {
         </div>
       </div>
 
-      <div className="results-summary">
+      <div
+        className="results-summary"
+        aria-live="polite"
+        aria-busy={delayedQuery !== query}
+      >
         <span>{visibleProducts.length.toLocaleString('fa-IR')} محصول</span>
         {(query ||
           category !== 'all' ||
           availability !== 'all' ||
           sort !== 'featured' ||
           maxPrice < ceiling) && (
-          <button type="button" className="text-link" onClick={clearFilters}>
+          <Button type="button" className="text-link" onClick={clearFilters}>
             پاک کردن فیلترها
-          </button>
+          </Button>
         )}
       </div>
 
@@ -203,11 +223,12 @@ export function ShopPage() {
           <StarIcon color="periwinkle" size={64} />
           <h2>چیزی با این مشخصات پیدا نشد</h2>
           <p>عبارت دقیق‌تری امتحان کن یا فیلترها را پاک کن.</p>
-          <button type="button" className="button button-dark" onClick={clearFilters}>
+          <Button type="button" className="button button-dark" onClick={clearFilters}>
             نمایش همه محصولات
-          </button>
+          </Button>
         </div>
       )}
+      <ProductRail />
     </div>
   )
 }

@@ -1,3 +1,6 @@
+import { demoReviews } from '../../lib/demo-data'
+import { Skeleton } from '../../components/ui/Controls'
+import { thumbnail } from '../../lib/thumbnail'
 import { Hero } from './Hero'
 import { ArrowLeft, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -17,8 +20,8 @@ export function HomePage() {
     <>
       <Hero />
       {!ready ? (
-        <div role="status" className="catalog-pending">
-          در حال دریافت محصولات…
+        <div className="shell catalog-pending">
+          <Skeleton />
         </div>
       ) : (
         <>
@@ -33,11 +36,16 @@ export function HomePage() {
             <div className="category-grid">
               {categories.map((category, index) => (
                 <Link
-                  to={`/shop?category=${category.slug}`}
+                  to={`/collections/${category.slug}`}
                   className={`category-card category-card-${(index % 3) + 1}`}
                   key={category.id}
                 >
-                  <img loading="lazy" src={category.image} alt="" />
+                  <img
+                    loading="lazy"
+                    src={category.image}
+                    srcSet={thumbnail(category.image)}
+                    alt=""
+                  />
                   <div>
                     <strong>{category.name}</strong>
                     <ArrowLeft size={18} />
@@ -112,7 +120,12 @@ export function HomePage() {
                   <h2>نظرهای شما</h2>
                 </div>
               </div>
-              <ReviewList reviews={featuredReviews} />
+              {!featuredReviews.length && (
+                <small className="sample-note">نظرهای نمونه برای نمایش فروشگاه</small>
+              )}
+              <ReviewList
+                reviews={featuredReviews.length ? featuredReviews : demoReviews.slice(0, 3)}
+              />
               <div className="service-review-box">
                 <div>
                   <span className="eyebrow latin">TELL US</span>

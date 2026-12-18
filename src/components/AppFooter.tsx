@@ -15,6 +15,9 @@ export function AppFooter() {
           <h2>دسترسی سریع</h2>
           <Link to="/shop">همه محصولات</Link>
           <Link to="/favorites">پسندیده‌های من</Link>
+          <Link to="/try-on">پرو عینک</Link>
+          <Link to="/compare">مقایسه</Link>
+          <Link to="/finder">راهنمای خرید</Link>
           <Link to="/#reviews">نظرهای شما</Link>
         </div>
         <div>

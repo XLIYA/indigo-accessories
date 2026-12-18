@@ -10,6 +10,9 @@ import { Layout } from './components/Layout'
 import { StarIcon } from './components/StarIcon'
 import { StoreProvider } from './context/StoreContext'
 
+const Discover = lazy(() =>
+  import('./features/discover/Discover').then((m) => ({ default: m.Discover })),
+)
 const Checkout = lazy(() =>
   import('./features/checkout/Checkout').then((m) => ({ default: m.Checkout })),
 )
@@ -72,9 +75,13 @@ function StoreRoutes() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
+            {['compare', 'finder', 'try-on'].map((route) => (
+              <Route key={route} path={route} element={<Discover />} />
+            ))}
             {['checkout', 'payment', 'payment/result'].map((route) => (
               <Route key={route} path={route} element={<Checkout />} />
             ))}
+            <Route path="collections/:slug" element={<ShopPage />} />
             <Route path="shop" element={<ShopPage />} />
             <Route path="product/:slug" element={<ProductPage />} />
             <Route path="auth" element={<AuthPage />} />

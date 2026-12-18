@@ -1,3 +1,4 @@
+import { Button } from '../components/ui/Controls'
 import { type PropsWithChildren, useEffect, useRef, useState } from 'react'
 import { demoCategories, previewProducts, demoProfile, demoReviews } from '../lib/demo-data'
 import type { Product, Profile, Review } from '../lib/types'
@@ -153,6 +154,8 @@ export function StoreProvider({ children }: PropsWithChildren) {
     toggleLike(id) {
       if (pending.current.has(id)) return
       const liked = !likedProductIds.includes(id)
+      if (liked && likedProductIds.length >= 100)
+        return notify('حداکثر ۱۰۰ محصول را می‌توانی به پسندیده‌ها اضافه کنی.')
       function apply(add: boolean) {
         setLikedProductIds((ids) =>
           add ? [...new Set([...ids, id])] : ids.filter((i) => i !== id),
@@ -336,7 +339,7 @@ export function StoreProvider({ children }: PropsWithChildren) {
     return (
       <div className="not-found shell">
         <h1>فروشگاه در دسترس نیست</h1>
-        <button
+        <Button
           className="button button-dark"
           onClick={() => {
             setFailed(false)
@@ -344,7 +347,7 @@ export function StoreProvider({ children }: PropsWithChildren) {
           }}
         >
           تلاش دوباره
-        </button>
+        </Button>
       </div>
     )
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

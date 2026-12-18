@@ -1,3 +1,5 @@
+import { Button } from './ui/Controls'
+import { QuickCart, CompareDock } from '../features/shop/Selection'
 import { useCart } from '../features/cart/useCart'
 import { X } from 'lucide-react'
 import { useEffect } from 'react'
@@ -38,6 +40,7 @@ export function Layout() {
       </a>
 
       <AppHeader
+        basket={<QuickCart />}
         cartCount={cart.reduce((n, l) => n + l.quantity, 0)}
         categories={categories}
         wishlistCount={likedProductIds.length}
@@ -45,9 +48,9 @@ export function Layout() {
       {notice && (
         <div className={`store-notice is-${notice.type}`} role="status">
           <span>{notice.message}</span>
-          <button type="button" onClick={dismissNotice} aria-label="بستن پیام">
+          <Button type="button" onClick={dismissNotice} aria-label="بستن پیام">
             <X aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       )}
       <main id="main-content" key={location.pathname}>
@@ -55,8 +58,12 @@ export function Layout() {
       </main>
       {ready && <AppFooter />}
       {demoMode && (
-        <div className="demo-notice">نسخه نمایشی · تغییرات فقط در این تب ذخیره می‌شوند</div>
+        <div className="demo-notice">
+          نسخه نمایشی · سفارش‌های آزمایشی فقط در این تب ذخیره می‌شوند
+        </div>
       )}
+      {(['/shop', '/favorites', '/finder'].includes(location.pathname) ||
+        location.pathname.startsWith('/collections/')) && <CompareDock />}
       <MobileNav />
     </>
   )

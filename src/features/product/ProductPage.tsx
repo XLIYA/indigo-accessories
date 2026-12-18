@@ -1,3 +1,7 @@
+import { fitsPortrait } from '../../lib/frames'
+import { Button } from '../../components/ui/Controls'
+import { useDispatch } from 'react-redux'
+import { basket } from '../../store/shopping'
 import { useCart } from '../cart/useCart'
 import { available, same } from '../cart/orders'
 import { Link as CartLink } from 'react-router-dom'
@@ -14,19 +18,21 @@ import { ProductCard } from '../shop/ProductCard'
 import { ProductGallery } from './ProductGallery'
 
 export function ProductPage() {
-  const { cart, update } = useCart()
+  const { cart, update, compare, toggleCompare } = useCart()
   const [shade, setShade] = useState('')
   const { slug } = useParams()
   const { products, reviews, likedProductIds, toggleLike, incrementView } = useStore()
+  const dispatch = useDispatch()
   const viewed = useRef(false)
   const product = products.find((item) => item.slug === slug)
 
   useEffect(() => {
     if (product && !viewed.current) {
       viewed.current = true
+      dispatch(basket.viewed(product.id))
       incrementView(product.id)
     }
-  }, [incrementView, product])
+  }, [dispatch, incrementView, product])
 
   if (!product) {
     return (
@@ -95,7 +101,7 @@ export function ProductPage() {
           </div>
           <div className="swatches">
             {product.variants?.map((v) => (
-              <button
+              <Button
                 key={v.name}
                 disabled={!v.quantity}
                 aria-pressed={color === v.name}
@@ -103,7 +109,7 @@ export function ProductPage() {
               >
                 <i style={{ background: v.hex }} />
                 {v.name}
-              </button>
+              </Button>
             ))}
           </div>
           {quantity > 0 ? (
@@ -111,23 +117,32 @@ export function ProductPage() {
               مشاهده سبد خرید · {formatNumber(quantity)} عدد
             </CartLink>
           ) : (
-            <button
+            <Button
               className="button button-dark buy"
               disabled={!stock}
               onClick={() => update(line)}
             >
               {stock ? 'افزودن به سبد خرید' : 'ناموجود'}
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             type="button"
             className={`button wishlist-cta ${liked ? 'is-liked' : ''}`}
             onClick={() => toggleLike(product.id)}
           >
             <Heart fill={liked ? 'currentColor' : 'none'} />
             {liked ? 'در پسندیده‌های توست' : 'افزودن به پسندیده‌ها'}
-          </button>
+          </Button>
 
+          <div className="piece-links">
+            <Button className="text-link" onClick={() => toggleCompare(product.id)}>
+              {compare.includes(product.id) ? 'حذف از مقایسه' : 'افزودن به مقایسه'}
+            </Button>
+            {compare.length > 0 && <Link to="/compare">دیدن مقایسه</Link>}
+            {fitsPortrait(product.slug) && (
+              <Link to={'/try-on?item=' + product.slug}>پرو عینک</Link>
+            )}
+          </div>
           <div className="product-assurances">
             <span>
               <PackageCheck /> بسته‌بندی آماده هدیه
