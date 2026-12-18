@@ -1,0 +1,74 @@
+name: Storefront
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:run
+      - run: node --test scripts/check-catalog.mjs
+      - run: npm run build
+      - name: Smoke test the standalone demo
+        run: |
+          docker build -t indigo:test .
+          docker run -d --rm -p 127.0.0.1:8080:8080 --name demo indigo:test
+          curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8080/shop > /tmp/shop.html
+          cmp dist/index.html /tmp/shop.html
+          curl -fsS http://127.0.0.1:8080/admin/orders > /tmp/orders.html
+          cmp dist/index.html /tmp/orders.html
+          docker stop demo
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: indigo-demo
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  package:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: indigo-demo
+          path: dist
+      - name: Publish the verified demo to GitHub Packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.version=$version" -t "$image:$version" -t "$image:latest" .
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image:$version"
+          docker push "$image:latest"
+          docker logout ghcr.io
+          echo "Published $image:$version" >> "$GITHUB_STEP_SUMMARY"
