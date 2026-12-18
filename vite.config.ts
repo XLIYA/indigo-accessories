@@ -22,6 +22,14 @@ export default defineConfig(({ isSsrBuild }) => ({
         ) {
           throw Error('Production requires Supabase URL and public API key')
         }
+        if (process.env.VERCEL_ENV === 'production') {
+          html = html.replace(
+            '</head>',
+            `<script>
+            window.indigoCatalog = fetch('/api/catalog', { credentials: 'omit', signal: AbortSignal.timeout?.(9000) }).catch(() => null)
+          </script></head>`,
+          )
+        }
         const path = pathToFileURL('dist-ssr/prerender.js').href
         const { landing } = await import(path)
         // Inline the shared stylesheet so cold visits need no extra blocking requests.
@@ -101,11 +109,12 @@ export default defineConfig(({ isSsrBuild }) => ({
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,png,jpg,jpeg,webp,svg,woff2}'],
-          globIgnores: ['catalog/**', 'products/**'],
+          globIgnores: ['catalog/**', 'products/**', 'thumbs/**'],
           runtimeCaching: [
             {
               urlPattern: ({ url, sameOrigin }) =>
-                sameOrigin && /^\/(catalog|products)\/.+\.(jpg|webp)$/.test(url.pathname),
+                sameOrigin &&
+                /^\/(catalog|products|thumbs)\/.+\.(jpg|webp)$/.test(url.pathname),
               handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: 'indigo-photos',

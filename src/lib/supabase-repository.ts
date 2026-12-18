@@ -13,7 +13,35 @@ function ensureClient() {
   return supabase
 }
 
-export async function loadCatalog(): Promise<CatalogSnapshot> {
+declare global {
+  interface Window {
+    indigoCatalog?: Promise<Response | null>
+  }
+}
+
+// On Vercel start the public read while the browser is downloading React.
+// Consume it only once. A failed request or a retry uses the direct SDK path.
+async function readTables() {
+  const request = window.indigoCatalog
+  delete window.indigoCatalog
+  if (request) {
+    try {
+      const response = await request
+      if (response?.ok) {
+        const { categories, products, links, images, reviews } = await response.json()
+        if ([categories, products, links, images, reviews].every(Array.isArray))
+          return { categories, products, links, images, reviews } as Awaited<
+            ReturnType<typeof readDirect>
+          >
+      }
+    } catch {
+      // The direct request also supports deployments without a server endpoint.
+    }
+  }
+  return readDirect()
+}
+
+async function readDirect() {
   const client = ensureClient()
   const [
     categoriesResult,
@@ -41,7 +69,18 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
   ].find(Boolean)
   if (firstError) throw firstError
 
-  const categories: Category[] = (categoriesResult.data ?? []).map((row) => ({
+  return {
+    categories: categoriesResult.data ?? [],
+    products: productsResult.data ?? [],
+    links: productCategoriesResult.data ?? [],
+    images: imagesResult.data ?? [],
+    reviews: reviewsResult.data ?? [],
+  }
+}
+
+export async function loadCatalog(): Promise<CatalogSnapshot> {
+  const tables = await readTables()
+  const categories: Category[] = tables.categories.map((row) => ({
     id: row.id,
     name: row.name,
     slug: row.slug,
@@ -50,10 +89,8 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
   }))
   const categoryMap = new Map(categories.map((item) => [item.id, item]))
 
-  const products: Product[] = (productsResult.data ?? []).map((row) => {
-    const productReviews = (reviewsResult.data ?? []).filter(
-      (review) => review.product_id === row.id,
-    )
+  const products: Product[] = tables.products.map((row) => {
+    const productReviews = tables.reviews.filter((review) => review.product_id === row.id)
     const ratingTotal = productReviews.reduce((sum, review) => sum + review.rating, 0)
     return {
       id: row.id,
@@ -62,10 +99,10 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
       price: Number(row.price),
       description: row.description,
       usageText: row.usage_text,
-      images: (imagesResult.data ?? [])
+      images: tables.images
         .filter((image) => image.product_id === row.id)
         .map((image) => image.url),
-      categories: (productCategoriesResult.data ?? [])
+      categories: tables.links
         .filter((item) => item.product_id === row.id)
         .map((item) => categoryMap.get(item.category_id))
         .filter((item): item is Category => Boolean(item)),
@@ -82,7 +119,7 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
     }
   })
 
-  const reviews: Review[] = (reviewsResult.data ?? []).map((row) => {
+  const reviews: Review[] = tables.reviews.map((row) => {
     const author = row.profiles
     return {
       id: row.id,
