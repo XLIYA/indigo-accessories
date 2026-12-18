@@ -46,6 +46,8 @@ export function Checkout() {
   const [map, setMap] = useState(!!point)
   const {
     register,
+    setValue,
+    setFocus,
     handleSubmit,
     formState: { errors },
   } = useForm<Delivery>({
@@ -180,7 +182,17 @@ export function Checkout() {
             {map && (
               <div className="wide">
                 <Suspense fallback={<Skeleton count={1} />}>
-                  <Map point={point} change={setPoint} />
+                  <Map
+                    point={point}
+                    change={setPoint}
+                    apply={(address) => {
+                      setValue('address', address, {
+                        shouldDirty: true,
+                        shouldValidate: true,
+                      })
+                      setFocus('address')
+                    }}
+                  />
                 </Suspense>
                 <small>
                   {point
