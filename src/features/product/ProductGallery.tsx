@@ -1,3 +1,4 @@
+import { Button } from '../../components/ui/Controls'
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react'
 
@@ -26,13 +27,13 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
         }}
       >
         <img key={active} src={images[active]} alt={`${name}، تصویر ${active + 1}`} />
-        <button
+        <Button
           className="expand-image"
           aria-label="بزرگ‌نمایی تصویر"
           onClick={() => zoom.current?.showModal()}
         >
           <Maximize2 size={18} />
-        </button>
+        </Button>
         <span className="gallery-count" dir="ltr">
           {(active + 1).toLocaleString('fa-IR')} / {images.length.toLocaleString('fa-IR')}
         </span>
@@ -47,25 +48,25 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
           if (e.key === 'ArrowLeft') setActive((active + 1) % images.length)
         }}
       >
-        <button aria-label="بستن تصویر" onClick={() => zoom.current?.close()}>
+        <Button aria-label="بستن تصویر" onClick={() => zoom.current?.close()}>
           <X />
-        </button>
+        </Button>
         <img src={images[active]} alt={name} />
         <div>
-          <button
+          <Button
             aria-label="قبلی"
             onClick={() => setActive((active + images.length - 1) % images.length)}
           >
             <ChevronRight />
-          </button>
-          <button aria-label="بعدی" onClick={() => setActive((active + 1) % images.length)}>
+          </Button>
+          <Button aria-label="بعدی" onClick={() => setActive((active + 1) % images.length)}>
             <ChevronLeft />
-          </button>
+          </Button>
         </div>
       </dialog>
       <div className="gallery-thumbs" aria-label="تصاویر محصول">
         {images.map((image, index) => (
-          <button
+          <Button
             type="button"
             key={image}
             className={active === index ? 'is-active' : ''}
@@ -73,7 +74,7 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
             aria-label={`نمایش تصویر ${(index + 1).toLocaleString('fa-IR')}`}
           >
             <img src={image} alt="" />
-          </button>
+          </Button>
         ))}
       </div>
     </div>

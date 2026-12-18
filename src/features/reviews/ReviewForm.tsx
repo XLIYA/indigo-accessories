@@ -1,3 +1,4 @@
+import { Button, Label, Textarea } from '../../components/ui/Controls'
 import { useState } from 'react'
 import { useStore } from '../../context/useStore'
 import type { ReviewType } from '../../lib/types'
@@ -49,7 +50,7 @@ export function ReviewForm({ type, productId, compact = false }: ReviewFormProps
         <span className="field-label">امتیاز تو</span>
         <div className="rating-input" aria-label="انتخاب امتیاز">
           {[1, 2, 3, 4, 5].map((value) => (
-            <button
+            <Button
               key={value}
               type="button"
               onClick={() => setRating(value)}
@@ -61,16 +62,16 @@ export function ReviewForm({ type, productId, compact = false }: ReviewFormProps
                 size={28}
                 rotation={value * 7}
               />
-            </button>
+            </Button>
           ))}
         </div>
         {errors.rating && <span className="field-error">{errors.rating}</span>}
       </div>
-      <label>
+      <Label>
         <span className="field-label">
           {type === 'service' ? 'تجربه‌ات از ایندیگو' : 'نظرت درباره محصول'}
         </span>
-        <textarea
+        <Textarea
           maxLength={1500}
           value={comment}
           onChange={(event) => {
@@ -81,10 +82,10 @@ export function ReviewForm({ type, productId, compact = false }: ReviewFormProps
           rows={compact ? 3 : 5}
         />
         {errors.comment && <span className="field-error">{errors.comment}</span>}
-      </label>
-      <button type="submit" disabled={sending} className="button button-dark">
+      </Label>
+      <Button type="submit" disabled={sending} className="button button-dark">
         ثبت نظر
-      </button>
+      </Button>
       {sent && <p className="success-message">نظر تو ثبت شد؛ ممنون که گفتی ✦</p>}
     </form>
   )

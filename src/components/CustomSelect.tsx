@@ -1,3 +1,4 @@
+import { Button } from './ui/Controls'
 import { Check, ChevronDown } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 
@@ -91,7 +92,7 @@ export function CustomSelect({ label, value, options, onChange }: CustomSelectPr
       <span className="custom-select-label" id={`${listboxId}-label`}>
         {label}
       </span>
-      <button
+      <Button
         type="button"
         className="custom-select-trigger"
         role="combobox"
@@ -108,7 +109,7 @@ export function CustomSelect({ label, value, options, onChange }: CustomSelectPr
       >
         <span>{selectedOption?.label ?? 'انتخاب کنید'}</span>
         <ChevronDown aria-hidden="true" />
-      </button>
+      </Button>
       {open && (
         <div
           className="custom-select-list"
@@ -117,7 +118,7 @@ export function CustomSelect({ label, value, options, onChange }: CustomSelectPr
           aria-labelledby={`${listboxId}-label`}
         >
           {options.map((option, index) => (
-            <button
+            <Button
               type="button"
               role="option"
               tabIndex={-1}
@@ -130,7 +131,7 @@ export function CustomSelect({ label, value, options, onChange }: CustomSelectPr
             >
               <span>{option.label}</span>
               {option.value === value && <Check aria-hidden="true" />}
-            </button>
+            </Button>
           ))}
         </div>
       )}

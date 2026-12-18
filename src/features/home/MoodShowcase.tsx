@@ -1,3 +1,4 @@
+import { Button } from '../../components/ui/Controls'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { StarIcon } from '../../components/StarIcon'
@@ -57,7 +58,7 @@ export function MoodShowcase() {
           alt={mood.alt}
         />
       </Link>
-      <button
+      <Button
         type="button"
         className="hero-sticker"
         aria-label="نمایش رنگ بعدی"
@@ -66,7 +67,7 @@ export function MoodShowcase() {
         رنگ
         <br />
         بعدی!
-      </button>
+      </Button>
       <Link
         to={'/shop?category=' + mood.extraCategory}
         className={'cutout piece-' + active}
@@ -82,7 +83,7 @@ export function MoodShowcase() {
       />
       <div className="mood-picker" role="group" aria-label="رنگ امروز">
         {moods.map((m, i) => (
-          <button
+          <Button
             type="button"
             key={m.name}
             aria-pressed={i === active}
@@ -90,7 +91,7 @@ export function MoodShowcase() {
             onClick={() => pick(i)}
           >
             <span style={{ backgroundColor: m.tone }} />
-          </button>
+          </Button>
         ))}
       </div>
     </div>

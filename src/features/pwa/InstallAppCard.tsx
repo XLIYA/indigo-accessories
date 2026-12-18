@@ -1,3 +1,4 @@
+import { Button } from '../../components/ui/Controls'
 import { Download, Share, Smartphone } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import {
@@ -16,15 +17,12 @@ interface InstallAppCardProps {
   standalone?: boolean
 }
 
-export function InstallAppCard({
-  platform,
-  standalone,
-}: InstallAppCardProps) {
-  const [installPrompt, setInstallPrompt] =
-    useState<BeforeInstallPromptEvent | null>(() => getInstallPrompt())
+export function InstallAppCard({ platform, standalone }: InstallAppCardProps) {
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(() =>
+    getInstallPrompt(),
+  )
   const [installed, setInstalled] = useState(false)
-  const resolvedPlatform =
-    platform ?? detectInstallPlatform(navigator.userAgent)
+  const resolvedPlatform = platform ?? detectInstallPlatform(navigator.userAgent)
   const resolvedStandalone = standalone ?? isStandaloneDisplay()
 
   useEffect(() => {
@@ -72,21 +70,18 @@ export function InstallAppCard({
         ) : installPrompt ? (
           <p>پنل ایندیگو را مثل یک اپ مستقل و سریع از صفحهٔ اصلی باز کن.</p>
         ) : (
-          <p>
-            از منوی مرورگر گزینهٔ «نصب برنامه» یا «افزودن به صفحه اصلی» را
-            انتخاب کن.
-          </p>
+          <p>از منوی مرورگر گزینهٔ «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کن.</p>
         )}
       </div>
       {resolvedPlatform !== 'ios' && installPrompt && (
-        <button
+        <Button
           type="button"
           className="button button-dark"
           onClick={install}
           aria-label="نصب اپ مدیریت"
         >
           <Download aria-hidden="true" /> نصب اپ مدیریت
-        </button>
+        </Button>
       )}
     </section>
   )

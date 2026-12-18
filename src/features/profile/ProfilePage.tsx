@@ -1,3 +1,4 @@
+import { Button, Input, Label } from '../../components/ui/Controls'
 import { ArrowLeft, Camera, Heart, LogOut, Settings, Shield } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -72,15 +73,15 @@ export function ProfilePage() {
               <span>{profile.displayName.slice(0, 1)}</span>
             )}
           </div>
-          <button
+          <Button
             type="button"
             className="avatar-upload"
             onClick={() => fileInput.current?.click()}
             aria-label="تغییر تصویر پروفایل"
           >
             <Camera />
-          </button>
-          <input
+          </Button>
+          <Input
             ref={fileInput}
             type="file"
             accept="image/png,image/jpeg,image/webp"
@@ -95,7 +96,7 @@ export function ProfilePage() {
           <p>{profile.email}</p>
           <div className="avatar-options" aria-label="انتخاب آواتار آماده">
             {avatarOptions.map((option) => (
-              <button
+              <Button
                 type="button"
                 key={option.value}
                 className={`avatar-option avatar-${option.color}`}
@@ -107,23 +108,23 @@ export function ProfilePage() {
                 }
               >
                 {option.value}
-              </button>
+              </Button>
             ))}
           </div>
           <div className="profile-actions">
             <Link className="button button-dark" to="/orders">
               سفارش‌های من
             </Link>
-            <button
+            <Button
               type="button"
               className="button button-ghost"
               onClick={() => setEditing((value) => !value)}
             >
               <Settings /> ویرایش پروفایل
-            </button>
-            <button type="button" className="button button-text" onClick={handleSignOut}>
+            </Button>
+            <Button type="button" className="button button-text" onClick={handleSignOut}>
               <LogOut /> خروج
-            </button>
+            </Button>
           </div>
           {uploading && <span className="form-message">در حال آپلود تصویر...</span>}
         </div>
@@ -149,16 +150,16 @@ export function ProfilePage() {
             setEditing(false)
           }}
         >
-          <label>
+          <Label>
             نام نمایشی
-            <input
+            <Input
               name="displayName"
               maxLength={80}
               defaultValue={profile.displayName}
               required
             />
-          </label>
-          <button className="button button-dark">ذخیره تغییرات</button>
+          </Label>
+          <Button className="button button-dark">ذخیره تغییرات</Button>
         </form>
       )}
 
