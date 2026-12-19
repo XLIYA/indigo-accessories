@@ -1,9 +1,10 @@
+import { SearchField } from '../../components/SearchField'
 import { Card } from '../../components/ui/card'
 import { Badge } from '../../components/ui/badge'
 import * as LayoutUI from '../../components/ui/layout'
 import { PersianDatePicker } from '../../components/PersianDatePicker'
 import { CustomSelect } from '../../components/CustomSelect'
-import { Confirm, Button, Input } from '../../components/ui/Controls'
+import { Confirm, Button } from '../../components/ui/Controls'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, ChevronLeft } from 'lucide-react'
@@ -128,11 +129,10 @@ export function Orders() {
   return (
     <>
       <LayoutUI.Box className="panel-tools order-filters">
-        <Input
-          type="search"
-          placeholder="نام، تلفن یا کد سفارش"
+        <SearchField
           value={q}
-          onChange={(e) => filter('q', e.target.value)}
+          placeholder="نام، تلفن یا کد سفارش"
+          onChange={(value) => filter('q', value)}
         />
         <CustomSelect
           hideLabel

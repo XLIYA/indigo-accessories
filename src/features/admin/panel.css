@@ -123,9 +123,13 @@
 .panel-tools h2 {
   margin-left: auto;
 }
-.panel-tools input {
+.panel-tools .search-field {
   flex: 1;
   min-width: min(100%, 210px);
+}
+.panel-tools .search-field input {
+  height: 48px;
+  padding-inline: 43px;
 }
 .panel .panel-tools .choice-field {
   width: auto;
@@ -454,7 +458,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-  .panel .order-filters > input {
+  .panel .order-filters > .search-field {
     grid-column: span 2;
     min-width: 0;
   }
@@ -472,7 +476,7 @@
     width: 100%;
     padding-inline: 5px;
   }
-  .panel-tools > input:first-child {
+  .panel-tools > .search-field:first-child {
     flex-basis: 100%;
   }
 }

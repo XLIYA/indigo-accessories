@@ -168,12 +168,9 @@
   font-weight: 650;
   padding: 12px 0;
 }
-[data-slot='collapsible-trigger']::after {
-  content: '+';
-  font-size: 1.3rem;
-}
-[data-slot='collapsible-trigger'][data-state='open']::after {
-  content: '−';
+[data-slot='collapsible-trigger'][data-state='open'] > .lucide-plus,
+[data-slot='collapsible-trigger'][data-state='closed'] > .lucide-minus {
+  display: none;
 }
 [data-slot='collapsible-content'] {
   padding-bottom: 14px;

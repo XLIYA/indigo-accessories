@@ -1,8 +1,9 @@
+import { SearchField } from '../../components/SearchField'
 import { Badge } from '../../components/ui/badge'
 import { Card } from '../../components/ui/card'
 import * as LayoutUI from '../../components/ui/layout'
 import { CustomSelect } from '../../components/CustomSelect'
-import { Confirm, Input, Button } from '../../components/ui/Controls'
+import { Confirm, Button } from '../../components/ui/Controls'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -36,11 +37,7 @@ export function Catalog({ inventory }: { inventory: boolean }) {
   return (
     <>
       <LayoutUI.Box className="panel-tools">
-        <Input
-          placeholder="جست‌وجوی محصول…"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-        />
+        <SearchField value={q} placeholder="جست‌وجوی محصول…" onChange={setQ} />
         <CustomSelect
           hideLabel
           label="دسته"
