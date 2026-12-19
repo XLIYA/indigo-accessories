@@ -1,3 +1,5 @@
+import { ProfileAvatar } from '../../components/ProfileAvatar'
+import { avatarOptions } from '../../lib/avatars'
 import { Badge } from '../../components/ui/badge'
 import * as LayoutUI from '../../components/ui/layout'
 import { avatarFile, profileSchema } from '../../lib/validation'
@@ -5,17 +7,10 @@ import { Button, Input, Label } from '../../components/ui/Controls'
 import { ArrowLeft, Camera, Heart, LogOut, Settings, Shield } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { BrandSparkle } from '../../components/ui/BrandSparkle'
 import { useStore } from '../../context/useStore'
 import { getBrowserGreeting } from '../../lib/greeting'
 import { supabase } from '../../lib/supabase'
-
-const avatarOptions = [
-  { value: '✦', color: 'pink' },
-  { value: '☾', color: 'periwinkle' },
-  { value: '♡', color: 'lime' },
-  { value: '✿', color: 'ink' },
-] as const
 
 export function ProfilePage() {
   const { profile, likedProductIds, updateProfile, notify, signOut } = useStore()
@@ -26,7 +21,7 @@ export function ProfilePage() {
   if (!profile) {
     return (
       <LayoutUI.Box className="profile-empty shell">
-        <StarIcon size={90} color="pink" />
+        <BrandSparkle size={90} color="pink" />
         <LayoutUI.Heading as="h1">فضای شخصی تو در ایندیگو</LayoutUI.Heading>
         <LayoutUI.Paragraph>
           برای مدیریت پروفایل و ذخیره دائمی انتخاب‌ها، وارد حساب شو.
@@ -69,14 +64,11 @@ export function ProfilePage() {
       <LayoutUI.Region as="section" className="profile-hero">
         <LayoutUI.Box className="profile-avatar-wrap">
           <LayoutUI.Box className="profile-avatar">
-            {profile.avatarUrl ? (
-              <LayoutUI.Image
-                src={profile.avatarUrl}
-                alt={`آواتار ${profile.displayName}`}
-              />
-            ) : (
-              <LayoutUI.Text>{profile.displayName.slice(0, 1)}</LayoutUI.Text>
-            )}
+            <ProfileAvatar
+              name={profile.displayName}
+              avatar={profile.avatarUrl}
+              size={66}
+            />
           </LayoutUI.Box>
           <Button
             type="button"
@@ -93,7 +85,7 @@ export function ProfilePage() {
             hidden
             onChange={(event) => uploadAvatar(event.target.files?.[0])}
           />
-          <StarIcon className="avatar-star" size={56} color="periwinkle" />
+          <BrandSparkle className="avatar-star" size={56} color="periwinkle" />
         </LayoutUI.Box>
         <LayoutUI.Box className="profile-copy">
           <Badge className="eyebrow latin">YOUR INDIGO SPACE</Badge>
@@ -102,19 +94,16 @@ export function ProfilePage() {
           </LayoutUI.Heading>
           <LayoutUI.Paragraph>{profile.email}</LayoutUI.Paragraph>
           <LayoutUI.Box className="avatar-options" aria-label="انتخاب آواتار آماده">
-            {avatarOptions.map((option) => (
+            {avatarOptions.map(({ value, icon: Icon, label, color }) => (
               <Button
                 type="button"
-                key={option.value}
-                className={`avatar-option avatar-${option.color}`}
-                onClick={() =>
-                  updateProfile({
-                    avatarUrl: '',
-                    displayName: `${option.value} ${profile.displayName.replace(/^[✦☾♡✿]\s*/, '')}`,
-                  })
-                }
+                key={value}
+                aria-label={'آواتار ' + label}
+                aria-pressed={profile.avatarUrl === value}
+                className={`avatar-option avatar-${color}`}
+                onClick={() => updateProfile({ avatarUrl: value })}
               >
-                {option.value}
+                <Icon size={21} aria-hidden="true" />
               </Button>
             ))}
           </LayoutUI.Box>
@@ -152,7 +141,8 @@ export function ProfilePage() {
             const form = new FormData(event.currentTarget)
             const parsed = profileSchema.safeParse(Object.fromEntries(form))
             if (!parsed.success) return notify(parsed.error.issues[0].message)
-            if (await updateProfile(parsed.data)) setEditing(false)
+            if (await updateProfile({ ...parsed.data, avatarUrl: profile.avatarUrl }))
+              setEditing(false)
           }}
         >
           <Label>

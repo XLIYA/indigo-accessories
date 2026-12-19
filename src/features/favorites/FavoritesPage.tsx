@@ -3,7 +3,7 @@ import { Badge } from '../../components/ui/badge'
 import * as LayoutUI from '../../components/ui/layout'
 import { ArrowLeft, Heart } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { BrandSparkle } from '../../components/ui/BrandSparkle'
 import { useStore } from '../../context/useStore'
 import { ProductCard } from '../shop/ProductCard'
 
@@ -56,7 +56,7 @@ export function FavoritesPage() {
         </>
       ) : (
         <Empty className="empty-state favorites-empty">
-          <StarIcon color="periwinkle" size={68} rotation={14} />
+          <BrandSparkle color="periwinkle" size={68} rotation={14} />
           <LayoutUI.Heading as="h2">هنوز چیزی را برای بعد نگه نداشتی</LayoutUI.Heading>
           <LayoutUI.Paragraph>
             قلب کنار هر محصول را بزن تا انتخاب‌هایت اینجا جمع شوند.

@@ -1,6 +1,7 @@
+import { ProfileAvatar } from '../../components/ProfileAvatar'
 import { Card } from '../../components/ui/card'
 import * as LayoutUI from '../../components/ui/layout'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { Star } from 'lucide-react'
 import { formatDate } from '../../lib/format'
 import type { Review } from '../../lib/types'
 
@@ -19,11 +20,11 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
         <Card as="article" className="review-card" key={review.id}>
           <LayoutUI.Box className="review-author">
             <LayoutUI.Text className="review-avatar">
-              {/^https?:/.test(review.reviewerAvatar) ? (
-                <LayoutUI.Image src={review.reviewerAvatar} alt="" />
-              ) : (
-                review.reviewerAvatar || review.reviewerName[0]
-              )}
+              <ProfileAvatar
+                name={review.reviewerName}
+                avatar={review.reviewerAvatar}
+                size={24}
+              />
             </LayoutUI.Text>
             <LayoutUI.Box>
               <LayoutUI.Inline as="strong">{review.reviewerName}</LayoutUI.Inline>
@@ -34,11 +35,14 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
           </LayoutUI.Box>
           <LayoutUI.Box className="review-stars" aria-label={`${review.rating} از ۵`}>
             {Array.from({ length: 5 }, (_, index) => (
-              <StarIcon
+              <Star
+                aria-hidden="true"
                 key={`${review.id}-${index}`}
-                color={index < review.rating ? 'pink' : 'periwinkle'}
+                color={
+                  index < review.rating ? 'var(--color-pink)' : 'var(--color-periwinkle)'
+                }
+                fill={index < review.rating ? 'var(--color-pink)' : 'none'}
                 size={18}
-                rotation={index * 9}
               />
             ))}
           </LayoutUI.Box>

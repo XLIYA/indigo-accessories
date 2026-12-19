@@ -15,7 +15,7 @@ import { useState } from 'react'
 import { ChevronLeft, Heart, PackageCheck, ShieldCheck } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { BrandSparkle } from '../../components/ui/BrandSparkle'
 import { useStore } from '../../context/useStore'
 import { formatNumber, formatPrice } from '../../lib/format'
 import { ReviewForm } from '../reviews/ReviewForm'
@@ -43,7 +43,7 @@ export function ProductPage() {
   if (!product) {
     return (
       <LayoutUI.Box className="not-found shell">
-        <StarIcon size={88} color="pink" />
+        <BrandSparkle size={88} color="pink" />
         <LayoutUI.Heading as="h1">این محصول پیدا نشد</LayoutUI.Heading>
         <Link to="/shop" className="button button-dark">
           بازگشت به فروشگاه
@@ -86,7 +86,7 @@ export function ProductPage() {
           <Badge className="eyebrow">{product.inStock ? 'موجود' : 'ناموجود'}</Badge>
           <LayoutUI.Heading as="h1">{product.name}</LayoutUI.Heading>
           <LayoutUI.Box className="product-rating">
-            <StarIcon size={22} color="pink" />
+            <BrandSparkle size={22} color="pink" />
             <LayoutUI.Inline as="strong">
               {product.reviewCount
                 ? product.averageRating.toLocaleString('fa-IR', {

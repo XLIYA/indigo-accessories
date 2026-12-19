@@ -1,12 +1,12 @@
 import * as LayoutUI from './ui/layout'
 import { Link } from 'react-router-dom'
-import { StarIcon } from './ui/StarIcon'
+import { BrandSparkle } from './ui/BrandSparkle'
 
 export function AppFooter() {
   return (
     <LayoutUI.Region as="footer" className="site-footer">
       <LayoutUI.Box className="footer-star footer-star-one">
-        <StarIcon color="pink" size={78} rotation={12} />
+        <BrandSparkle color="pink" size={78} rotation={12} />
       </LayoutUI.Box>
       <LayoutUI.Box className="shell footer-grid">
         <LayoutUI.Box className="footer-brand">

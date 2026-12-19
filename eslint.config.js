@@ -8,6 +8,44 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist']),
   {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                'react-icons',
+                'react-icons/*',
+                '@heroicons/*',
+                '@radix-ui/react-icons',
+                '@fortawesome/*',
+                '@tabler/icons-react',
+                '@phosphor-icons/react',
+                '*.svg',
+                '**/*.svg',
+              ],
+              message: 'Use named icons from lucide-react.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/components/ui/**/*.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXOpeningElement[name.name='svg']",
+          message: 'Use a lucide-react icon instead of an inline SVG.',
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,

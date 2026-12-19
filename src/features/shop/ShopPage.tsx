@@ -1,17 +1,18 @@
+import { SearchField } from '../../components/SearchField'
 import { Empty } from '../../components/ui/empty'
 import { Badge } from '../../components/ui/badge'
 import * as LayoutUI from '../../components/ui/layout'
 import { PriceRange } from '../../components/PriceRange'
 import { usePriceRange } from '../../hooks/usePriceRange'
-import { Label, Input, Button } from '../../components/ui/Controls'
+import { Button } from '../../components/ui/Controls'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { ProductRail } from './ProductRail'
-import { Search, SlidersHorizontal, X } from 'lucide-react'
+import { SlidersHorizontal, Plus, Minus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CustomSelect } from '../../components/CustomSelect'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { BrandSparkle } from '../../components/ui/BrandSparkle'
 import { useStore } from '../../context/useStore'
 import { searchProducts } from '../../lib/search'
 import { ProductCard } from './ProductCard'
@@ -99,30 +100,17 @@ export function ShopPage() {
           <Link to="/compare">مقایسه</Link>
           <Link to="/finder">راهنمای خرید</Link>
         </LayoutUI.Box>
-        <StarIcon size={76} color="pink" rotation={-10} />
+        <BrandSparkle size={76} color="pink" rotation={-10} />
       </LayoutUI.Region>
 
       <LayoutUI.Box className="shop-toolbar">
-        <Label className="search-field">
-          <Search />
-          <LayoutUI.Text className="sr-only">جست‌وجوی محصول</LayoutUI.Text>
-          <Input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="نام محصول، دسته یا برچسب..."
-            autoFocus={searchParams.get('focus') === 'search'}
-          />
-          {query && (
-            <Button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="پاک کردن جست‌وجو"
-            >
-              <X />
-            </Button>
-          )}
-        </Label>
+        <SearchField
+          label="جست‌وجوی محصول"
+          value={query}
+          onChange={setQuery}
+          placeholder="نام محصول، دسته یا برچسب..."
+          autoFocus={searchParams.get('focus') === 'search'}
+        />
 
         <LayoutUI.Box className="filter-row" aria-label="فیلتر دسته‌بندی">
           <Button
@@ -153,7 +141,11 @@ export function ShopPage() {
         >
           <SlidersHorizontal size={17} /> فیلتر و مرتب‌سازی{' '}
           {availability !== 'all' || range.active || sort !== 'featured' ? '· فعال' : ''}
-          <LayoutUI.Text>{expanded ? '−' : '+'}</LayoutUI.Text>
+          {expanded ? (
+            <Minus size={19} aria-hidden="true" />
+          ) : (
+            <Plus size={19} aria-hidden="true" />
+          )}
         </Button>
         <LayoutUI.Box
           id="shop-filters"
@@ -209,7 +201,7 @@ export function ShopPage() {
         </LayoutUI.Box>
       ) : (
         <Empty className="empty-state large-empty">
-          <StarIcon color="periwinkle" size={64} />
+          <BrandSparkle color="periwinkle" size={64} />
           <LayoutUI.Heading as="h2">چیزی با این مشخصات پیدا نشد</LayoutUI.Heading>
           <LayoutUI.Paragraph>
             عبارت دقیق‌تری امتحان کن یا فیلترها را پاک کن.

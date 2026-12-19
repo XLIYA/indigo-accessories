@@ -1,7 +1,8 @@
 import { Badge } from '../../components/ui/badge'
 import * as LayoutUI from '../../components/ui/layout'
 import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { Fragment } from 'react'
+import { ArrowLeft, Sparkle } from 'lucide-react'
 import { MoodShowcase } from './MoodShowcase'
 export function Hero() {
   return (
@@ -28,7 +29,13 @@ export function Hero() {
       <MoodShowcase />
       <LayoutUI.Box className="hero-marquee" aria-hidden="true">
         <LayoutUI.Text className="latin">
-          {'INDIGO ACCESSORIES ✦ MADE FOR YOUR MOOD ✦ '.repeat(14)}
+          {Array.from({ length: 14 }, (_, index) => (
+            <Fragment key={index}>
+              INDIGO ACCESSORIES{' '}
+              <Sparkle size={13} fill="currentColor" aria-hidden="true" /> MADE FOR YOUR
+              MOOD <Sparkle size={13} fill="currentColor" aria-hidden="true" />{' '}
+            </Fragment>
+          ))}
         </LayoutUI.Text>
       </LayoutUI.Box>
     </LayoutUI.Region>

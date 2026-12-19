@@ -3,7 +3,7 @@ import { Button, Label, Textarea } from '../../components/ui/Controls'
 import { useState } from 'react'
 import { useStore } from '../../context/useStore'
 import type { ReviewType } from '../../lib/types'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { Star, Sparkle } from 'lucide-react'
 import { validateReview, type ReviewErrors } from './review-validation'
 
 interface ReviewFormProps {
@@ -61,10 +61,11 @@ export function ReviewForm({ type, productId, compact = false }: ReviewFormProps
               aria-label={`${value.toLocaleString('fa-IR')} ستاره`}
               aria-pressed={rating === value}
             >
-              <StarIcon
-                color={value <= rating ? 'pink' : 'periwinkle'}
+              <Star
+                aria-hidden="true"
+                color={value <= rating ? 'var(--color-pink)' : 'var(--color-periwinkle)'}
+                fill={value <= rating ? 'var(--color-pink)' : 'none'}
                 size={28}
-                rotation={value * 7}
               />
             </Button>
           ))}
@@ -96,7 +97,8 @@ export function ReviewForm({ type, productId, compact = false }: ReviewFormProps
       </Button>
       {sent && (
         <LayoutUI.Paragraph className="success-message">
-          نظر تو ثبت شد؛ ممنون که گفتی ✦
+          نظر تو ثبت شد. ممنون که گفتی{' '}
+          <Sparkle size={16} aria-hidden="true" fill="currentColor" />
         </LayoutUI.Paragraph>
       )}
     </LayoutUI.Form>

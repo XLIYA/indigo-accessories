@@ -2,7 +2,7 @@ import * as LayoutUI from '../../components/ui/layout'
 import { Button } from '../../components/ui/Controls'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { BrandSparkle } from '../../components/ui/BrandSparkle'
 
 const moods = [
   {
@@ -75,8 +75,8 @@ export function MoodShowcase() {
       >
         <LayoutUI.Image key={mood.extra} src={mood.extra} alt={mood.extraName} />
       </Link>
-      <StarIcon className="floating-star star-one" size={82} rotation={12} />
-      <StarIcon
+      <BrandSparkle className="floating-star star-one" size={82} rotation={12} />
+      <BrandSparkle
         className="floating-star star-two"
         size={58}
         color="periwinkle"

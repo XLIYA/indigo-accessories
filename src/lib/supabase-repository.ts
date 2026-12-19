@@ -1,3 +1,4 @@
+import { readIdentity } from './avatars'
 import type { User } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import type { Category, Product, ProductInput, Profile, Review, ReviewInput } from './types'
@@ -121,13 +122,17 @@ export async function loadCatalog(): Promise<CatalogSnapshot> {
 
   const reviews: Review[] = tables.reviews.map((row) => {
     const author = row.profiles
+    const identity = readIdentity(
+      author?.display_name ?? 'کاربر ایندیگو',
+      author?.avatar_url,
+    )
     return {
       id: row.id,
       type: row.type,
       productId: row.product_id,
       userId: row.user_id,
-      reviewerName: author?.display_name ?? 'کاربر ایندیگو',
-      reviewerAvatar: author?.avatar_url ?? author?.display_name?.slice(0, 1) ?? 'ا',
+      reviewerName: identity.displayName,
+      reviewerAvatar: identity.avatarUrl,
       rating: row.rating,
       comment: row.comment,
       createdAt: row.created_at,
@@ -148,9 +153,8 @@ export async function getProfile(user: User): Promise<Profile> {
   if (error) throw error
   return {
     id: data.id,
-    displayName: data.display_name,
+    ...readIdentity(data.display_name, data.avatar_url),
     email: user.email ?? '',
-    avatarUrl: data.avatar_url ?? '',
     role: data.role,
   }
 }

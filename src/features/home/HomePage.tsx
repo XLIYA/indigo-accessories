@@ -7,7 +7,7 @@ import { Hero } from './Hero'
 import { ArrowLeft, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 const storyImage = '/products/moon-necklace-lifestyle.jpg'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { BrandSparkle } from '../../components/ui/BrandSparkle'
 import { useStore } from '../../context/useStore'
 import { ProductCard } from '../shop/ProductCard'
 import { ReviewForm } from '../reviews/ReviewForm'
@@ -31,7 +31,7 @@ export function HomePage() {
                 <Badge className="eyebrow latin">SHOP BY MOOD</Badge>
                 <LayoutUI.Heading as="h2">امروز دنبال چی هستی؟</LayoutUI.Heading>
               </LayoutUI.Box>
-              <StarIcon color="periwinkle" size={48} rotation={20} />
+              <BrandSparkle color="periwinkle" size={48} rotation={20} />
             </LayoutUI.Box>
             <LayoutUI.Box className="category-grid">
               {categories.map((category, index) => (

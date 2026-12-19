@@ -5,7 +5,7 @@ import { Button, Label, Input } from '../../components/ui/Controls'
 import { Eye, EyeOff, LockKeyhole, Mail, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { StarIcon } from '../../components/ui/StarIcon'
+import { BrandSparkle } from '../../components/ui/BrandSparkle'
 import { useStore } from '../../context/useStore'
 import { supabase } from '../../lib/supabase'
 
@@ -77,7 +77,7 @@ export function AuthPage() {
     <LayoutUI.Box className="auth-page shell">
       <LayoutUI.Region as="section" className="auth-panel">
         <LayoutUI.Box className="auth-heading">
-          <StarIcon size={58} color="pink" rotation={12} />
+          <BrandSparkle size={58} color="pink" rotation={12} />
           <Badge className="eyebrow latin">WELCOME TO INDIGO</Badge>
           <LayoutUI.Heading as="h1">
             {mode === 'login' ? 'دوباره سلام!' : 'به جمع ایندیگو بیا'}

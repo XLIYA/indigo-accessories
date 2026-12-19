@@ -86,6 +86,11 @@ textarea:focus-visible {
   direction: ltr;
   animation: indigo-tape 95s linear infinite;
 }
+.hero-marquee svg,
+.success-message .lucide {
+  display: inline-block;
+  vertical-align: middle;
+}
 .hero-marquee:hover span {
   animation-play-state: paused;
 }
@@ -810,9 +815,8 @@ textarea:focus-visible {
     font-weight: bold;
     font-size: 0.86rem;
   }
-  .refine span {
+  .refine > svg:last-child {
     margin-inline-start: auto;
-    font-size: 1.2rem;
   }
   .filter-options:not(.visible) {
     display: none;

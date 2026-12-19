@@ -905,6 +905,8 @@ summary:focus-visible {
   font-size: 1.35rem;
 }
 
+.review-avatar img { width: 100%;height:100%;object-fit:cover;border-radius:inherit; }
+
 .review-author strong,
 .review-author time {
   display: block;
@@ -1704,6 +1706,8 @@ textarea {
   border-radius: 50%;
   font-size: 1.2rem;
 }
+
+.avatar-option[aria-pressed='true'] { box-shadow:0 0 0 2px var(--color-cream),0 0 0 4px var(--color-ink); }
 
 .avatar-pink { background: var(--color-pink); }
 .avatar-periwinkle { background: var(--color-periwinkle); }

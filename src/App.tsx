@@ -8,7 +8,7 @@ import { HomePage } from './features/home/HomePage'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from './components/Layout'
-import { StarIcon } from './components/ui/StarIcon'
+import { BrandSparkle } from './components/ui/BrandSparkle'
 import { StoreProvider } from './context/StoreContext'
 
 const ShopPage = lazy(() =>
@@ -51,7 +51,7 @@ const ProfilePage = lazy(() =>
 function NotFoundPage() {
   return (
     <LayoutUI.Box className="not-found shell">
-      <StarIcon size={96} color="periwinkle" rotation={12} />
+      <BrandSparkle size={96} color="periwinkle" rotation={12} />
       <Badge className="eyebrow latin">404 · LOST STAR</Badge>
       <LayoutUI.Heading as="h1">این صفحه بین ستاره‌ها گم شده</LayoutUI.Heading>
       <Link to="/" className="button button-dark">
